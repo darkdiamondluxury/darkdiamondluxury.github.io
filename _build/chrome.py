@@ -3,7 +3,7 @@ import html
 import json
 import re
 
-from config import (BRAND, COVERAGE, DESTS, EMAIL, INSTAGRAM, LANG_NAME, LANGS, LEGAL, LOCALE, PHONES, SITE, SLUGS,
+from config import (BRAND, COVERAGE, DESTS, EMAIL, INSTAGRAM, SAME_AS, LANG_NAME, LANGS, LEGAL, LOCALE, PHONES, SITE, SLUGS,
                     WHATSAPP, WHATSAPP_ALL)
 from terms import TERMS as _TERMS  # noqa: E402
 TERMS_LIVE = _TERMS['live']
@@ -78,15 +78,48 @@ def head(page, lang, title, desc, extra_ld=None, og_image=None):
 {ld}'''
 
 
+# Zona servida: Lisboa e região, destinos com página própria e os três países (sem preços).
+AREA_SERVED = ([{'@type': 'City', 'name': 'Lisboa'}, {'@type': 'AdministrativeArea', 'name': 'Área Metropolitana de Lisboa'}]
+               + [{'@type': 'Place', 'name': n} for n in ('Sintra', 'Cascais', 'Arrábida', 'Óbidos', 'Nazaré', 'Comporta', 'Évora', 'Fátima',
+                                                           'Algarve', 'Porto', 'Vale do Douro', 'Madrid', 'Sevilla', 'Marbella')]
+               + [{'@type': 'Country', 'name': n} for n in ('Portugal', 'Spain', 'France')])
+# Tipos de serviço (nome por língua + tipo em inglês, que é o que os motores leem melhor).
+SERVICES_LD = [
+    ('Airport transfer', {'pt': 'Transfer do aeroporto', 'en': 'Airport transfer', 'es': 'Traslado aeropuerto', 'fr': 'Transfert aéroport'}),
+    ('Cruise port transfer', {'pt': 'Transfer do terminal de cruzeiros', 'en': 'Cruise port transfer', 'es': 'Traslado terminal de cruceros', 'fr': 'Transfert terminal de croisière'}),
+    ('Chauffeur at disposal', {'pt': 'Motorista à disposição', 'en': 'Chauffeur at your disposal', 'es': 'Chófer a disposición', 'fr': 'Chauffeur à disposition'}),
+    ('Private tours', {'pt': 'Tours privados', 'en': 'Private tours', 'es': 'Tours privados', 'fr': 'Tours privés'}),
+    ('Event and wedding transportation', {'pt': 'Eventos e casamentos', 'en': 'Events and weddings', 'es': 'Eventos y bodas', 'fr': 'Événements et mariages'}),
+    ('Long-distance transfer', {'pt': 'Transfers de longa distância', 'en': 'Long-distance transfers', 'es': 'Traslados de larga distancia', 'fr': 'Transferts longue distance'}),
+]
+SERVICE_TYPE = dict(zip(('airport', 'cruise', 'chauffeur', 'tours', 'events', 'longdistance'), (s[0] for s in SERVICES_LD)))
+# Frota (lotação da tabela da CM, como no site).
+FLEET_LD = [('S-Class', 3), ('E-Class', 3), ('V-Class', 6), ('Vito', 8), ('Sprinter', 15), ('Minibus', 21)]
+
+
 def org_ld(lang):
-    """Dados estruturados para o Google (quem somos, onde, contactos)."""
+    """Dados estruturados para o Google e as IAs (quem somos, onde, contactos, horário, serviços, frota). Sem preços."""
+    every_day = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
     return {
         '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': SITE + '/#org', 'name': BRAND, 'legalName': LEGAL['name'],
         'url': SITE + '/', 'image': SITE + '/assets/og.png', 'logo': SITE + '/assets/icon-512.png',
         'telephone': PHONES[0], 'email': EMAIL, 'vatID': 'PT' + LEGAL['nipc'],
         'address': {'@type': 'PostalAddress', 'streetAddress': LEGAL['street'], 'postalCode': LEGAL['postcode'],
                     'addressLocality': LEGAL['city'], 'addressCountry': 'PT'},
-        'areaServed': [{'@type': 'Country', 'name': n} for n in ('Portugal', 'Spain', 'France')],
+        'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': every_day, 'opens': '00:00', 'closes': '23:59'}],
+        'contactPoint': [{'@type': 'ContactPoint', 'contactType': 'reservations', 'telephone': p, 'email': EMAIL,
+                          'availableLanguage': ['Portuguese', 'English', 'Spanish', 'French'],
+                          'hoursAvailable': {'@type': 'OpeningHoursSpecification', 'dayOfWeek': every_day, 'opens': '00:00', 'closes': '23:59'}} for p in PHONES],
+        'knowsLanguage': ['pt', 'en', 'es', 'fr'],
+        'sameAs': list(SAME_AS),
+        'areaServed': AREA_SERVED,
+        'currenciesAccepted': 'EUR',
+        'paymentAccepted': 'Credit card, Debit card, Apple Pay, Google Pay, MB WAY',
+        'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': {'pt': 'Serviços', 'en': 'Services', 'es': 'Servicios', 'fr': 'Services'}[lang],
+                            'itemListElement': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': names[lang], 'serviceType': st}}
+                                                for st, names in SERVICES_LD]},
+        'owns': [{'@type': 'Vehicle', 'name': f'Mercedes-Benz {m}', 'brand': {'@type': 'Brand', 'name': 'Mercedes-Benz'}, 'model': m,
+                  'seatingCapacity': {'@type': 'QuantitativeValue', 'value': n, 'unitText': 'passengers'}} for m, n in FLEET_LD],
         'description': {'pt': 'Transfers privados, tours e motorista à disposição em Lisboa, Portugal, Espanha e França.',
                         'en': 'Private transfers, tours and chauffeur services in Lisbon, Portugal, Spain and France.',
                         'es': 'Traslados privados, tours y chófer a disposición en Lisboa, Portugal, España y Francia.',
@@ -106,9 +139,13 @@ def page_ld(page, lang, d, crumb_name, home_url, page_url, faq=None):
         org = org_ld(lang); org.pop('@context'); graph.append(org)
     if page in SERVICE_PAGES or page.startswith('d-'):
         graph.append({'@type': 'Service', 'name': ' '.join(re.sub('<[^>]+>', ' ', d['h1']).split()).rstrip('.'), 'description': d['desc'], 'url': SITE + page_url,
-                      'serviceType': 'Chauffeur service', 'inLanguage': lang,
-                      'provider': {'@type': 'LocalBusiness', '@id': SITE + '/#org', 'name': BRAND, 'telephone': PHONES[0], 'url': SITE + '/'},
-                      'areaServed': [{'@type': 'Country', 'name': n} for n in ('Portugal', 'Spain', 'France')]})
+                      'serviceType': SERVICE_TYPE.get(page, 'Private transfer'), 'category': 'Chauffeur service', 'inLanguage': lang,
+                      'provider': {'@type': 'LocalBusiness', '@id': SITE + '/#org', 'name': BRAND, 'telephone': PHONES[0], 'url': SITE + '/', 'sameAs': list(SAME_AS)},
+                      'areaServed': AREA_SERVED,
+                      'availableChannel': {'@type': 'ServiceChannel', 'serviceUrl': SITE + page_url, 'servicePhone': {'@type': 'ContactPoint', 'telephone': PHONES[0]},
+                                           'availableLanguage': ['Portuguese', 'English', 'Spanish', 'French']},
+                      'hoursAvailable': {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+                                         'opens': '00:00', 'closes': '23:59'}})
     if faq:
         graph.append({'@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]})

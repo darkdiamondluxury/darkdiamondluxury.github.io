@@ -29,7 +29,10 @@ PAY_MODE = 'live'   # ligado a 27/11/2026
 PAY_URL = 'https://ccwzqtdxugutkgdupgxc.supabase.co/functions/v1/pagar-reserva'
 BOOKINGS_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNjd3pxdGR4dWd1dGtnZHVwZ3hjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwNjE1NTgsImV4cCI6MjEwNzYzNzU1OH0.xLQwoKKGOUXW3g4SN3B6wnRUcjO0EhXZ7dREUpzASBQ'
 WHATSAPP_ALL = ['351932666254', '351960033622']   # ambos têm WhatsApp
-INSTAGRAM = ''         # ex.: 'https://instagram.com/darkdiamondluxury'
+INSTAGRAM = ''         # ex.: 'https://instagram.com/darkdiamondluxury' (se preenchido, aparece no rodapé)
+# Perfis da empresa noutros sites: só entram nos dados estruturados (schema.org "sameAs"), não aparecem no site.
+# Acrescentar aqui o Facebook, o TikTok, o Perfil Google e o TripAdvisor quando estiverem confirmados.
+SAME_AS = ['https://www.instagram.com/darkdiamondluxury/']
 
 FLEET = {'fr': 'Mercedes-Benz Classe S, Classe E, Classe V, Vito, Sprinter et minibus de 21 places',
          'pt': 'Mercedes-Benz Classe S, Classe E, Classe V, Vito, Sprinter e minibus de 21 lugares',
