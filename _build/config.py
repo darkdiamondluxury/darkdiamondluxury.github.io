@@ -74,6 +74,7 @@ SLUGS = {
     'terms':    {'en': '/terms/', 'pt': '/pt/termos/', 'es': '/es/terminos/'},
     'legal':    {'en': '/legal/', 'pt': '/pt/informacao-legal/', 'es': '/es/aviso-legal/'},
     'support':  {'en': '/support/', 'pt': '/pt/suporte/', 'es': '/es/soporte/'},
+    'reviews':  {'en': '/review/', 'pt': '/pt/avaliar/', 'es': '/es/valorar/', 'fr': '/fr/avis/'},   # D10: link enviado aos clientes; fora do menu e do sitemap
 }
 
 # URLs da versão francesa (acrescentadas aos SLUGS acima)
@@ -96,7 +97,7 @@ for _k, _v in _FR.items():
 DESTS = ['d-sintra', 'd-cascais', 'd-arrabida', 'd-obidos', 'd-comporta', 'd-evora', 'd-fatima', 'd-algarve', 'd-porto', 'd-douro', 'd-madrid', 'd-sevilla', 'd-marbella']
 
 # Endereços antigos que passam a reencaminhar.
-REDIRECTS = {'/privacidade.html': SLUGS['privacy']['pt'], '/suporte.html': SLUGS['support']['pt']}
+REDIRECTS = {'/privacidade.html': SLUGS['privacy']['pt'], '/suporte.html': SLUGS['support']['pt'], '/avaliar/': SLUGS['reviews']['pt']}
 
 # Fotografias (Unsplash License), reutilizadas nas páginas.
 IMG = {

@@ -921,3 +921,7 @@ PAGES['longdistance']['fr'] = dict(
 from prices_page import TXT as _PT  # noqa: E402
 PAGES['prices'] = {l: dict(title=v['title'], desc=v['desc'], crumb=v['crumb'], h1=v['h1'], lead=v['lead'],
                            ctas=[], blocks=[dict(type='prices')]) for l, v in _PT.items()}
+
+# D10: página de avaliações (textos em reviews.py)
+import reviews as _rv  # noqa: E402
+PAGES['reviews'] = {l: _rv.page_data(l) for l in ('pt', 'en', 'es', 'fr')}

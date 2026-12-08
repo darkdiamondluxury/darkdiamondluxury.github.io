@@ -25,6 +25,7 @@ import content  # noqa: E402
 from faq import FAQ, FAQ_H  # noqa: E402
 from partner import partner_html  # noqa: E402
 from prices_page import prices_html  # noqa: E402
+import reviews  # noqa: E402
 from prices import lookup_json as prices_lookup  # noqa: E402
 from terms import TERMS, missing as terms_missing  # noqa: E402
 from home_i18n import MSG, MSG_FLIGHT, MSG_NOTES, PLACES, T  # noqa: E402
@@ -174,6 +175,8 @@ def block_html(b, lang, ctx):
         return f'<section class="sec{cls}"><div class="wrap split"><h2 class="display">{b["h"]}</h2><div class="body faq">{items}</div></div></section>'
     if k == 'prices':
         return prices_html(lang, url('home', lang))
+    if k == 'reviews':
+        return reviews.reviews_html(lang, BOOKINGS_URL.rsplit('/', 1)[0] + '/', BOOKINGS_KEY, E)
     if k == 'prose':
         return f'<section class="sec"><div class="wrap prose">{b["html"]}</div></section>'
     raise ValueError(k)
@@ -242,7 +245,7 @@ def build_redirects():
 def build_sitemap():
     rows = []
     for page in SLUGS:
-        if page == 'terms' and not TERMS['live']:
+        if (page == 'terms' and not TERMS['live']) or page == 'reviews':
             continue
         for lang in LANGS:
             alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url(page, l)}"/>' for l in LANGS)
