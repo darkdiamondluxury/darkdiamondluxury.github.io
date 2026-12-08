@@ -528,14 +528,16 @@ PAGES['legal'] = {
 # PRIVACIDADE
 # =====================================================================================
 PRIV = {
- 'pt': f'''<p>Última atualização: outubro de 2026.</p>
+ 'pt': f'''<p>Última atualização: dezembro de 2026.</p>
 <h2>Quem é responsável pelos seus dados</h2>
 <p>{LEGAL["name"]} (Dark Diamond Luxury), NIPC {LEGAL["nipc"]}, {ADDR}. Contacto: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>Este site</h2>
 <ul><li>Não usa cookies.</li>
 <li>Quando envia o formulário de reserva, guardamos o pedido (serviço, trajeto, data, hora, voo, passageiros, malas, nome, telefone, email e notas) no nosso sistema de gestão de serviços (Supabase), apenas para lhe responder e organizar o serviço. Se não reservar, apagamos o pedido.</li>
 <li>O formulário também abre o WhatsApp com a mensagem pronta. O que enviar por lá passa a ser tratado pelo WhatsApp (Meta) e por nós.</li>
-<li>Contamos visitas de forma anónima com o GoatCounter, sem cookies e sem identificar quem visita.</li></ul>
+<li>Contamos visitas de forma anónima com o GoatCounter, sem cookies e sem identificar quem visita.</li>
+<li>Para sabermos que procura há, registamos cada visita com a cidade e o país aproximados, a página de entrada e de onde veio (por exemplo, Google). O endereço IP só é usado no momento para calcular a cidade e não é guardado.</li>
+<li>Se começar a preencher o formulário de reserva e escrever o nome, o telefone ou o email, guardamos esses dados mesmo que não chegue a enviar, para o podermos contactar uma vez e ajudar a concluir a reserva (interesse legítimo). Não os usamos para publicidade. Sem reserva, o contacto é apagado ao fim de 30 dias. Se não quiser ser contactado, diga-nos para <a href="mailto:{EMAIL}">{EMAIL}</a>.</li></ul>
 <h2>Quando reserva um serviço</h2>
 <p>Tratamos o nome, o contacto, os dados do voo, as moradas de recolha e destino, o número de passageiros e as notas que nos der, para prestar o serviço (execução do contrato) e para cumprir obrigações fiscais e contabilísticas. Os dados necessários são partilhados com o motorista que faz o serviço. Se a reserva vier de uma agência ou parceiro, recebemos estes dados deles.</p>
 <p>Guardamos os dados enquanto forem necessários para o serviço e, depois, pelo prazo exigido por lei para fins fiscais.</p>
@@ -543,14 +545,16 @@ PRIV = {
 <p>A equipa e os motoristas usam uma app interna para organizar os serviços. A localização dos motoristas é registada apenas quando estes atualizam o estado de um serviço, e só é visível à gerência. Agências e parceiros nunca têm acesso à localização.</p>
 <h2>Os seus direitos</h2>
 <p>Pode pedir acesso, retificação, apagamento, limitação ou portabilidade dos seus dados, ou opor-se ao seu tratamento, através de <a href="mailto:{EMAIL}">{EMAIL}</a>. Pode também apresentar queixa à Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt" rel="noopener">www.cnpd.pt</a>).</p>''',
- 'en': f'''<p>Last updated: October 2026.</p>
+ 'en': f'''<p>Last updated: December 2026.</p>
 <h2>Who is responsible for your data</h2>
 <p>{LEGAL["name"]} (Dark Diamond Luxury), VAT no. {LEGAL["nipc"]}, {ADDR}, Portugal. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>This website</h2>
 <ul><li>It does not use cookies.</li>
 <li>When you send the booking form, we store the request (service, route, date, time, flight, passengers, luggage, name, phone, email and notes) in our service management system (Supabase), only to reply to you and organise the service. If you do not book, we delete the request.</li>
 <li>The form also opens WhatsApp with the message ready. What you send there is processed by WhatsApp (Meta) and by us.</li>
-<li>We count visits anonymously with GoatCounter, without cookies and without identifying visitors.</li></ul>
+<li>We count visits anonymously with GoatCounter, without cookies and without identifying visitors.</li>
+<li>To understand demand, we record each visit with the approximate city and country, the landing page and where the visit came from (for example, Google). The IP address is only used at that moment to work out the city and is not stored.</li>
+<li>If you start filling in the booking form and type your name, phone or email, we keep those details even if you do not send the form, so that we can contact you once and help you complete the booking (legitimate interest). We do not use them for advertising. Without a booking, the contact details are deleted after 30 days. If you do not want to be contacted, tell us at <a href="mailto:{EMAIL}">{EMAIL}</a>.</li></ul>
 <h2>When you book a service</h2>
 <p>We process your name, contact details, flight details, pick-up and drop-off addresses, number of passengers and any notes you give us, to provide the service (performance of a contract) and to meet tax and accounting obligations. The necessary details are shared with the driver who carries out the service. If the booking comes from an agency or partner, we receive these details from them.</p>
 <p>We keep the data for as long as needed for the service and then for the period required by law for tax purposes.</p>
@@ -558,14 +562,16 @@ PRIV = {
 <p>Our team and drivers use an internal app to organise services. Drivers\' location is recorded only when they update the status of a service, and is visible only to management. Agencies and partners never have access to location data.</p>
 <h2>Your rights</h2>
 <p>You can request access to, rectification, erasure, restriction or portability of your data, or object to its processing, by writing to <a href="mailto:{EMAIL}">{EMAIL}</a>. You can also lodge a complaint with the Portuguese data protection authority, CNPD (<a href="https://www.cnpd.pt" rel="noopener">www.cnpd.pt</a>).</p>''',
- 'es': f'''<p>Última actualización: octubre de 2026.</p>
+ 'es': f'''<p>Última actualización: diciembre de 2026.</p>
 <h2>Responsable de sus datos</h2>
 <p>{LEGAL["name"]} (Dark Diamond Luxury), NIF {LEGAL["nipc"]}, {ADDR}, Portugal. Contacto: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>Este sitio</h2>
 <ul><li>No utiliza cookies.</li>
 <li>Cuando envía el formulario de reserva, guardamos la solicitud (servicio, trayecto, fecha, hora, vuelo, pasajeros, maletas, nombre, teléfono, email y notas) en nuestro sistema de gestión de servicios (Supabase), solo para responderle y organizar el servicio. Si no reserva, borramos la solicitud.</li>
 <li>El formulario también abre WhatsApp con el mensaje listo. Lo que envíe por allí pasa a ser tratado por WhatsApp (Meta) y por nosotros.</li>
-<li>Contamos las visitas de forma anónima con GoatCounter, sin cookies y sin identificar a los visitantes.</li></ul>
+<li>Contamos las visitas de forma anónima con GoatCounter, sin cookies y sin identificar a los visitantes.</li>
+<li>Para conocer la demanda, registramos cada visita con la ciudad y el país aproximados, la página de entrada y de dónde viene (por ejemplo, Google). La dirección IP solo se usa en ese momento para calcular la ciudad y no se guarda.</li>
+<li>Si empieza a rellenar el formulario de reserva y escribe su nombre, teléfono o email, guardamos esos datos aunque no llegue a enviarlo, para poder contactarle una vez y ayudarle a completar la reserva (interés legítimo). No los usamos para publicidad. Sin reserva, el contacto se borra a los 30 días. Si no desea ser contactado, díganoslo en <a href="mailto:{EMAIL}">{EMAIL}</a>.</li></ul>
 <h2>Cuando reserva un servicio</h2>
 <p>Tratamos su nombre, datos de contacto, datos del vuelo, direcciones de recogida y destino, número de pasajeros y las notas que nos facilite, para prestar el servicio (ejecución del contrato) y cumplir obligaciones fiscales y contables. Los datos necesarios se comparten con el chófer que realiza el servicio. Si la reserva llega a través de una agencia o partner, recibimos estos datos de ellos.</p>
 <p>Conservamos los datos mientras sean necesarios para el servicio y, después, durante el plazo exigido por la ley a efectos fiscales.</p>
@@ -794,14 +800,16 @@ PAGES['legal']['fr'] = dict(
 <h2>Photographies</h2>
 <p>Les photographies de ce site sont illustratives et utilisées dans le cadre de la licence Unsplash. Les auteurs sont crédités en bas de page.</p>""")])
 
-PRIV['fr'] = f"""<p>Dernière mise à jour : octobre 2026.</p>
+PRIV['fr'] = f"""<p>Dernière mise à jour : décembre 2026.</p>
 <h2>Qui est responsable de vos données</h2>
 <p>{LEGAL["name"]} (Dark Diamond Luxury), NIPC {LEGAL["nipc"]}, {ADDR}. Contact : <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>Ce site</h2>
 <ul><li>N'utilise pas de cookies.</li>
 <li>Quand vous envoyez le formulaire de réservation, nous enregistrons la demande (service, trajet, date, heure, vol, passagers, bagages, nom, téléphone, email et notes) dans notre système de gestion des services (Supabase), uniquement pour vous répondre et organiser le service. Sans réservation, la demande est supprimée.</li>
 <li>Le formulaire ouvre aussi WhatsApp avec le message prêt. Ce que vous y envoyez est traité par WhatsApp (Meta) et par nous.</li>
-<li>Nous comptons les visites de façon anonyme avec GoatCounter, sans cookies et sans identifier les visiteurs.</li></ul>
+<li>Nous comptons les visites de façon anonyme avec GoatCounter, sans cookies et sans identifier les visiteurs.</li>
+<li>Pour comprendre la demande, nous enregistrons chaque visite avec la ville et le pays approximatifs, la page d'entrée et sa provenance (par exemple, Google). L'adresse IP sert uniquement à ce moment-là à déterminer la ville et n'est pas conservée.</li>
+<li>Si vous commencez à remplir le formulaire de réservation et saisissez votre nom, téléphone ou e-mail, nous conservons ces données même si vous ne l'envoyez pas, afin de vous contacter une fois et de vous aider à finaliser la réservation (intérêt légitime). Nous ne les utilisons pas à des fins publicitaires. Sans réservation, ces coordonnées sont supprimées au bout de 30 jours. Si vous ne souhaitez pas être contacté, écrivez-nous à <a href="mailto:{EMAIL}">{EMAIL}</a>.</li></ul>
 <h2>Quand vous réservez un service</h2>
 <p>Nous traitons le nom, le contact, les données du vol, les adresses de prise en charge et de destination, le nombre de passagers et vos notes, pour assurer le service (exécution du contrat) et respecter nos obligations fiscales et comptables. Les données nécessaires sont partagées avec le chauffeur qui effectue le service. Si la réservation vient d'une agence ou d'un partenaire, nous recevons ces données de leur part.</p>
 <p>Nous conservons les données tant qu'elles sont nécessaires au service, puis pendant la durée exigée par la loi à des fins fiscales.</p>

@@ -105,6 +105,19 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  else if(a.closest('.lang'))ev='lingua-'+(a.getAttribute('hreflang')||'');else if(h.indexOf('#reservar')>-1)ev='botao-reservar';
  if(ev)gcEv(ev,location.pathname)},true);
 document.addEventListener('toggle',function(e){var d=e.target;if(d.matches&&d.matches('.faq details')&&d.open){var q=d.querySelector('summary');gcEv('faq/'+(q?q.textContent.trim():''),location.pathname)}},true);
+/* Avisos ao escritório (app): uma visita = um aviso; a reserva a meio também avisa. Sem cookies: só um número aleatório desta visita,
+   guardado no separador (sessionStorage). A cidade é calculada no servidor e o IP não é guardado. ?equipa=1 desliga neste aparelho. */
+(function(){var U='https://ccwzqtdxugutkgdupgxc.supabase.co/functions/v1/site-sinal';window.ddlSinal=function(){};try{
+ var q=new URLSearchParams(location.search);if(q.get('equipa')==='1')localStorage.setItem('ddl_equipa','1');if(q.get('equipa')==='0')localStorage.removeItem('ddl_equipa');
+ if(localStorage.getItem('ddl_equipa')||navigator.webdriver||!/darkdiamondluxury[.]pt$/.test(location.hostname))return;
+ var send=function(b){try{fetch(U,{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify(b)})}catch(e){}};
+ var sid=sessionStorage.getItem('ddl_sid');
+ if(!sid){sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Math.random().toString(36).slice(2)+Date.now().toString(36));sessionStorage.setItem('ddl_sid',sid);
+  send({ev:'visita',sid:sid,lang:document.documentElement.lang,path:location.pathname,title:/^[/](pt[/]|es[/]|fr[/])?$/.test(location.pathname)?'Página inicial':(document.title.split(/ [|·–—] /).filter(function(x){return !/Dark Diamond/.test(x)})[0]||document.title),ref:document.referrer,utm:q.get('utm_source')||'',
+   tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),mobile:matchMedia('(pointer:coarse)').matches});}
+ else send({ev:'pagina',sid:sid});
+ window.ddlSinal=function(b){b.sid=sid;send(b)};
+}catch(e){}})();
 </script>
 </body>
 </html>

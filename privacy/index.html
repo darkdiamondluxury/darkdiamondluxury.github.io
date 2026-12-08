@@ -38,14 +38,16 @@
 </header>
 <main>
 <section class="phero plain"><div class="in"><p class="crumbs"><a href="/">Home</a> / Privacy</p><h1 class="display">Privacy policy</h1><p class="lead">What we collect, why, and your rights.</p></div></section>
-<section class="sec"><div class="wrap prose"><p>Last updated: October 2026.</p>
+<section class="sec"><div class="wrap prose"><p>Last updated: December 2026.</p>
 <h2>Who is responsible for your data</h2>
 <p>Artur Danilo, Unipessoal Lda (Dark Diamond Luxury), VAT no. 515565458, Av. Vergílio Ferreira, Lote 764, 6.º Esq., 1950-339 Lisboa, Portugal. Contact: <a href="mailto:geral@darkdiamondluxury.pt">geral@darkdiamondluxury.pt</a>.</p>
 <h2>This website</h2>
 <ul><li>It does not use cookies.</li>
 <li>When you send the booking form, we store the request (service, route, date, time, flight, passengers, luggage, name, phone, email and notes) in our service management system (Supabase), only to reply to you and organise the service. If you do not book, we delete the request.</li>
 <li>The form also opens WhatsApp with the message ready. What you send there is processed by WhatsApp (Meta) and by us.</li>
-<li>We count visits anonymously with GoatCounter, without cookies and without identifying visitors.</li></ul>
+<li>We count visits anonymously with GoatCounter, without cookies and without identifying visitors.</li>
+<li>To understand demand, we record each visit with the approximate city and country, the landing page and where the visit came from (for example, Google). The IP address is only used at that moment to work out the city and is not stored.</li>
+<li>If you start filling in the booking form and type your name, phone or email, we keep those details even if you do not send the form, so that we can contact you once and help you complete the booking (legitimate interest). We do not use them for advertising. Without a booking, the contact details are deleted after 30 days. If you do not want to be contacted, tell us at <a href="mailto:geral@darkdiamondluxury.pt">geral@darkdiamondluxury.pt</a>.</li></ul>
 <h2>When you book a service</h2>
 <p>We process your name, contact details, flight details, pick-up and drop-off addresses, number of passengers and any notes you give us, to provide the service (performance of a contract) and to meet tax and accounting obligations. The necessary details are shared with the driver who carries out the service. If the booking comes from an agency or partner, we receive these details from them.</p>
 <p>We keep the data for as long as needed for the service and then for the period required by law for tax purposes.</p>
@@ -109,6 +111,19 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  else if(a.closest('.lang'))ev='lingua-'+(a.getAttribute('hreflang')||'');else if(h.indexOf('#reservar')>-1)ev='botao-reservar';
  if(ev)gcEv(ev,location.pathname)},true);
 document.addEventListener('toggle',function(e){var d=e.target;if(d.matches&&d.matches('.faq details')&&d.open){var q=d.querySelector('summary');gcEv('faq/'+(q?q.textContent.trim():''),location.pathname)}},true);
+/* Avisos ao escritório (app): uma visita = um aviso; a reserva a meio também avisa. Sem cookies: só um número aleatório desta visita,
+   guardado no separador (sessionStorage). A cidade é calculada no servidor e o IP não é guardado. ?equipa=1 desliga neste aparelho. */
+(function(){var U='https://ccwzqtdxugutkgdupgxc.supabase.co/functions/v1/site-sinal';window.ddlSinal=function(){};try{
+ var q=new URLSearchParams(location.search);if(q.get('equipa')==='1')localStorage.setItem('ddl_equipa','1');if(q.get('equipa')==='0')localStorage.removeItem('ddl_equipa');
+ if(localStorage.getItem('ddl_equipa')||navigator.webdriver||!/darkdiamondluxury[.]pt$/.test(location.hostname))return;
+ var send=function(b){try{fetch(U,{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify(b)})}catch(e){}};
+ var sid=sessionStorage.getItem('ddl_sid');
+ if(!sid){sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Math.random().toString(36).slice(2)+Date.now().toString(36));sessionStorage.setItem('ddl_sid',sid);
+  send({ev:'visita',sid:sid,lang:document.documentElement.lang,path:location.pathname,title:/^[/](pt[/]|es[/]|fr[/])?$/.test(location.pathname)?'Página inicial':(document.title.split(/ [|·–—] /).filter(function(x){return !/Dark Diamond/.test(x)})[0]||document.title),ref:document.referrer,utm:q.get('utm_source')||'',
+   tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),mobile:matchMedia('(pointer:coarse)').matches});}
+ else send({ev:'pagina',sid:sid});
+ window.ddlSinal=function(b){b.sid=sid;send(b)};
+}catch(e){}})();
 </script>
 </body>
 </html>

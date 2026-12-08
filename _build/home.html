@@ -427,6 +427,7 @@ footer{padding-bottom:96px}
 .sp-tel{display:flex;gap:8px}
 .sp-tel select{flex:0 0 auto;width:auto;min-width:108px;padding-right:34px;background:var(--black) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F1DBA0' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
 .sp-tel input{flex:1;min-width:0}
+.sp-priv{margin:-4px 0 0;font-size:.8rem;line-height:1.4;color:rgba(10,9,8,.6);max-width:46ch}
 .sp-extra{justify-self:start;background:none;border:0;color:var(--black);text-decoration:underline;text-underline-offset:.2em;font-size:.92rem;min-height:44px;padding:0 2px;cursor:pointer}
 .sp-sum{margin:18px 0 0;background:rgba(10,9,8,.08);border-radius:16px;padding:4px 16px}
 .sp-sum>div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;color:var(--black)}
@@ -685,7 +686,7 @@ const SP_TXT = {
   h4:'Quantos viajam?',l4:'Assim escolhemos a viatura certa para o grupo e para as malas.',pax:'Passageiros',bags:'Malas de porão',bagsSub:'as grandes',cabin:'Bagagem de mão',cabinSub:'mochilas e malas pequenas',
   carT:'Viatura',carAuto:'Sugerida para o seu grupo',cars:[['E','Classe E','Executivo, até 3 passageiros'],['V','Classe V','Até 6 passageiros e malas'],['T','Vito','Até 8 passageiros'],['S','Classe S','Topo de gama, até 3 passageiros'],['P','Sprinter','Grupos até 15 passageiros'],['M','Minibus','Grupos até 21 passageiros']],
   extrasT:'Precisa de algo mais? (opcional)',extras:['Cadeira de criança','Assento elevatório','Paragem pelo caminho','Saco de golfe','Ski ou bicicleta','Carrinho de bebé','Cadeira de rodas','Animal de estimação','Água e carregadores'],
-  h5:'Como o contactamos?',l5:'Respondemos no WhatsApp com a confirmação e o preço.',name:'Nome',namePh:'O seu nome',phone:'Telefone / WhatsApp',cc:'Indicativo do país',
+  priv:'Guardamos o seu contacto só para o podermos ajudar a concluir a reserva.',h5:'Como o contactamos?',l5:'Respondemos no WhatsApp com a confirmação e o preço.',name:'Nome',namePh:'O seu nome',phone:'Telefone / WhatsApp',cc:'Indicativo do país',
   flight:'Número do voo (opcional): com ele acompanhamos atrasos',moreBtn:'Adicionar email ou outro pedido',email:'Email (opcional)',notes:'Outro pedido (opcional)',notesPh:'Algo que não esteja nas opções',
   h6:'Está tudo certo?',l6:'Confirme o pedido. Pode alterar qualquer ponto antes de enviar.',edit:'Alterar',
   r:{car:'Viatura',svc:'Serviço',dest:'Destino',pick:'Recolha',start:'Início',when:'Quando',land:'Aterragem',pax:'Passageiros e malas',extras:'Extras',contact:'Contacto',flight:'Voo',email:'Email',notes:'Outro pedido'},
@@ -705,7 +706,7 @@ const SP_TXT = {
   h4:'How many are travelling?',l4:'So we choose the right car for the group and the luggage.',pax:'Passengers',bags:'Checked bags',bagsSub:'the large ones',cabin:'Hand luggage',cabinSub:'backpacks and small cases',
   carT:'Vehicle',carAuto:'Suggested for your group',cars:[['E','E-Class','Executive, up to 3 passengers'],['V','V-Class','Up to 6 passengers and luggage'],['T','Vito','Up to 8 passengers'],['S','S-Class','Flagship, up to 3 passengers'],['P','Sprinter','Groups of up to 15'],['M','Minibus','Groups of up to 21']],
   extrasT:'Anything else? (optional)',extras:['Child seat','Booster seat','Stop on the way','Golf bag','Ski or bike','Pushchair','Wheelchair','Pet','Water and chargers'],
-  h5:'How do we reach you?',l5:'We reply on WhatsApp with the confirmation and the price.',name:'Name',namePh:'Your name',phone:'Phone / WhatsApp',cc:'Country code',
+  priv:'We keep your contact details only to help you complete your booking.',h5:'How do we reach you?',l5:'We reply on WhatsApp with the confirmation and the price.',name:'Name',namePh:'Your name',phone:'Phone / WhatsApp',cc:'Country code',
   flight:'Flight number (optional): it lets us track delays',moreBtn:'Add email or another request',email:'Email (optional)',notes:'Other request (optional)',notesPh:'Anything not in the options',
   h6:'Is everything right?',l6:'Confirm your request. You can change anything before sending.',edit:'Change',
   r:{car:'Vehicle',svc:'Service',dest:'Destination',pick:'Pick-up',start:'Start',when:'When',land:'Landing',pax:'Passengers and luggage',extras:'Extras',contact:'Contact',flight:'Flight',email:'Email',notes:'Other request'},
@@ -725,7 +726,7 @@ const SP_TXT = {
   h4:'¿Cuántos viajan?',l4:'Así elegimos el vehículo adecuado para el grupo y el equipaje.',pax:'Pasajeros',bags:'Maletas facturadas',bagsSub:'las grandes',cabin:'Equipaje de mano',cabinSub:'mochilas y maletas pequeñas',
   carT:'Vehículo',carAuto:'Sugerido para su grupo',cars:[['E','Clase E','Ejecutivo, hasta 3 pasajeros'],['V','Clase V','Hasta 6 pasajeros y equipaje'],['T','Vito','Hasta 8 pasajeros'],['S','Clase S','Gama alta, hasta 3 pasajeros'],['P','Sprinter','Grupos de hasta 15'],['M','Minibús','Grupos de hasta 21']],
   extrasT:'¿Necesita algo más? (opcional)',extras:['Silla infantil','Elevador','Parada en el camino','Bolsa de golf','Esquí o bicicleta','Cochecito','Silla de ruedas','Mascota','Agua y cargadores'],
-  h5:'¿Cómo le contactamos?',l5:'Respondemos por WhatsApp con la confirmación y el precio.',name:'Nombre',namePh:'Su nombre',phone:'Teléfono / WhatsApp',cc:'Prefijo del país',
+  priv:'Guardamos su contacto solo para poder ayudarle a completar la reserva.',h5:'¿Cómo le contactamos?',l5:'Respondemos por WhatsApp con la confirmación y el precio.',name:'Nombre',namePh:'Su nombre',phone:'Teléfono / WhatsApp',cc:'Prefijo del país',
   flight:'Número de vuelo (opcional): así seguimos los retrasos',moreBtn:'Añadir email u otra petición',email:'Email (opcional)',notes:'Otra petición (opcional)',notesPh:'Algo que no esté en las opciones',
   h6:'¿Está todo bien?',l6:'Confirme la solicitud. Puede cambiar cualquier punto antes de enviar.',edit:'Cambiar',
   r:{car:'Vehículo',svc:'Servicio',dest:'Destino',pick:'Recogida',start:'Inicio',when:'Cuándo',land:'Aterrizaje',pax:'Pasajeros y equipaje',extras:'Extras',contact:'Contacto',flight:'Vuelo',email:'Email',notes:'Otra petición'},
@@ -745,7 +746,7 @@ const SP_TXT = {
   h4:'Combien de voyageurs ?',l4:'Pour choisir le bon véhicule pour le groupe et les bagages.',pax:'Passagers',bags:'Valises en soute',bagsSub:'les grandes',cabin:'Bagages à main',cabinSub:'sacs à dos et petites valises',
   carT:'Véhicule',carAuto:'Suggéré pour votre groupe',cars:[['E','Classe E',"Exécutif, jusqu'à 3 passagers"],['V','Classe V',"Jusqu'à 6 passagers et bagages"],['T','Vito',"Jusqu'à 8 passagers"],['S','Classe S',"Haut de gamme, jusqu'à 3 passagers"],['P','Sprinter',"Groupes jusqu'à 15"],['M','Minibus',"Groupes jusqu'à 21"]],
   extrasT:"Besoin d'autre chose ? (facultatif)",extras:['Siège enfant','Rehausseur','Arrêt en chemin','Sac de golf','Ski ou vélo','Poussette','Fauteuil roulant','Animal de compagnie','Eau et chargeurs'],
-  h5:'Comment vous joindre ?',l5:'Nous répondons sur WhatsApp avec la confirmation et le prix.',name:'Nom',namePh:'Votre nom',phone:'Téléphone / WhatsApp',cc:'Indicatif du pays',
+  priv:'Nous conservons vos coordonnées uniquement pour vous aider à finaliser votre réservation.',h5:'Comment vous joindre ?',l5:'Nous répondons sur WhatsApp avec la confirmation et le prix.',name:'Nom',namePh:'Votre nom',phone:'Téléphone / WhatsApp',cc:'Indicatif du pays',
   flight:'Numéro de vol (facultatif) : il nous permet de suivre les retards',moreBtn:'Ajouter un email ou une autre demande',email:'Email (facultatif)',notes:'Autre demande (facultatif)',notesPh:'Ce qui ne figure pas dans les options',
   h6:'Tout est bon ?',l6:"Confirmez votre demande. Vous pouvez tout modifier avant l'envoi.",edit:'Modifier',
   r:{car:'Véhicule',svc:'Service',dest:'Destination',pick:'Prise en charge',start:'Départ',when:'Quand',land:'Atterrissage',pax:'Passagers et bagages',extras:'Extras',contact:'Contact',flight:'Vol',email:'Email',notes:'Autre demande'},
@@ -834,6 +835,7 @@ sp$('form').innerHTML = `
       <div><label for="spName" id="spNameL"></label><input id="spName" autocomplete="name" enterkeyhint="next"></div>
       <div><label for="spPhone" id="spPhoneL"></label><div class="sp-tel"><label class="sr" for="spCC" id="spCCL"></label><select id="spCC" autocomplete="tel-country-code"></select><input id="spPhone" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="done"></div></div>
       <div id="spFlightBox"><label for="spFlight" id="spFlightL"></label><input id="spFlight" placeholder="TP1351" autocomplete="off" autocapitalize="characters"></div>
+      <p class="sp-priv" id="spPriv"></p>
       <button type="button" class="sp-extra" id="spMoreBtn" aria-expanded="false"></button>
       <div id="spMoreBox" class="sp-fields" hidden>
         <div><label for="spEmail" id="spEmailL"></label><input id="spEmail" type="email" autocomplete="email"></div>
@@ -853,7 +855,7 @@ sp$('form').innerHTML = `
   <div class="sp-act" id="spAct"><button type="submit" class="btn" id="spNext"></button><button type="button" class="sp-back" id="spBack"></button></div>`;
 
 /* textos fixos */
-[['spCarT','carT'],['spH1','h1'],['spL1','l1'],['spDayT','day'],['spMinT','min'],['spH4','h4'],['spL4','l4'],['spExT','extrasT'],['spH5','h5'],['spL5','l5'],['spNameL','name'],['spPhoneL','phone'],['spCCL','cc'],['spFlightL','flight'],['spMoreBtn','moreBtn'],['spEmailL','email'],['spNotesL','notes'],['spH6','h6'],['spL6','l6'],['spH7','h7'],['spWa','wa'],['spAgain','again'],['spBack','back']].forEach(([id,k])=>{ sp$(id).textContent=ST[k]; });
+[['spCarT','carT'],['spH1','h1'],['spL1','l1'],['spDayT','day'],['spMinT','min'],['spH4','h4'],['spL4','l4'],['spExT','extrasT'],['spH5','h5'],['spL5','l5'],['spNameL','name'],['spPhoneL','phone'],['spCCL','cc'],['spFlightL','flight'],['spMoreBtn','moreBtn'],['spEmailL','email'],['spPriv','priv'],['spNotesL','notes'],['spH6','h6'],['spL6','l6'],['spH7','h7'],['spWa','wa'],['spAgain','again'],['spBack','back']].forEach(([id,k])=>{ sp$(id).textContent=ST[k]; });
 sp$('spCond').textContent=ST.cond; sp$('spCx1').textContent=ST.cx1; sp$('spCx2').textContent=ST.cx2; sp$('spTo').placeholder=ST.otherPh; sp$('spToGo').setAttribute('aria-label',ST.goAria); document.querySelector('label[for="spTo"]').textContent=ST.otherPh;
 sp$('spName').placeholder=ST.namePh; sp$('spNotes').placeholder=ST.notesPh;
 sp$('spCC').innerHTML=CCS.map(([c,n])=>`<option value="${n}">${c} ${n}</option>`).join('');
@@ -983,6 +985,18 @@ function spRenderSum(){
 }
 sp$('spSum').addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b){ spGo(+b.dataset.go,true); spFocusH(+b.dataset.go); } });
 
+/* sinal para a app (avisos ao escritório): início, passos e contacto; nunca bloqueia o formulário */
+let spSigOn=false;
+function spSig(step){ try{ if(!window.ddlSinal) return; spSigOn=true;
+  const ph=sp.phone.replace(/\D/g,'').length>=6?spPhoneFmt():'';
+  window.ddlSinal({ev:'form',step:step||sp.step,trip:{svc:sp.svc>=0?svcNames()[sp.svc]+(isAir()?' · '+(sp.dir===0?ST.arrS:ST.depS):''):'',to:sp.to.trim(),date:sp.date,
+    time:sp.hour>=0?pad2(sp.hour)+':'+(sp.min>=0?pad2(sp.min):'00'):'',pax:String(sp.pax),car:carName()||'',price:spPrice()||''},name:sp.name.trim(),phone:ph,email:sp.email.trim()}); }catch(e){} }
+/* o 1.º sinal espera um instante, para já levar a escolha que a pessoa acabou de fazer */
+const spSigFirst=()=>{ if(!spSigOn){ spSigOn=true; setTimeout(()=>spSig(),400); } };
+sp$('form').addEventListener('click',spSigFirst,{capture:true,passive:true});
+sp$('form').addEventListener('input',spSigFirst,{capture:true,passive:true});
+['spName','spPhone','spEmail'].forEach(id=>sp$(id).addEventListener('change',()=>spSig()));
+const spDone=()=>{ try{ window.ddlSinal&&window.ddlSinal({ev:'feito'}); }catch(e){} };
 /* navegação */
 let spNoteT=0;
 function spNote(tx){ const n=sp$('spNote'); n.textContent=tx; n.classList.remove('on'); void n.offsetWidth; n.classList.add('on'); clearTimeout(spNoteT); spNoteT=setTimeout(()=>n.classList.remove('on'),3200); }
@@ -1018,6 +1032,7 @@ function spFocusH(n){ const h=sp$('spH'+n); if(h) h.focus({preventScroll:true});
 function spAdvance(){
   const n=sp.step; if(!spValid(n)) return;
   if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'reserva-passo-'+n,title:'Reserva: passo '+n+' concluído',event:true});
+  spSig(n+1);
   if(n<6){ spNote(spNotes[n]()); spGo(n+1); spScrollToForm(); spFocusH(n+1); return; }
   spSend();
 }
@@ -1031,7 +1046,7 @@ function spSend(){
     const arr=isAir()&&sp.dir===0, dep=isAir()&&sp.dir===1, [y,m,d]=sp.date.split('-');
     const msg=t.msg({svc:t.svcs[sp.svc],from:(arr?t.airport:dep?sp.to.trim():'')||'—',to:(arr?sp.to.trim():dep?t.airport:sp.to.trim())||'—',date:`${d}/${m}/${y}`,time:`${pad2(sp.hour)}:${pad2(sp.min)}`,
       pax:String(sp.pax),bags:String(sp.bags),cabin:String(sp.cabin),flight:arr?sp.flight.trim().toUpperCase():'',name:sp.name.trim()||'—',notes:[carName()?ST.r.car+': '+carName():'',spPrice()?PR_T[2]+': '+spPrice():'',sp.extras.join(', '),sp.notes.trim()].filter(Boolean).join(' · ')});
-    if(window.gcEv) gcEv('reserva-menos-24h',location.pathname);
+    if(window.gcEv) gcEv('reserva-menos-24h',location.pathname); spDone();
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank','noopener'); return; }
   const arr=isAir()&&sp.dir===0, dep=isAir()&&sp.dir===1;
   const pickup = arr ? t.airport : (dep || sp.svc===1) ? sp.to.trim() : '';
@@ -1047,7 +1062,7 @@ function spSend(){
     fetch(BK_URL,{method:'POST',keepalive:true,headers:{'content-type':'application/json',apikey:BK_KEY,authorization:'Bearer '+BK_KEY},
       body:JSON.stringify({p:{lang,service:t.svcs[sp.svc],direction:isAir()?t.dirs[sp.dir]:'',pickup,dropoff,date:sp.date,time,
         pax:String(sp.pax),bags:String(sp.bags),cabin:String(sp.cabin),flight,name:sp.name.trim(),phone,email:sp.email.trim(),notes,website:sp$('fWeb').value}})})
-      .then(r=>{ if(!r.ok) sp$('spSendErr').textContent=t.send_err; }).catch(()=>{ sp$('spSendErr').textContent=t.send_err; })
+      .then(r=>{ if(!r.ok) sp$('spSendErr').textContent=t.send_err; else spDone(); }).catch(()=>{ sp$('spSendErr').textContent=t.send_err; })
       .finally(()=>setBusy(b,false,ST.confirm));
   }catch(err){ setBusy(b,false,ST.confirm); }
   }
@@ -1083,7 +1098,7 @@ function spPay(){
     sp$('spH7').textContent=ST.paidH; sp$('spL7').textContent=ST.paidWait; sp$('spWa').textContent=''; sp.step=7;
     setTimeout(()=>{ spGo(7); jump(sp$('reservar')); },0);
     let n=0; const poll=()=>fetch(PAY_URL+'?estado='+encodeURIComponent(sid)).then(r=>r.json()).then(j=>{
-      if(j.status==='pago'){ sp$('spL7').textContent=ST.paidL; try{ localStorage.removeItem(SPKEY); }catch(e){} if(window.gcEv) gcEv('reserva-paga',location.pathname); }
+      if(j.status==='pago'){ spDone(); sp$('spL7').textContent=ST.paidL; try{ localStorage.removeItem(SPKEY); }catch(e){} if(window.gcEv) gcEv('reserva-paga',location.pathname); }
       else if(++n<10) setTimeout(poll,2000); else sp$('spL7').textContent=ST.paidLate; }).catch(()=>{ if(++n<10) setTimeout(poll,2000); else sp$('spL7').textContent=ST.paidLate; });
     poll(); return; }
   if(u.get('cancelado')){ history.replaceState(null,'',location.pathname+'#reservar'); sp.step=6; setTimeout(()=>{ spGo(6); sp$('spSendErr').textContent=ST.payCancel; jump(sp$('reservar')); },0); }
