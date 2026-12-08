@@ -83,6 +83,7 @@ def build_home(lang):
         '{{BK_URL}}': BOOKINGS_URL,
         '{{BK_KEY}}': BOOKINGS_KEY,
         '{{GOAT}}': GOAT,
+        '{{REVIEWS}}': reviews.home_html(lang, BOOKINGS_URL.rsplit('/', 1)[0] + '/', BOOKINGS_KEY),
     }
     for k, v in rep.items():
         tpl = tpl.replace(k, v)

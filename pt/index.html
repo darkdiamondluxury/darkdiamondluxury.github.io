@@ -474,6 +474,18 @@ footer{padding-bottom:96px}
 @media (max-width:680px){.nav>.btn{display:none}}@media (max-width:340px){.nav{gap:6px;padding-inline:10px}.lang a{padding:4px 4px;font-size:.7rem}.nav .menu summary{width:38px;height:38px}}
 .nav .menu nav a.mbook{margin-top:6px;background:var(--gold);color:var(--black);justify-content:center}
 @media (min-width:681px){.nav .menu nav a.mbook{display:none}}
+/* avaliações aprovadas */
+.revs{background:var(--green-2);padding:var(--gap) var(--pad)}
+.revs-in{max-width:1240px;margin:0 auto}
+.revs h2{font-size:clamp(2rem,4.4vw,3.6rem);color:var(--ink);max-width:16ch}
+.revs-list{margin-top:clamp(36px,6vh,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,5vw,64px)}
+.rev{margin:0}
+.rev-s{color:var(--gold);letter-spacing:.1em;font-size:1.05rem}
+.rev-s span{opacity:.22}
+.rev blockquote{margin:14px 0 0;color:var(--ink);font-size:1.1rem;line-height:1.6}
+.rev figcaption{margin-top:12px;color:var(--muted);font-size:.9rem}
+.revs-note{margin-top:clamp(36px,6vh,56px);color:var(--muted);font-size:.92rem}
+.revs-note a{color:var(--gold);text-underline-offset:.18em}
 </style>
 </head>
 <body>
@@ -564,6 +576,25 @@ footer{padding-bottom:96px}
       <a class="btn" href="#reservar" data-i18n="cta">Pedir orçamento</a>
     </div>
   </section>
+
+  <!-- AVALIAÇÕES (só aparece com avaliações aprovadas) -->
+  <section class="revs" id="avaliacoes" aria-labelledby="rv-h" hidden>
+    <div class="revs-in">
+      <h2 class="display" id="rv-h">O que dizem os clientes</h2>
+      <div class="revs-list" id="revsList"></div>
+      <p class="revs-note">As avaliações são moderadas para remover spam e conteúdo impróprio. <a href="/pt/avaliar/">Ver todas e deixar a sua</a></p>
+    </div>
+  </section>
+  <script>
+  (()=>{const U="https://ccwzqtdxugutkgdupgxc.supabase.co/rest/v1/rpc/",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNjd3pxdGR4dWd1dGtnZHVwZ3hjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwNjE1NTgsImV4cCI6MjEwNzYzNzU1OH0.xLQwoKKGOUXW3g4SN3B6wnRUcjO0EhXZ7dREUpzASBQ",L="pt";
+  const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  const fmt=new Intl.DateTimeFormat(L==='en'?'en-GB':L,{month:'long',year:'numeric'});
+  fetch(U+'get_reviews',{method:'POST',headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'},body:'{}'})
+   .then(r=>r.ok?r.json():[]).then(rows=>{rows=rows.filter(r=>r.comment).slice(0,6);if(!rows.length)return;
+    document.getElementById('revsList').innerHTML=rows.map(r=>'<figure class="rev"><p class="rev-s" aria-label="'+r.rating+'/5">'+'★'.repeat(r.rating)+'<span>'+'★'.repeat(5-r.rating)+'</span></p><blockquote>'+esc(r.comment)+'</blockquote><figcaption>'+esc(r.name)+' · '+fmt.format(new Date(r.month))+'</figcaption></figure>').join('');
+    document.getElementById('avaliacoes').hidden=false;}).catch(()=>{});
+  })();
+  </script>
 
   <!-- RESERVA -->
   <section class="book" id="reservar" aria-labelledby="b-h">

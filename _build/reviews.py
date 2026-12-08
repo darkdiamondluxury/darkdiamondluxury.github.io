@@ -109,3 +109,27 @@ fetch(U+'get_reviews',{{method:'POST',headers:H,body:'{{}}'}}).then(r=>r.ok?r.js
 }}).catch(()=>{{list.innerHTML='<p>'+T.empty+'</p>'}});
 }})();
 </script>'''
+
+
+def home_html(lang, rpc_base, key):
+    """Secção da página inicial: as aprovadas mais recentes. Fica escondida enquanto não houver nenhuma."""
+    from chrome import url
+    t = T[lang]
+    more = {'pt': 'Ver todas e deixar a sua', 'en': 'See all and leave yours', 'es': 'Ver todas y dejar la suya', 'fr': 'Tout voir et laisser le vôtre'}[lang]
+    return f'''<section class="revs" id="avaliacoes" aria-labelledby="rv-h" hidden>
+    <div class="revs-in">
+      <h2 class="display" id="rv-h">{t['list_h']}</h2>
+      <div class="revs-list" id="revsList"></div>
+      <p class="revs-note">{t['note']} <a href="{url('reviews', lang)}">{more}</a></p>
+    </div>
+  </section>
+  <script>
+  (()=>{{const U={json.dumps(rpc_base)},K={json.dumps(key)},L={json.dumps(lang)};
+  const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]);
+  const fmt=new Intl.DateTimeFormat(L==='en'?'en-GB':L,{{month:'long',year:'numeric'}});
+  fetch(U+'get_reviews',{{method:'POST',headers:{{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'}},body:'{{}}'}})
+   .then(r=>r.ok?r.json():[]).then(rows=>{{rows=rows.filter(r=>r.comment).slice(0,6);if(!rows.length)return;
+    document.getElementById('revsList').innerHTML=rows.map(r=>'<figure class="rev"><p class="rev-s" aria-label="'+r.rating+'/5">'+'★'.repeat(r.rating)+'<span>'+'★'.repeat(5-r.rating)+'</span></p><blockquote>'+esc(r.comment)+'</blockquote><figcaption>'+esc(r.name)+' · '+fmt.format(new Date(r.month))+'</figcaption></figure>').join('');
+    document.getElementById('avaliacoes').hidden=false;}}).catch(()=>{{}});
+  }})();
+  </script>'''
