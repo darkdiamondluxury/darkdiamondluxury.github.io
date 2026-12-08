@@ -62,13 +62,13 @@ def page_data(lang):
 def reviews_html(lang, rpc_base, key, esc):
     t = T[lang]
     star_btns = ''.join(
-        f'<button type="button" data-g="stars" data-v="{n}" aria-pressed="false" aria-label="{n} {t["star"] if n == 1 else t["stars"]}">'
-        + '★' * n + '</button>' for n in range(1, 6))
+        f'<button type="button" data-g="stars" data-v="{n}" aria-pressed="false" aria-label="{n} {t["star"] if n == 1 else t["stars"]}">★</button>'
+        for n in range(1, 6))
     js_t = {k: t[k] for k in ('err_stars', 'err_name', 'err_net', 'ok', 'empty')}
     return f'''<section class="ctab pf-sec" id="avaliar"><div class="wrap pf-wrap">
 <div><h2 class="display">{t['h']}</h2><p>{t['privacy']}</p></div>
 <form class="pf" id="rv" novalidate>
-  <p class="pf-q" id="rvq">{t['stars_q']}</p><div class="pf-chips rv-stars" role="group" aria-labelledby="rvq">{star_btns}</div>
+  <p class="pf-q" id="rvq">{t['stars_q']}</p><div class="rv-pick" role="group" aria-labelledby="rvq">{star_btns}</div>
   <div class="pf-fields">
     <label class="wide"><span>{t['name']}</span><input id="rvName" autocomplete="name" maxlength="80" required></label>
     <label class="wide"><span>{t['comment']}</span><textarea id="rvText" maxlength="1500" rows="4"></textarea></label>
@@ -87,8 +87,10 @@ def reviews_html(lang, rpc_base, key, esc):
 const H={{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'}};
 const f=document.getElementById('rv'),err=document.getElementById('rvErr'),send=document.getElementById('rvSend'),list=document.getElementById('rvList');
 let stars=0;
+const sb=[...f.querySelectorAll('[data-g="stars"]')],paint=n=>sb.forEach(x=>x.classList.toggle('on',+x.dataset.v<=n));
 f.addEventListener('click',e=>{{const b=e.target.closest('[data-g="stars"]');if(!b)return;stars=+b.dataset.v;
-  f.querySelectorAll('[data-g="stars"]').forEach(x=>x.setAttribute('aria-pressed',x===b));}});
+  sb.forEach(x=>x.setAttribute('aria-pressed',x===b));paint(stars);}});
+sb.forEach(x=>{{x.addEventListener('mouseenter',()=>paint(+x.dataset.v));x.addEventListener('mouseleave',()=>paint(stars));}});
 f.addEventListener('submit',async e=>{{e.preventDefault();err.textContent='';
   const name=document.getElementById('rvName').value.trim(),comment=document.getElementById('rvText').value.trim();
   if(!stars){{err.textContent=T.err_stars;return}} if(!name){{err.textContent=T.err_name;return}}
