@@ -1,4 +1,6 @@
-# Tabela de preços do site (versão final de 25/11/2026, documento do Projeto "claude/tabela-precos-site.md").
+# Tabela de preços do site (versão de 14/12/2026: tudo -10 % a pedido do Bruno, B12; documento do Projeto "claude/tabela-precos-site.md").
+# Regra da descida: (preço − custos que só passam por nós) × 0,9, arredondado ao euro, + esses custos.
+# Custos que não descem: ponte 25 de Abril (Caparica, Aroeira) +2/+5 €, Vasco da Gama (Alcochete) +3/+8 €, ferry de Tróia (viatura ida e volta + lugares).
 # Valores em euros, IVA incluído, preço final para o cliente. Transfers só ida, a partir do aeroporto ou de Lisboa.
 # Para mudar um preço: alterar aqui e voltar a gerar o site. Nada mais no código tem valores.
 
@@ -17,94 +19,94 @@ def _n(pt, en=None, es=None, fr=None):
 # Grupos de destinos: (nome, [(nome do destino, km, [E, V, Vito, S, Sprinter, Minibus]), ...])
 TRANSFERS = [
     (_n('Lisboa', 'Lisbon', 'Lisboa', 'Lisbonne'), [
-        (_n('Lisboa (aeroporto ↔ cidade)', 'Lisbon (airport ↔ city)', 'Lisboa (aeropuerto ↔ ciudad)', 'Lisbonne (aéroport ↔ ville)'), 15, [49, 69, 79, 89, 129, 159]),
+        (_n('Lisboa (aeroporto ↔ cidade)', 'Lisbon (airport ↔ city)', 'Lisboa (aeropuerto ↔ ciudad)', 'Lisbonne (aéroport ↔ ville)'), 15, [44, 62, 71, 80, 116, 143]),
     ]),
     (_n('Linha de Cascais e Sintra', 'Cascais coast and Sintra', 'Costa de Cascais y Sintra', 'Côte de Cascais et Sintra'), [
-        (_n('Oeiras'), 23, [55, 75, 86, 97, 137, 168]),
-        (_n('Taguspark'), 23, [55, 75, 86, 97, 137, 168]),
-        (_n('Carcavelos'), 27, [55, 75, 86, 97, 137, 168]),
-        (_n('Estoril'), 31, [59, 80, 90, 102, 143, 174]),
-        (_n('Sintra'), 29, [59, 80, 90, 102, 143, 174]),
-        (_n('Cascais'), 36, [65, 86, 97, 110, 151, 183]),
-        (_n('Guincho'), 39, [69, 91, 102, 115, 157, 189]),
+        (_n('Oeiras'), 23, [50, 68, 77, 87, 123, 151]),
+        (_n('Taguspark'), 23, [50, 68, 77, 87, 123, 151]),
+        (_n('Carcavelos'), 27, [50, 68, 77, 87, 123, 151]),
+        (_n('Estoril'), 31, [53, 72, 81, 92, 129, 157]),
+        (_n('Sintra'), 29, [53, 72, 81, 92, 129, 157]),
+        (_n('Cascais'), 36, [59, 77, 87, 99, 136, 165]),
+        (_n('Guincho'), 39, [62, 82, 92, 104, 141, 170]),
     ]),
     (_n('Margem Sul', 'South of the Tagus', 'Sur del Tajo', 'Rive sud du Tage'), [
-        (_n('Costa da Caparica'), 22, [57, 77, 88, 99, 142, 173]),
-        (_n('Aroeira'), 27, [61, 82, 92, 104, 148, 179]),
-        (_n('Alcochete'), 29, [62, 83, 93, 105, 151, 182]),
-        (_n('Sesimbra'), 44, [95, 118, 132, 149, 193, 228]),
-        (_n('Palmela'), 46, [97, 121, 134, 151, 196, 231]),
-        (_n('Setúbal'), 49, [99, 123, 137, 154, 199, 234]),
-        (_n('Tróia por barco ¹', 'Tróia by ferry ¹', 'Tróia en ferry ¹', 'Tróia en ferry ¹'), 49, [178, 219, 245, 250, 380, 450]),
-        (_n('Tróia por Alcácer', 'Tróia via Alcácer', 'Tróia por Alcácer', 'Tróia via Alcácer'), 137, [295, 333, 362, 408, 476, 530]),
-        (_n('Comporta'), 118, [255, 290, 316, 357, 417, 468]),
+        (_n('Costa da Caparica'), 22, [52, 70, 79, 89, 128, 156]),
+        (_n('Aroeira'), 27, [55, 74, 83, 94, 134, 162]),
+        (_n('Alcochete'), 29, [56, 75, 84, 95, 137, 165]),
+        (_n('Sesimbra'), 44, [86, 106, 119, 134, 174, 205]),
+        (_n('Palmela'), 46, [87, 109, 121, 136, 176, 208]),
+        (_n('Setúbal'), 49, [89, 111, 123, 139, 179, 211]),
+        (_n('Tróia por barco ¹', 'Tróia by ferry ¹', 'Tróia en ferry ¹', 'Tróia en ferry ¹'), 49, [167, 205, 230, 232, 358, 424]),
+        (_n('Tróia por Alcácer', 'Tróia via Alcácer', 'Tróia por Alcácer', 'Tróia via Alcácer'), 137, [266, 300, 326, 367, 428, 477]),
+        (_n('Comporta'), 118, [230, 261, 284, 321, 375, 421]),
     ]),
     (_n('Oeste', 'West coast', 'Oeste', 'Ouest'), [
-        (_n('Mafra'), 35, [89, 112, 125, 141, 185, 219]),
-        (_n('Ericeira'), 46, [95, 118, 132, 149, 193, 228]),
-        (_n('Torres Vedras'), 46, [95, 118, 132, 149, 193, 228]),
-        (_n('Santa Cruz'), 61, [109, 134, 148, 167, 213, 249]),
-        (_n('Óbidos'), 80, [179, 209, 228, 258, 311, 354]),
-        (_n("Praia d'El Rey"), 93, [205, 237, 258, 292, 347, 393]),
-        (_n('Peniche'), 97, [213, 245, 268, 302, 359, 405]),
+        (_n('Mafra'), 35, [80, 101, 113, 127, 167, 197]),
+        (_n('Ericeira'), 46, [86, 106, 119, 134, 174, 205]),
+        (_n('Torres Vedras'), 46, [86, 106, 119, 134, 174, 205]),
+        (_n('Santa Cruz'), 61, [98, 121, 133, 150, 192, 224]),
+        (_n('Óbidos'), 80, [161, 188, 205, 232, 280, 319]),
+        (_n("Praia d'El Rey"), 93, [185, 213, 232, 263, 312, 354]),
+        (_n('Peniche'), 97, [192, 221, 241, 272, 323, 365]),
     ]),
     (_n('Centro', 'Centre', 'Centro', 'Centre'), [
-        (_n('Nazaré'), 118, [255, 290, 316, 357, 417, 468]),
-        (_n('Alcobaça'), 118, [255, 290, 316, 357, 417, 468]),
-        (_n('Fátima'), 120, [259, 295, 320, 362, 423, 474]),
-        (_n('Tomar'), 130, [279, 316, 344, 388, 451, 504]),
-        (_n('Leiria'), 139, [297, 336, 364, 411, 476, 531]),
-        (_n('Figueira da Foz'), 193, [405, 452, 488, 552, 627, 693]),
-        (_n('Coimbra'), 199, [417, 465, 502, 567, 644, 711]),
-        (_n('Buçaco', 'Buçaco', 'Buçaco', 'Buçaco'), 225, [469, 520, 562, 635, 717, 789]),
+        (_n('Nazaré'), 118, [230, 261, 284, 321, 375, 421]),
+        (_n('Alcobaça'), 118, [230, 261, 284, 321, 375, 421]),
+        (_n('Fátima'), 120, [233, 266, 288, 326, 381, 427]),
+        (_n('Tomar'), 130, [251, 284, 310, 349, 406, 454]),
+        (_n('Leiria'), 139, [267, 302, 328, 370, 428, 478]),
+        (_n('Figueira da Foz'), 193, [365, 407, 439, 497, 564, 624]),
+        (_n('Coimbra'), 199, [375, 419, 452, 510, 580, 640]),
+        (_n('Buçaco', 'Buçaco', 'Buçaco', 'Buçaco'), 225, [422, 468, 506, 572, 645, 710]),
     ]),
     (_n('Alentejo'), [
-        (_n('Évora'), 133, [285, 323, 350, 396, 459, 513]),
-        (_n('Sines'), 158, [335, 376, 408, 461, 529, 588]),
-        (_n('Beja'), 175, [369, 413, 447, 505, 577, 639]),
+        (_n('Évora'), 133, [257, 291, 315, 356, 413, 462]),
+        (_n('Sines'), 158, [302, 338, 367, 415, 476, 529]),
+        (_n('Beja'), 175, [332, 372, 402, 455, 519, 575]),
     ]),
     (_n('Algarve'), [
-        (_n('Albufeira'), 254, [527, 583, 629, 710, 798, 876]),
-        (_n('Vilamoura'), 262, [543, 600, 647, 731, 821, 900]),
-        (_n('Faro'), 275, [569, 628, 677, 765, 857, 939]),
-        (_n('Lagos'), 294, [607, 669, 721, 814, 910, 996]),
+        (_n('Albufeira'), 254, [474, 525, 566, 639, 718, 788]),
+        (_n('Vilamoura'), 262, [489, 540, 582, 658, 739, 810]),
+        (_n('Faro'), 275, [512, 565, 609, 689, 771, 845]),
+        (_n('Lagos'), 294, [546, 602, 649, 733, 819, 896]),
     ]),
     (_n('Norte e interior', 'North and inland', 'Norte e interior', 'Nord et intérieur'), [
-        (_n('Covilhã'), 272, [563, 622, 670, 757, 849, 930]),
-        (_n('Viseu'), 284, [587, 647, 698, 788, 882, 966]),
-        (_n('Porto'), 306, [626, 689, 743, 839, 937, 1025]),
-        (_n('Régua / Douro', 'Régua / Douro Valley', 'Régua / Valle del Duero', 'Régua / Vallée du Douro'), 350, [679, 746, 804, 908, 1011, 1104]),
+        (_n('Covilhã'), 272, [507, 560, 603, 681, 764, 837]),
+        (_n('Viseu'), 284, [528, 582, 628, 709, 794, 869]),
+        (_n('Porto'), 306, [563, 620, 669, 755, 843, 923]),
+        (_n('Régua / Douro', 'Régua / Douro Valley', 'Régua / Valle del Duero', 'Régua / Vallée du Douro'), 350, [611, 671, 724, 817, 910, 994]),
     ]),
     (_n('Espanha', 'Spain', 'España', 'Espagne'), [
-        (_n('Badajoz'), 224, [467, 518, 560, 632, 714, 786]),
-        (_n('Sevilha', 'Seville', 'Sevilla', 'Séville'), 461, [812, 889, 957, 1081, 1197, 1304]),
-        (_n('Madrid'), 627, [1011, 1104, 1186, 1340, 1476, 1603]),
-        (_n('Marbella'), 712, [1113, 1213, 1303, 1473, 1619, 1756]),
+        (_n('Badajoz'), 224, [420, 466, 504, 569, 643, 707]),
+        (_n('Sevilha', 'Seville', 'Sevilla', 'Séville'), 461, [731, 800, 861, 973, 1077, 1174]),
+        (_n('Madrid'), 627, [910, 994, 1067, 1206, 1328, 1443]),
+        (_n('Marbella'), 712, [1002, 1092, 1173, 1326, 1457, 1580]),
     ]),
 ]
 
 # Tours tabeladas. None = sob orçamento (o botão leva ao pedido de orçamento).
 TOURS = [
-    (_n('Lisboa — 4 h', 'Lisbon — 4 h', 'Lisboa — 4 h', 'Lisbonne — 4 h'), [160, 180, 200, 280, 300, 320]),
-    (_n('Lisboa — 8 h', 'Lisbon — 8 h', 'Lisboa — 8 h', 'Lisbonne — 8 h'), [280, 315, 350, 490, 525, 560]),
-    (_n('Lisboa à noite — 3 h', 'Lisbon by night — 3 h', 'Lisboa de noche — 3 h', 'Lisbonne de nuit — 3 h'), [171, 186, 201, 261, 276, 291]),
-    (_n('Sintra e Cascais — 4 h', 'Sintra and Cascais — 4 h', 'Sintra y Cascais — 4 h', 'Sintra et Cascais — 4 h'), [185, 221, 247, 320, 376, 423]),
-    (_n('Queluz, Sintra, Cascais e Estoril — 8 h', 'Queluz, Sintra, Cascais and Estoril — 8 h', 'Queluz, Sintra, Cascais y Estoril — 8 h', 'Queluz, Sintra, Cascais et Estoril — 8 h'), [315, 367, 409, 548, 620, 683]),
-    (_n('Estoril e Cascais à noite — 3h30', 'Estoril and Cascais by night — 3h30', 'Estoril y Cascais de noche — 3h30', 'Estoril et Cascais de nuit — 3h30'), [216, 249, 273, 336, 390, 434]),
-    (_n('Sesimbra, Arrábida e Setúbal — 8 h', 'Sesimbra, Arrábida and Setúbal — 8 h', 'Sesimbra, Arrábida y Setúbal — 8 h', 'Sesimbra, Arrábida et Setúbal — 8 h'), [334, 387, 431, 565, 640, 704]),
-    (_n('Fátima — 4 h de visita', 'Fátima — 4 h visit', 'Fátima — 4 h de visita', 'Fátima — 4 h de visite'), [419, 475, 520, 642, 723, 794]),
-    (_n('Óbidos, Nazaré, Alcobaça e Fátima — 10 h', 'Óbidos, Nazaré, Alcobaça and Fátima — 10 h', 'Óbidos, Nazaré, Alcobaça y Fátima — 10 h', 'Óbidos, Nazaré, Alcobaça et Fátima — 10 h'), [489, 554, 606, 760, 849, 929]),
-    (_n('Évora — 4 h de visita', 'Évora — 4 h visit', 'Évora — 4 h de visita', 'Évora — 4 h de visite'), [445, 503, 550, 676, 759, 833]),
-    (_n('Évora, Arraiolos e Estremoz — 9 h', 'Évora, Arraiolos and Estremoz — 9 h', 'Évora, Arraiolos y Estremoz — 9 h', 'Évora, Arraiolos et Estremoz — 9 h'), [564, 633, 692, 851, 947, 1034]),
-    (_n('Coimbra e Buçaco — 12 h', 'Coimbra and Buçaco — 12 h', 'Coimbra y Buçaco — 12 h', 'Coimbra et Buçaco — 12 h'), [719, 801, 874, 1073, None, None]),
-    (_n('Porto — dia inteiro (4 h no Porto)', 'Porto — full day (4 h in Porto)', 'Oporto — día completo (4 h en Oporto)', 'Porto — journée complète (4 h à Porto)'), [786, 869, 943, 1119, None, None]),
-    (_n('Algarve — 12 h'), [789, 876, 952, 1150, None, None]),
+    (_n('Lisboa — 4 h', 'Lisbon — 4 h', 'Lisboa — 4 h', 'Lisbonne — 4 h'), [144, 162, 180, 252, 270, 288]),
+    (_n('Lisboa — 8 h', 'Lisbon — 8 h', 'Lisboa — 8 h', 'Lisbonne — 8 h'), [252, 284, 315, 441, 473, 504]),
+    (_n('Lisboa à noite — 3 h', 'Lisbon by night — 3 h', 'Lisboa de noche — 3 h', 'Lisbonne de nuit — 3 h'), [154, 167, 181, 235, 248, 262]),
+    (_n('Sintra e Cascais — 4 h', 'Sintra and Cascais — 4 h', 'Sintra y Cascais — 4 h', 'Sintra et Cascais — 4 h'), [167, 199, 222, 288, 338, 381]),
+    (_n('Queluz, Sintra, Cascais e Estoril — 8 h', 'Queluz, Sintra, Cascais and Estoril — 8 h', 'Queluz, Sintra, Cascais y Estoril — 8 h', 'Queluz, Sintra, Cascais et Estoril — 8 h'), [284, 330, 368, 493, 558, 615]),
+    (_n('Estoril e Cascais à noite — 3h30', 'Estoril and Cascais by night — 3h30', 'Estoril y Cascais de noche — 3h30', 'Estoril et Cascais de nuit — 3h30'), [194, 224, 246, 302, 351, 391]),
+    (_n('Sesimbra, Arrábida e Setúbal — 8 h', 'Sesimbra, Arrábida and Setúbal — 8 h', 'Sesimbra, Arrábida y Setúbal — 8 h', 'Sesimbra, Arrábida et Setúbal — 8 h'), [301, 348, 388, 509, 576, 634]),
+    (_n('Fátima — 4 h de visita', 'Fátima — 4 h visit', 'Fátima — 4 h de visita', 'Fátima — 4 h de visite'), [377, 428, 468, 578, 651, 715]),
+    (_n('Óbidos, Nazaré, Alcobaça e Fátima — 10 h', 'Óbidos, Nazaré, Alcobaça and Fátima — 10 h', 'Óbidos, Nazaré, Alcobaça y Fátima — 10 h', 'Óbidos, Nazaré, Alcobaça et Fátima — 10 h'), [440, 499, 545, 684, 764, 836]),
+    (_n('Évora — 4 h de visita', 'Évora — 4 h visit', 'Évora — 4 h de visita', 'Évora — 4 h de visite'), [401, 453, 495, 608, 683, 750]),
+    (_n('Évora, Arraiolos e Estremoz — 9 h', 'Évora, Arraiolos and Estremoz — 9 h', 'Évora, Arraiolos y Estremoz — 9 h', 'Évora, Arraiolos et Estremoz — 9 h'), [508, 570, 623, 766, 852, 931]),
+    (_n('Coimbra e Buçaco — 12 h', 'Coimbra and Buçaco — 12 h', 'Coimbra y Buçaco — 12 h', 'Coimbra et Buçaco — 12 h'), [647, 721, 787, 966, None, None]),
+    (_n('Porto — dia inteiro (4 h no Porto)', 'Porto — full day (4 h in Porto)', 'Oporto — día completo (4 h en Oporto)', 'Porto — journée complète (4 h à Porto)'), [707, 782, 849, 1007, None, None]),
+    (_n('Algarve — 12 h'), [710, 788, 857, 1035, None, None]),
 ]
 
 # Extras (secção 3 do documento, 25/11/2026)
-NIGHT_EUR = 51                       # só tours e serviços à disposição, 20h00–07h30; transfers sem suplemento
+NIGHT_EUR = 46                       # só tours e serviços à disposição, 20h00–07h30; transfers sem suplemento
 NIGHT_FROM, NIGHT_TO = '20h00', '07h30'
-EXTRA_15MIN = [10, 11, 13, 18, 19, 20]   # espera extra e paragem extra, por cada 15 min (E, V, Vito, S, Sprinter, Minibus)
+EXTRA_15MIN = [9, 10, 12, 16, 17, 18]   # espera extra e paragem extra, por cada 15 min (E, V, Vito, S, Sprinter, Minibus)
 ROUND_TRIP_PCT = 15                  # desconto no regresso, só reservas diretas no site
 CAPACITY = [3, 6, 8, 3, 15, 21]      # passageiros (tabela da CM)
 

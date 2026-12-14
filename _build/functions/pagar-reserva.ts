@@ -44,6 +44,7 @@ function lisbonEpoch(date: string, hour: number, min: number): number {
 }
 // Antecedência mínima para pagar online: 24 h; 48 h em Sprinter e minibus (decisão de 25/11/2026)
 const LEAD_H: Record<string, number> = { P: 48, M: 48 };
+const QHITS = new Map<string, number[]>();
 
 async function sha(s: string) { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32); }
 
@@ -75,6 +76,21 @@ Deno.serve(async (req) => {
   if (String(b.website || "") !== "") return json({ ok: true });
 
   const s = (k: string, n: number) => String(b[k] ?? "").trim().slice(0, n);
+
+  // Orçamento do último passo (B12, 14/12/2026): o site não leva preços; pede-os aqui só depois de origem, destino, data e hora,
+  // viatura e contactos preenchidos. Não guarda nada nem cria pagamento. O valor é o mesmo que depois se cobra (mesma função price).
+  if (b.quote === true) {
+    // travão simples contra quem tenta ler a tabela toda: 30 orçamentos por hora por endereço (em memória, por instância)
+    const qip = (req.headers.get("x-forwarded-for") || "").split(",")[0], now = Date.now();
+    const hits = (QHITS.get(qip) || []).filter((x) => now - x < 3600e3); hits.push(now); QHITS.set(qip, hits);
+    if (hits.length > 30) return json({ error: t.full }, 429);
+    const qsvc = Number(b.svc), qcar = s("car", 2), qto = s("to", 200), qi = CARS.indexOf(qcar), qk = qto.toLowerCase();
+    if (s("phone", 40).replace(/\D/g, "").length < 6 || !/^\d{4}-\d{2}-\d{2}$/.test(s("date", 10)) || qi < 0 || !qk) return json({ error: t.quote }, 400);
+    const extra15 = P.extra15[qi];
+    if ([0, 4, 5].includes(qsvc) && P.split[qk]) return json({ split: (P.split[qk] as [string, number[]][]).map(([n, p]) => [n, p[qi]]), extra15 });
+    const q = [0, 2, 4, 5].includes(qsvc) ? price(qsvc, qto, qcar, Number(b.hour) || 0, Number(b.min) || 0) : null;
+    return json({ eur: q ? q.eur : null, label: q ? q.label : null, extra15 });
+  }
   const svc = Number(b.svc), car = s("car", 2), to = s("to", 200), date = s("date", 10);
   const hour = Number(b.hour), min = Number(b.min), pax = Number(b.pax), bags = Number(b.bags) || 0, cabin = Number(b.cabin) || 0;
   if (![0, 2, 4, 5].includes(svc) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !(hour >= 0 && hour < 24) || !(min >= 0 && min < 60) || !(pax >= 1 && pax <= P.cap[CARS.indexOf(car)])) return json({ error: t.quote }, 400);

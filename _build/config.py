@@ -53,7 +53,7 @@ SLUGS = {
     'airport':  {'en': '/lisbon-airport-transfer/', 'pt': '/pt/transfer-aeroporto-lisboa/', 'es': '/es/traslado-aeropuerto-lisboa/'},
     'cruise':   {'en': '/lisbon-cruise-port-transfer/', 'pt': '/pt/transfer-terminal-cruzeiros-lisboa/', 'es': '/es/traslado-terminal-cruceros-lisboa/'},
     'chauffeur':   {'en': '/chauffeur-at-disposal-lisbon/', 'pt': '/pt/motorista-disposicao-lisboa/', 'es': '/es/chofer-a-disposicion-lisboa/'},
-    'prices':      {'en': '/prices/', 'pt': '/pt/precos/', 'es': '/es/precios/'},
+    'prices':      {'en': '/destinations-and-conditions/', 'pt': '/pt/destinos-e-condicoes/', 'es': '/es/destinos-y-condiciones/'},   # antiga página de preços (B12, 14/12)
     'tours':       {'en': '/private-tours-portugal/', 'pt': '/pt/tours-privados-portugal/', 'es': '/es/tours-privados-portugal/'},
     'events':      {'en': '/events-weddings-transport-portugal/', 'pt': '/pt/eventos-casamentos-transporte/', 'es': '/es/eventos-bodas-transporte/'},
     'longdistance': {'en': '/long-distance-transfers-portugal-spain/', 'pt': '/pt/transfers-longa-distancia/', 'es': '/es/traslados-larga-distancia/'},
@@ -81,7 +81,7 @@ SLUGS = {
 _FR = {
     'home': '/fr/', 'agencies': '/fr/agences/', 'airport': '/fr/transfert-aeroport-lisbonne/',
     'cruise': '/fr/transfert-port-croisieres-lisbonne/', 'chauffeur': '/fr/chauffeur-a-disposition-lisbonne/',
-    'prices': '/fr/tarifs/', 'tours': '/fr/tours-prives-portugal/', 'events': '/fr/evenements-mariages-transport/',
+    'prices': '/fr/destinations-et-conditions/', 'tours': '/fr/tours-prives-portugal/', 'events': '/fr/evenements-mariages-transport/',
     'longdistance': '/fr/transferts-longue-distance/',
     'd-sintra': '/fr/lisbonne-sintra/', 'd-cascais': '/fr/lisbonne-cascais/', 'd-comporta': '/fr/lisbonne-comporta/',
     'd-evora': '/fr/lisbonne-evora/', 'd-fatima': '/fr/lisbonne-fatima/', 'd-algarve': '/fr/lisbonne-algarve/',
@@ -97,7 +97,9 @@ for _k, _v in _FR.items():
 DESTS = ['d-sintra', 'd-cascais', 'd-arrabida', 'd-obidos', 'd-comporta', 'd-evora', 'd-fatima', 'd-algarve', 'd-porto', 'd-douro', 'd-madrid', 'd-sevilla', 'd-marbella']
 
 # Endereços antigos que passam a reencaminhar.
-REDIRECTS = {'/privacidade.html': SLUGS['privacy']['pt'], '/suporte.html': SLUGS['support']['pt'], '/avaliar/': SLUGS['reviews']['pt']}
+REDIRECTS = {'/privacidade.html': SLUGS['privacy']['pt'], '/suporte.html': SLUGS['support']['pt'], '/avaliar/': SLUGS['reviews']['pt'],
+             # B12 (14/12): a página de preços passou a Destinos e condições, sem valores
+             '/prices/': SLUGS['prices']['en'], '/pt/precos/': SLUGS['prices']['pt'], '/es/precios/': SLUGS['prices']['es'], '/fr/tarifs/': SLUGS['prices']['fr']}
 
 # Fotografias (Unsplash License), reutilizadas nas páginas.
 IMG = {

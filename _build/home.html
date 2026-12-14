@@ -494,7 +494,6 @@ footer{padding-bottom:96px}
         <div class="chips" id="pickChips" role="group" aria-labelledby="pickQ"></div>
         <p class="qhint" id="qHint" aria-live="polite"></p>
       </form>
-      <a class="hprice" href="{{PRICES_URL}}">{{SEE_PRICES}} <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -763,19 +762,24 @@ const PR_T = ({pt:['Preço','desde','Preço indicado no site','confirmado por es
 const TOUR_T = ({pt:['Que tour quer fazer?','Escolha uma tour da tabela ou escreva a sua ideia: fazemos orçamento.','Mais tours →','desde','Outra ideia de tour'],en:['Which tour would you like?','Pick a tour from our price list or write your own idea: we will send a quote.','More tours →','from','Another tour idea'],es:['¿Qué tour quiere hacer?','Elija un tour de la tabla o escriba su idea: le enviamos presupuesto.','Más tours →','desde','Otra idea de tour'],fr:['Quel tour souhaitez-vous ?','Choisissez un tour de notre grille ou décrivez votre idée : nous faisons un devis.','Plus de tours →','dès','Autre idée de tour']})[lang];
 const CARI=['E','V','T','S','P','M'];
 const eur=v=>new Intl.NumberFormat(lang==='en'?'en-GB':lang==='es'?'es-ES':'pt-PT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
-function spPrice(){ const k=sp.to.trim().toLowerCase(), i=CARI.indexOf(sp.car); if(i<0||!k) return '';
-  const tr=sp.svc===0||sp.svc===4||sp.svc===5;
-  /* Óbidos e Nazaré: as duas linhas da tabela */
-  if(tr && PRICES.split[k]) return PRICES.split[k].map(([n,p])=>n+' '+eur(p[i])).join(' · ');
-  let p=null, pre='', tour=sp.svc===2;
-  if(tour) p=PRICES.tour[k]||(PRICES.aliasTour[k]||[])[1];
-  else if(tr){ p=PRICES.tr[k]; if(!p&&PRICES.aliasTour[k]){ pre=PRICES.aliasTour[k][0]+': '; p=PRICES.aliasTour[k][1]; tour=true; } }
-  let v=p&&p[i]; if(!v) return '';
-  /* suplemento noturno: só tours, entre as 20h00 e as 07h30; as tours noturnas da tabela já o incluem */
-  if(tour && sp.hour>=0 && (sp.hour>=20 || sp.hour<7 || (sp.hour===7 && sp.min<30)) && !PRICES.night.includes(k)) v+=PRICES.nightEur;
-  spPayEur.v=v; return pre+eur(v); }
-/* valor a pagar online: só quando há um preço único da tabela (transfers, tours, longa distância, cruzeiros) */
-function spPayEur(){ spPayEur.v=0; const k=sp.to.trim().toLowerCase(); if(![0,2,4,5].includes(sp.svc) || PRICES.split[k]) return 0; spPrice(); return spPayEur.v||0; }
+/* B12 (14/12/2026): a página não tem preços. O preço pede-se ao servidor (pagar-reserva, modo orçamento) ao entrar no último passo,
+   já com origem, destino, data e hora, viatura e contactos; é o mesmo cálculo que depois se cobra. */
+const PQ_T=({pt:['A calcular o preço…','Espera extra','por 15 min'],en:['Calculating the price…','Extra waiting','per 15 min'],es:['Calculando el precio…','Espera adicional','por 15 min'],fr:['Calcul du prix…','Attente supplémentaire','par 15 min']})[lang];
+const spQKey=()=>JSON.stringify([sp.svc,sp.to.trim().toLowerCase(),sp.car,sp.date,sp.hour,sp.min,sp.pax]);
+let spQ=null, spQK='', spQBusy=false;
+function spPrice(){ if(!spQ||spQK!==spQKey()) return '';
+  if(spQ.split) return spQ.split.map(([n,v])=>n+' '+eur(v)).join(' · ');
+  if(!spQ.eur) return '';
+  const pre=spQ.label&&spQ.label.toLowerCase()!==sp.to.trim().toLowerCase()?spQ.label+': ':'';
+  return pre+eur(spQ.eur); }
+/* valor a pagar online: só quando há um preço único (transfers, tours, longa distância, cruzeiros) */
+function spPayEur(){ return spQ&&spQK===spQKey()&&!spQ.split&&[0,2,4,5].includes(sp.svc)?(spQ.eur||0):0; }
+function spQuote(done){ const k=spQKey(); if(spQ&&spQK===k){ done(); return; }
+  spQ=null; spQK=''; spQBusy=true; done();
+  fetch(PAY_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({quote:true,lang,svc:sp.svc,to:sp.to.trim(),car:sp.car,date:sp.date,hour:sp.hour,min:sp.min,pax:sp.pax,
+    name:sp.name.trim(),phone:spPhoneFmt(),website:sp$('fWeb').value})})
+    .then(r=>r.ok?r.json():null).catch(()=>null)
+    .then(j=>{ spQBusy=false; if(spQKey()!==k) return; spQ=j||{}; spQK=k; if(sp.step===6) done(); }); }
 /* Pagamento online (Stripe). Em modo de teste só aparece com ?pagamento=teste no endereço, para os clientes não o verem. */
 const PAY_MODE='{{PAY_MODE}}', PAY_URL='{{PAY_URL}}';
 const PAY_ON=(()=>{ if(PAY_MODE==='live') return true; if(PAY_MODE!=='test') return false;
@@ -872,11 +876,11 @@ function spRenderDest(){
   sp$('spDir').hidden=!isAir();
   sp$('spDir').setAttribute('aria-label',ST.arr+' / '+ST.dep);
   sp$('spDir').innerHTML=[ST.arr,ST.dep].map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===sp.dir}">${t}</button>`).join('');
-  const isTour=sp.svc===2; /* tours: a lista mostra as tours da tabela de preços, com o preço "desde" */
+  const isTour=sp.svc===2; /* tours: a lista mostra as tours da tabela, sem preços (B12) */
   sp$('spH2').textContent= isAir() ? (sp.dir===0?ST.h2arr:ST.h2dep) : isTour ? TOUR_T[0] : (sp.svc===1?ST.h2disp:ST.h2);
   sp$('spL2').textContent= isAir() ? (sp.dir===0?ST.l2arr:ST.l2dep) : isTour ? TOUR_T[1] : ST.l2;
   const sub=isAir()?ST.fromAir:ST.fromLx;
-  const all=isTour ? (PRICES.tours||[]).map(([n,p])=>[n, p&&p[0]?TOUR_T[3]+' '+eur(p[0]):'']) : PLACES.map(([n,t])=>[n, t?t+' '+sub:'']);
+  const all=isTour ? (PRICES.tours||[]).map(n=>[n,'']) : PLACES.map(([n,t])=>[n, t?t+' '+sub:'']);
   const list=sp.all?all:all.slice(0,6), cur=sp.to.trim().toLowerCase();
   sp$('spPlaces').innerHTML=list.map(([n,t])=>`<button type="button" class="sp-row" data-p="${escH(n)}" aria-pressed="${n.toLowerCase()===cur}"><span>${escH(n)}</span>${t?`<em>${escH(t)}</em>`:''}</button>`).join('')
     +(sp.all||all.length<=6?'':`<button type="button" class="sp-row sp-more" data-more="1">${isTour?TOUR_T[2]:ST.more}</button>`);
@@ -974,7 +978,8 @@ function spRenderSum(){
     [isAir()&&sp.dir===0?ST.r.land:ST.r.when, spWhen(),3],
     [ST.r.pax, `${ST.paxN(sp.pax)} · ${ST.bagsN(sp.bags,sp.cabin)}`,4],
     [ST.r.car, carName(),4],
-    ...(spPrice()?[[PR_T[0], spPrice()+' · '+PR_T[3],4]]:[]),
+    ...(spQBusy?[[PR_T[0], PQ_T[0],4]]:spPrice()?[[PR_T[0], spPrice()+' · '+PR_T[3],4]]:[]),
+    ...(spPrice()&&spQ.extra15?[[PQ_T[1], eur(spQ.extra15)+' '+PQ_T[2],4]]:[]),
     ...(sp.extras.length?[[ST.r.extras, sp.extras.join(' · '),4]]:[]),
     [ST.r.contact, [sp.name.trim(),spPhoneFmt()].filter(Boolean).join(' · '),5],
     ...(isAir()&&sp.dir===0&&sp.flight?[[ST.r.flight, sp.flight.toUpperCase(),5]]:[]),
@@ -1016,16 +1021,20 @@ function spGo(n,back){
   sp$('spOf').textContent=n<7?ST.of.replace('{n}',n):ST.done;
   sp$('spAct').hidden=n===7; sp$('spBack').hidden=n===1;
   sp$('spNext').hidden= n===1 || (n===2 && !sp.to.trim());
-  const payable=n===6&&PAY_ON&&spPayEur(), soon=payable&&spTooSoon();
-  sp$('spSoon').hidden=!soon; if(soon) sp$('spSoon').innerHTML=ST.soon.replace('{wa}',`<a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">+351 932 666 254</a>`);
-  sp$('spNext').textContent=n===6?(soon?ST.waBtn:payable?ST.pay.replace('{p}',eur(spPayEur())):ST.confirm):ST.cont;
+  if(n===6) spQuote(spStep6); else { sp$('spSoon').hidden=true; sp$('spNext').disabled=false; sp$('spNext').textContent=ST.cont; }
   if(n===1) spRenderSvc();
   if(n===2) spRenderDest();
   if(n===3){ spRenderDays(); spRenderHours(); requestAnimationFrame(spScrollHours); }
   if(n===4){ spRenderExtras(); spPaints.forEach(f=>f()); spRenderCars(); }
   if(n===5) sp$('spFlightBox').hidden=!(isAir()&&sp.dir===0);
-  if(n===6) spRenderSum();
   if(n===7) document.querySelector('.sp-step[data-s="7"]').focus({preventScroll:true});
+}
+function spStep6(){
+  const payable=PAY_ON&&spPayEur(), soon=payable&&spTooSoon();
+  sp$('spSoon').hidden=!soon; if(soon) sp$('spSoon').innerHTML=ST.soon.replace('{wa}',`<a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">+351 932 666 254</a>`);
+  sp$('spNext').disabled=spQBusy;
+  sp$('spNext').textContent=spQBusy?PQ_T[0]:soon?ST.waBtn:payable?ST.pay.replace('{p}',eur(spPayEur())):ST.confirm;
+  spRenderSum(); if(!spQBusy) spSig(6);
 }
 sp$('spTo').addEventListener('input',()=>{ if(sp.step===2) sp$('spNext').hidden=!sp.to.trim(); });
 function spFocusH(n){ const h=sp$('spH'+n); if(h) h.focus({preventScroll:true}); }

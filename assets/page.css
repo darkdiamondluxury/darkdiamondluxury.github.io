@@ -307,3 +307,11 @@ footer .word em{background:linear-gradient(120deg,#A27A38,#F3DFA2 45%,#C69F5B 70
 .rv-s span{opacity:.25}
 .rv blockquote{margin:0;font-size:1.05rem;line-height:1.6;max-width:62ch}
 .rv figcaption{margin-top:8px;font-size:.88rem;opacity:.7}
+/* B12 · destinos e condições (sem preços) */
+.dc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:32px 40px;margin-top:28px}
+.dc-g h3{font-size:1.05rem;margin:0 0 10px}
+.dc-g ul,.dc-tours{list-style:none;margin:0;padding:0}
+.dc-g li a,.dc-tours li a{display:block;padding:7px 0;text-decoration:none;color:inherit;border-bottom:1px solid rgba(127,127,127,.18)}
+.dc-g li a:hover,.dc-tours li a:hover{color:var(--gold)}
+.dc-tours{columns:2 320px;column-gap:40px;margin-top:20px}
+.dc-tours li{break-inside:avoid}
