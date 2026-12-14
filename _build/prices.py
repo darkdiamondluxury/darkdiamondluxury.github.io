@@ -1,6 +1,5 @@
 # Tabela de preços do site (versão de 14/12/2026: tudo -10 % a pedido do Bruno, B12; documento do Projeto "claude/tabela-precos-site.md").
-# Regra da descida: (preço − custos que só passam por nós) × 0,9, arredondado ao euro, + esses custos.
-# Custos que não descem: ponte 25 de Abril (Caparica, Aroeira) +2/+5 €, Vasco da Gama (Alcochete) +3/+8 €, ferry de Tróia (viatura ida e volta + lugares).
+# Regra da descida (Fábio, 14/12): todos os valores finais de 25/11 × 0,9, arredondados ao euro (pontes e ferry incluídos).
 # Valores em euros, IVA incluído, preço final para o cliente. Transfers só ida, a partir do aeroporto ou de Lisboa.
 # Para mudar um preço: alterar aqui e voltar a gerar o site. Nada mais no código tem valores.
 
@@ -31,13 +30,13 @@ TRANSFERS = [
         (_n('Guincho'), 39, [62, 82, 92, 104, 141, 170]),
     ]),
     (_n('Margem Sul', 'South of the Tagus', 'Sur del Tajo', 'Rive sud du Tage'), [
-        (_n('Costa da Caparica'), 22, [52, 70, 79, 89, 128, 156]),
-        (_n('Aroeira'), 27, [55, 74, 83, 94, 134, 162]),
-        (_n('Alcochete'), 29, [56, 75, 84, 95, 137, 165]),
+        (_n('Costa da Caparica'), 22, [51, 69, 79, 89, 128, 156]),
+        (_n('Aroeira'), 27, [55, 74, 83, 94, 133, 161]),
+        (_n('Alcochete'), 29, [56, 75, 84, 95, 136, 164]),
         (_n('Sesimbra'), 44, [86, 106, 119, 134, 174, 205]),
         (_n('Palmela'), 46, [87, 109, 121, 136, 176, 208]),
         (_n('Setúbal'), 49, [89, 111, 123, 139, 179, 211]),
-        (_n('Tróia por barco ¹', 'Tróia by ferry ¹', 'Tróia en ferry ¹', 'Tróia en ferry ¹'), 49, [167, 205, 230, 232, 358, 424]),
+        (_n('Tróia por barco ¹', 'Tróia by ferry ¹', 'Tróia en ferry ¹', 'Tróia en ferry ¹'), 49, [160, 197, 221, 225, 342, 405]),
         (_n('Tróia por Alcácer', 'Tróia via Alcácer', 'Tróia por Alcácer', 'Tróia via Alcácer'), 137, [266, 300, 326, 367, 428, 477]),
         (_n('Comporta'), 118, [230, 261, 284, 321, 375, 421]),
     ]),
