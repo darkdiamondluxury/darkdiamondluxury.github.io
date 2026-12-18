@@ -94,7 +94,10 @@ SERVICES_LD = [
 ]
 SERVICE_TYPE = dict(zip(('airport', 'cruise', 'chauffeur', 'tours', 'events', 'longdistance'), (s[0] for s in SERVICES_LD)))
 # Frota (lotação da tabela da CM, como no site).
-FLEET_LD = [('S-Class', 3), ('E-Class', 3), ('V-Class', 6), ('Vito', 8), ('Sprinter', 15), ('Minibus', 21)]
+FLEET_TXT = {'pt': 'Frota Mercedes-Benz: Classe E e Classe S (até 3 passageiros), Classe V (6), Vito (8), Sprinter (15) e minibus (21).',
+             'en': 'Mercedes-Benz fleet: E-Class and S-Class (up to 3 passengers), V-Class (6), Vito (8), Sprinter (15) and minibus (21).',
+             'es': 'Flota Mercedes-Benz: Clase E y Clase S (hasta 3 pasajeros), Clase V (6), Vito (8), Sprinter (15) y minibús (21).',
+             'fr': 'Flotte Mercedes-Benz : Classe E et Classe S (jusqu’à 3 passagers), Classe V (6), Vito (8), Sprinter (15) et minibus (21).'}
 
 
 def org_ld(lang):
@@ -118,12 +121,12 @@ def org_ld(lang):
         'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': {'pt': 'Serviços', 'en': 'Services', 'es': 'Servicios', 'fr': 'Services'}[lang],
                             'itemListElement': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': names[lang], 'serviceType': st}}
                                                 for st, names in SERVICES_LD]},
-        'owns': [{'@type': 'Vehicle', 'name': f'Mercedes-Benz {m}', 'brand': {'@type': 'Brand', 'name': 'Mercedes-Benz'}, 'model': m,
-                  'seatingCapacity': {'@type': 'QuantitativeValue', 'value': n, 'unitText': 'passengers'}} for m, n in FLEET_LD],
+        # Frota só em texto, na description (18/12/2026): 'Vehicle' é um tipo de Product para o Google, que então exige preço ou avaliações
+        # e dava erro no Search Console (Fragmentos de produto). Preços não entram (D9, B12).
         'description': {'pt': 'Transfers privados, tours e motorista à disposição em Lisboa, Portugal, Espanha e França.',
                         'en': 'Private transfers, tours and chauffeur services in Lisbon, Portugal, Spain and France.',
                         'es': 'Traslados privados, tours y chófer a disposición en Lisboa, Portugal, España y Francia.',
-                        'fr': 'Transferts privés, tours et chauffeur à disposition à Lisbonne, au Portugal, en Espagne et en France.'}[lang],
+                        'fr': 'Transferts privés, tours et chauffeur à disposition à Lisbonne, au Portugal, en Espagne et en France.'}[lang] + ' ' + FLEET_TXT[lang],
     }
 
 
