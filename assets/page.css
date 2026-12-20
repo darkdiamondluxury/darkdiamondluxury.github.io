@@ -315,3 +315,8 @@ footer .word em{background:linear-gradient(120deg,#A27A38,#F3DFA2 45%,#C69F5B 70
 .dc-g li a:hover,.dc-tours li a:hover{color:var(--gold)}
 .dc-tours{columns:2 320px;column-gap:40px;margin-top:20px}
 .dc-tours li{break-inside:avoid}
+/* D14 · experiências nas páginas de destino */
+.xp .xp-h{font-family:var(--display);font-weight:400;font-size:1.15rem;letter-spacing:.03em;margin-top:28px}
+.xp .xp-link a{color:inherit;text-underline-offset:.2em}
+.xp .xp-close{font-style:italic}
+.xp .actions{margin-top:22px}

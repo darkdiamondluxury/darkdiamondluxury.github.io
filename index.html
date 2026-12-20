@@ -487,6 +487,24 @@ footer{padding-bottom:96px}
 .rev figcaption{margin-top:12px;color:var(--muted);font-size:.9rem}
 .revs-note{margin-top:clamp(36px,6vh,56px);color:var(--muted);font-size:.92rem}
 .revs-note a{color:var(--gold);text-underline-offset:.18em}
+/* experiências (D14) */
+.xpband{background:var(--green-2);padding:var(--gap) var(--pad)}
+.xpband-in{max-width:1240px;margin:0 auto}
+.xpband h2{font-size:clamp(2rem,4.4vw,3.6rem);color:var(--ink)}
+.xpband-p{margin-top:14px;color:var(--muted);max-width:52ch}
+.xp-cards{margin-top:clamp(32px,5vh,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.xp-card{display:block;color:var(--ink);text-decoration:none;border-radius:14px;overflow:hidden;background:var(--green-3);transition:transform .5s var(--ease-out)}
+.xp-card:hover{transform:translateY(-4px)}
+.xp-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.xp-img{aspect-ratio:4/5;overflow:hidden;background:var(--green-3)}
+.xp-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease-out)}
+.xp-card:hover .xp-img img{transform:scale(1.04)}
+.xp-txt{padding:20px 22px 24px}
+.xp-txt h3{font-family:var(--display);font-weight:400;font-size:1.35rem;letter-spacing:.02em}
+.xp-txt p{margin-top:8px;color:var(--muted);font-size:.98rem;line-height:1.5}
+.xp-more{display:inline-block;margin-top:14px;color:var(--gold);font-size:.92rem}
+@media (max-width:860px){.xp-cards{grid-template-columns:1fr}.xp-img{aspect-ratio:16/10}}
+@media (prefers-reduced-motion:reduce){.xp-card,.xp-img img{transition:none}.xp-card:hover{transform:none}.xp-card:hover .xp-img img{transform:none}}
 </style>
 </head>
 <body>
@@ -548,6 +566,9 @@ footer{padding-bottom:96px}
     <div class="sel"><p class="tm" id="selTm" aria-live="polite"></p><button type="button" class="btn" id="selGo"></button></div>
     <p class="swipe" data-i18n="swipe">Swipe to see more destinations</p>
   </section>
+
+  <!-- EXPERIÊNCIAS (D14) -->
+  <section class="xpband" id="experiencias" aria-labelledby="xp-h"><div class="xpband-in"><h2 class="display" id="xp-h">Experiences</h2><p class="xpband-p">Private days from Lisbon, with your chauffeur at your side.</p><div class="xp-cards"><a class="xp-card" href="/lisbon-to-sintra/#experiencia"><div class="xp-img"><img src="https://images.unsplash.com/photo-1697394494123-c6c1323a14f7?auto=format&fit=crop&w=900&q=70&h=1100" alt="" loading="lazy" decoding="async"></div><div class="xp-txt"><h3>Sintra & Cascais</h3><p>A private day along the Atlantic coast</p><span class="xp-more">Discover <span aria-hidden="true">→</span></span></div></a><a class="xp-card" href="/lisbon-to-porto/#experiencia"><div class="xp-img"><img src="https://images.unsplash.com/photo-1768565540385-5195e32bb44b?auto=format&fit=crop&w=900&q=70&h=1100" alt="" loading="lazy" decoding="async"></div><div class="xp-txt"><h3>Porto</h3><p>In a day, from Lisbon</p><span class="xp-more">Discover <span aria-hidden="true">→</span></span></div></a><a class="xp-card" href="/lisbon-to-fatima/#experiencia"><div class="xp-img"><img src="https://images.pexels.com/photos/30443719/pexels-photo-30443719.jpeg?auto=compress&cs=tinysrgb&w=900&h=1100&fit=crop" alt="" loading="lazy" decoding="async"></div><div class="xp-txt"><h3>Fátima</h3><p>A day of reflection</p><span class="xp-more">Discover <span aria-hidden="true">→</span></span></div></a></div></div></section>
 
   <!-- SERVIÇOS -->
   <section class="services" id="servicos" aria-labelledby="svc-h">

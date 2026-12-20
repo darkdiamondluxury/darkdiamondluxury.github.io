@@ -26,6 +26,7 @@ from faq import FAQ, FAQ_H  # noqa: E402
 from partner import partner_html  # noqa: E402
 from prices_page import prices_html  # noqa: E402
 import reviews  # noqa: E402
+import experiences  # noqa: E402
 from prices import lookup_json as prices_lookup  # noqa: E402
 from terms import TERMS, missing as terms_missing  # noqa: E402
 from home_i18n import MSG, MSG_FLIGHT, MSG_NOTES, PLACES, T  # noqa: E402
@@ -83,6 +84,7 @@ def build_home(lang):
         '{{BK_URL}}': BOOKINGS_URL,
         '{{BK_KEY}}': BOOKINGS_KEY,
         '{{GOAT}}': GOAT,
+        '{{EXPERIENCES}}': experiences.band_html(lang, url, lambda u: f'<img src="{_sized(u, 900, 1100)}" alt="" loading="lazy" decoding="async">', IMG),
         '{{REVIEWS}}': reviews.home_html(lang, BOOKINGS_URL.rsplit('/', 1)[0] + '/', BOOKINGS_KEY),
     }
     for k, v in rep.items():
@@ -202,6 +204,8 @@ def build_page(page, lang, d):
         bl.pop()  # o pedido de parceria substitui o bloco final
         tail = partner_html(lang, WHATSAPP, EMAIL, E)
     blocks = ''.join(block_html(b, lang, ctx) for b in bl) + tail
+    if page in experiences.EXP:  # D14: experiência logo a seguir ao topo; o resto da página fica igual
+        blocks = experiences.section_html(page, lang, url('home', lang), url) + blocks
     t = T[lang]
     h = url('home', lang)
     links = (f'<a href="{h}#destinos">{t["nav_dest"]}</a><a href="{h}#servicos">{t["nav_svc"]}</a>'
