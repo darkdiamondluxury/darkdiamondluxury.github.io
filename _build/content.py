@@ -532,12 +532,19 @@ PRIV = {
 <h2>Quem é responsável pelos seus dados</h2>
 <p>{LEGAL["name"]} (Dark Diamond Luxury), NIPC {LEGAL["nipc"]}, {ADDR}. Contacto: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>Este site</h2>
-<ul><li>Não usa cookies.</li>
+<ul><li>Usa cookies e o armazenamento do seu aparelho só como explicado em <a href="#cookies">Cookies e medição</a>.</li>
 <li>Quando envia o formulário de reserva, guardamos o pedido (serviço, trajeto, data, hora, voo, passageiros, malas, nome, telefone, email e notas) no nosso sistema de gestão de serviços (Supabase), apenas para lhe responder e organizar o serviço. Se não reservar, apagamos o pedido.</li>
 <li>O formulário também abre o WhatsApp com a mensagem pronta. O que enviar por lá passa a ser tratado pelo WhatsApp (Meta) e por nós.</li>
 <li>Contamos visitas de forma anónima com o GoatCounter, sem cookies e sem identificar quem visita.</li>
 <li>Para sabermos que procura há, registamos cada visita com a cidade e o país aproximados, a página de entrada e de onde veio (por exemplo, Google). O endereço IP só é usado no momento para calcular a cidade e não é guardado.</li>
 <li>Se começar a preencher o formulário de reserva e escrever o nome, o telefone ou o email, guardamos esses dados mesmo que não chegue a enviar, para o podermos contactar uma vez e ajudar a concluir a reserva (interesse legítimo). Não os usamos para publicidade. Sem reserva, o contacto é apagado ao fim de 30 dias. Se não quiser ser contactado, diga-nos para <a href="mailto:{EMAIL}">{EMAIL}</a>.</li></ul>
+<h2 id="cookies">Cookies e medição</h2>
+<p>Na primeira visita perguntamos que cookies aceita. Pode mudar a escolha quando quiser em «Cookies», no fundo de cada página, ou <a href="#cookies" data-ddl-cookies>aqui</a>. A escolha fica guardada no seu aparelho durante 12 meses.</p>
+<ul><li><b>Necessários (sempre ligados):</b> guardam no seu aparelho a sua escolha de cookies e a reserva a meio, para não a perder.</li>
+<li><b>Medição do próprio site (sempre ligada, sem cookies):</b> para melhorar o site, registamos o que acontece em cada visita, ligado apenas ao número aleatório dessa visita: até onde desce em cada página, quanto tempo cada secção fica no ecrã, os cliques nos botões principais (reservar, WhatsApp, telefone, língua), em que passo e campo do formulário de reserva para ou encontra um erro e quanto tempo demora em cada campo. Nunca registamos o que escreve. Se quiser, pode responder a «O que faltou?» e a «Como nos conheceu?» (esta resposta fica também no seu pedido). Apagamos estes registos ao fim de 25 meses. Base legal: interesse legítimo em melhorar o site.</li>
+<li><b>Estatística (só com a sua autorização):</b> usamos o PostHog (servidores na União Europeia, em Frankfurt) para gravar a visita (páginas, movimentos e cliques, com todos os campos de texto tapados) e fazer mapas de calor. O PostHog guarda no seu aparelho um identificador aleatório para reconhecer as visitas seguintes. Nunca o associamos ao seu nome. Os dados ficam no PostHog no máximo 12 meses. Base legal: consentimento.</li>
+<li><b>Marketing (só com a sua autorização):</b> ferramentas para medir os nossos anúncios (Meta, Google). Ainda não estão ligadas; atualizaremos esta política antes de as ligar.</li></ul>
+<p>Nunca usamos técnicas para identificar visitantes anónimos (fingerprinting), nunca guardamos o endereço IP e nunca vendemos dados.</p>
 <h2>Quando reserva um serviço</h2>
 <p>Tratamos o nome, o contacto, os dados do voo, as moradas de recolha e destino, o número de passageiros e as notas que nos der, para prestar o serviço (execução do contrato) e para cumprir obrigações fiscais e contabilísticas. Os dados necessários são partilhados com o motorista que faz o serviço. Se a reserva vier de uma agência ou parceiro, recebemos estes dados deles.</p>
 <p>Guardamos os dados enquanto forem necessários para o serviço e, depois, pelo prazo exigido por lei para fins fiscais.</p>
@@ -549,12 +556,19 @@ PRIV = {
 <h2>Who is responsible for your data</h2>
 <p>{LEGAL["name"]} (Dark Diamond Luxury), VAT no. {LEGAL["nipc"]}, {ADDR}, Portugal. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>This website</h2>
-<ul><li>It does not use cookies.</li>
+<ul><li>It uses cookies and your device’s storage only as explained in <a href="#cookies">Cookies and measurement</a>.</li>
 <li>When you send the booking form, we store the request (service, route, date, time, flight, passengers, luggage, name, phone, email and notes) in our service management system (Supabase), only to reply to you and organise the service. If you do not book, we delete the request.</li>
 <li>The form also opens WhatsApp with the message ready. What you send there is processed by WhatsApp (Meta) and by us.</li>
 <li>We count visits anonymously with GoatCounter, without cookies and without identifying visitors.</li>
 <li>To understand demand, we record each visit with the approximate city and country, the landing page and where the visit came from (for example, Google). The IP address is only used at that moment to work out the city and is not stored.</li>
 <li>If you start filling in the booking form and type your name, phone or email, we keep those details even if you do not send the form, so that we can contact you once and help you complete the booking (legitimate interest). We do not use them for advertising. Without a booking, the contact details are deleted after 30 days. If you do not want to be contacted, tell us at <a href="mailto:{EMAIL}">{EMAIL}</a>.</li></ul>
+<h2 id="cookies">Cookies and measurement</h2>
+<p>On your first visit we ask which cookies you accept. You can change your choice at any time under “Cookies” at the bottom of every page, or <a href="#cookies" data-ddl-cookies>here</a>. Your choice is stored on your device for 12 months.</p>
+<ul><li><b>Essential (always on):</b> store on your device your cookie choice and a booking in progress, so you do not lose it.</li>
+<li><b>The site’s own measurement (always on, no cookies):</b> to improve the site, we record what happens during each visit, linked only to that visit’s random number: how far you scroll on each page, how long each section stays on screen, clicks on the main buttons (book, WhatsApp, phone, language), at which step and field of the booking form you stop or hit an error, and how long each field takes. We never record what you type. If you wish, you can answer “What was missing?” and “How did you hear about us?” (this answer is also added to your request). We delete these records after 25 months. Legal basis: legitimate interest in improving the site.</li>
+<li><b>Statistics (only with your permission):</b> we use PostHog (servers in the European Union, in Frankfurt) to record the visit (pages, movements and clicks, with every text field masked) and to build heatmaps. PostHog stores a random identifier on your device to recognise later visits. We never link it to your name. The data stays in PostHog for at most 12 months. Legal basis: consent.</li>
+<li><b>Marketing (only with your permission):</b> tools to measure our ads (Meta, Google). They are not switched on yet; we will update this policy before we switch them on.</li></ul>
+<p>We never use techniques to identify anonymous visitors (fingerprinting), we never store your IP address and we never sell data.</p>
 <h2>When you book a service</h2>
 <p>We process your name, contact details, flight details, pick-up and drop-off addresses, number of passengers and any notes you give us, to provide the service (performance of a contract) and to meet tax and accounting obligations. The necessary details are shared with the driver who carries out the service. If the booking comes from an agency or partner, we receive these details from them.</p>
 <p>We keep the data for as long as needed for the service and then for the period required by law for tax purposes.</p>
@@ -566,12 +580,19 @@ PRIV = {
 <h2>Responsable de sus datos</h2>
 <p>{LEGAL["name"]} (Dark Diamond Luxury), NIF {LEGAL["nipc"]}, {ADDR}, Portugal. Contacto: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>Este sitio</h2>
-<ul><li>No utiliza cookies.</li>
+<ul><li>Usa cookies y el almacenamiento de su dispositivo solo como se explica en <a href="#cookies">Cookies y medición</a>.</li>
 <li>Cuando envía el formulario de reserva, guardamos la solicitud (servicio, trayecto, fecha, hora, vuelo, pasajeros, maletas, nombre, teléfono, email y notas) en nuestro sistema de gestión de servicios (Supabase), solo para responderle y organizar el servicio. Si no reserva, borramos la solicitud.</li>
 <li>El formulario también abre WhatsApp con el mensaje listo. Lo que envíe por allí pasa a ser tratado por WhatsApp (Meta) y por nosotros.</li>
 <li>Contamos las visitas de forma anónima con GoatCounter, sin cookies y sin identificar a los visitantes.</li>
 <li>Para conocer la demanda, registramos cada visita con la ciudad y el país aproximados, la página de entrada y de dónde viene (por ejemplo, Google). La dirección IP solo se usa en ese momento para calcular la ciudad y no se guarda.</li>
 <li>Si empieza a rellenar el formulario de reserva y escribe su nombre, teléfono o email, guardamos esos datos aunque no llegue a enviarlo, para poder contactarle una vez y ayudarle a completar la reserva (interés legítimo). No los usamos para publicidad. Sin reserva, el contacto se borra a los 30 días. Si no desea ser contactado, díganoslo en <a href="mailto:{EMAIL}">{EMAIL}</a>.</li></ul>
+<h2 id="cookies">Cookies y medición</h2>
+<p>En la primera visita le preguntamos qué cookies acepta. Puede cambiar su elección cuando quiera en «Cookies», al pie de cada página, o <a href="#cookies" data-ddl-cookies>aquí</a>. La elección se guarda en su dispositivo durante 12 meses.</p>
+<ul><li><b>Necesarias (siempre activas):</b> guardan en su dispositivo su elección de cookies y la reserva a medias, para que no la pierda.</li>
+<li><b>Medición propia del sitio (siempre activa, sin cookies):</b> para mejorar el sitio, registramos lo que ocurre en cada visita, vinculado solo al número aleatorio de esa visita: hasta dónde baja en cada página, cuánto tiempo está cada sección en pantalla, los clics en los botones principales (reservar, WhatsApp, teléfono, idioma), en qué paso y campo del formulario de reserva se detiene o encuentra un error y cuánto tarda en cada campo. Nunca registramos lo que escribe. Si quiere, puede responder a «¿Qué le faltó?» y a «¿Cómo nos conoció?» (esta respuesta también se añade a su solicitud). Borramos estos registros a los 25 meses. Base legal: interés legítimo en mejorar el sitio.</li>
+<li><b>Estadística (solo con su permiso):</b> usamos PostHog (servidores en la Unión Europea, en Fráncfort) para grabar la visita (páginas, movimientos y clics, con todos los campos de texto ocultos) y crear mapas de calor. PostHog guarda en su dispositivo un identificador aleatorio para reconocer las visitas siguientes. Nunca lo asociamos a su nombre. Los datos permanecen en PostHog un máximo de 12 meses. Base legal: consentimiento.</li>
+<li><b>Marketing (solo con su permiso):</b> herramientas para medir nuestros anuncios (Meta, Google). Todavía no están activas; actualizaremos esta política antes de activarlas.</li></ul>
+<p>Nunca usamos técnicas para identificar a visitantes anónimos (fingerprinting), nunca guardamos la dirección IP y nunca vendemos datos.</p>
 <h2>Cuando reserva un servicio</h2>
 <p>Tratamos su nombre, datos de contacto, datos del vuelo, direcciones de recogida y destino, número de pasajeros y las notas que nos facilite, para prestar el servicio (ejecución del contrato) y cumplir obligaciones fiscales y contables. Los datos necesarios se comparten con el chófer que realiza el servicio. Si la reserva llega a través de una agencia o partner, recibimos estos datos de ellos.</p>
 <p>Conservamos los datos mientras sean necesarios para el servicio y, después, durante el plazo exigido por la ley a efectos fiscales.</p>
@@ -804,12 +825,19 @@ PRIV['fr'] = f"""<p>Dernière mise à jour : décembre 2026.</p>
 <h2>Qui est responsable de vos données</h2>
 <p>{LEGAL["name"]} (Dark Diamond Luxury), NIPC {LEGAL["nipc"]}, {ADDR}. Contact : <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>Ce site</h2>
-<ul><li>N'utilise pas de cookies.</li>
+<ul><li>Utilise des cookies et le stockage de votre appareil uniquement comme expliqué dans <a href="#cookies">Cookies et mesure</a>.</li>
 <li>Quand vous envoyez le formulaire de réservation, nous enregistrons la demande (service, trajet, date, heure, vol, passagers, bagages, nom, téléphone, email et notes) dans notre système de gestion des services (Supabase), uniquement pour vous répondre et organiser le service. Sans réservation, la demande est supprimée.</li>
 <li>Le formulaire ouvre aussi WhatsApp avec le message prêt. Ce que vous y envoyez est traité par WhatsApp (Meta) et par nous.</li>
 <li>Nous comptons les visites de façon anonyme avec GoatCounter, sans cookies et sans identifier les visiteurs.</li>
 <li>Pour comprendre la demande, nous enregistrons chaque visite avec la ville et le pays approximatifs, la page d'entrée et sa provenance (par exemple, Google). L'adresse IP sert uniquement à ce moment-là à déterminer la ville et n'est pas conservée.</li>
 <li>Si vous commencez à remplir le formulaire de réservation et saisissez votre nom, téléphone ou e-mail, nous conservons ces données même si vous ne l'envoyez pas, afin de vous contacter une fois et de vous aider à finaliser la réservation (intérêt légitime). Nous ne les utilisons pas à des fins publicitaires. Sans réservation, ces coordonnées sont supprimées au bout de 30 jours. Si vous ne souhaitez pas être contacté, écrivez-nous à <a href="mailto:{EMAIL}">{EMAIL}</a>.</li></ul>
+<h2 id="cookies">Cookies et mesure</h2>
+<p>Lors de votre première visite, nous vous demandons quels cookies vous acceptez. Vous pouvez modifier votre choix à tout moment via « Cookies », en bas de chaque page, ou <a href="#cookies" data-ddl-cookies>ici</a>. Votre choix est conservé sur votre appareil pendant 12 mois.</p>
+<ul><li><b>Nécessaires (toujours actifs) :</b> conservent sur votre appareil votre choix de cookies et la réservation en cours, pour que vous ne la perdiez pas.</li>
+<li><b>Mesure propre au site (toujours active, sans cookies) :</b> pour améliorer le site, nous enregistrons ce qui se passe pendant chaque visite, lié uniquement au numéro aléatoire de cette visite : jusqu’où vous faites défiler chaque page, combien de temps chaque section reste à l’écran, les clics sur les boutons principaux (réserver, WhatsApp, téléphone, langue), à quelle étape et quel champ du formulaire de réservation vous vous arrêtez ou rencontrez une erreur, et le temps passé sur chaque champ. Nous n’enregistrons jamais ce que vous saisissez. Si vous le souhaitez, vous pouvez répondre à « Que vous a-t-il manqué ? » et à « Comment nous avez-vous connus ? » (cette réponse est aussi ajoutée à votre demande). Nous supprimons ces enregistrements au bout de 25 mois. Base légale : intérêt légitime à améliorer le site.</li>
+<li><b>Statistiques (uniquement avec votre accord) :</b> nous utilisons PostHog (serveurs dans l’Union européenne, à Francfort) pour enregistrer la visite (pages, mouvements et clics, tous les champs de texte étant masqués) et établir des cartes de chaleur. PostHog conserve sur votre appareil un identifiant aléatoire pour reconnaître les visites suivantes. Nous ne l’associons jamais à votre nom. Les données restent chez PostHog 12 mois au maximum. Base légale : consentement.</li>
+<li><b>Marketing (uniquement avec votre accord) :</b> outils de mesure de nos publicités (Meta, Google). Ils ne sont pas encore activés ; nous mettrons cette politique à jour avant de les activer.</li></ul>
+<p>Nous n’utilisons jamais de techniques pour identifier les visiteurs anonymes (fingerprinting), nous ne conservons jamais l’adresse IP et nous ne vendons jamais de données.</p>
 <h2>Quand vous réservez un service</h2>
 <p>Nous traitons le nom, le contact, les données du vol, les adresses de prise en charge et de destination, le nombre de passagers et vos notes, pour assurer le service (exécution du contrat) et respecter nos obligations fiscales et comptables. Les données nécessaires sont partagées avec le chauffeur qui effectue le service. Si la réservation vient d'une agence ou d'un partenaire, nous recevons ces données de leur part.</p>
 <p>Nous conservons les données tant qu'elles sont nécessaires au service, puis pendant la durée exigée par la loi à des fins fiscales.</p>
