@@ -4,7 +4,7 @@
 //   { ev: "pagina", sid }                                             -> conta mais uma página na mesma visita (sem aviso)
 //   { ev: "form", sid, step, trip, name, phone, email }               -> começou/continua a reserva (1.º sinal: aviso "a preencher")
 //   { ev: "feito", sid }                                              -> reserva enviada ou paga (deixa de poder ser "abandonada")
-//   { ev: "evs", sid, e: [{ k, p, d }, ...] }                          -> eventos da visita em site_events (D17, migração 0052): k = tipo,
+//   { ev: "evs", sid, e: [{ k, p, d }, ...] }                          -> eventos da visita em site_events (D17, migração 0053): k = tipo,
 //                                                                        p = página, d = números ou códigos curtos (nunca o que se escreve)
 // Privacidade: o IP só é usado aqui, para saber a cidade aproximada, e não é guardado. Robôs (Google, etc.) são ignorados.
 // Quem escreve na base de dados é só esta função (chave de servidor). Os avisos saem pela tabela site_alerts (migração 0050).

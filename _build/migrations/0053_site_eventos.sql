@@ -1,4 +1,4 @@
--- 0052 · Eventos do site: o que as pessoas fazem em cada visita (D17, pedido do Fábio, 21/12/2026)
+-- 0053 · Eventos do site: o que as pessoas fazem em cada visita (D17, pedido do Fábio, 21/12/2026)
 --
 -- O que faz, em linguagem simples:
 --   site_events guarda uma linha por ação numa visita ao site (site_sessions, migração 0050):
