@@ -110,7 +110,7 @@ document.addEventListener('toggle',function(e){var d=e.target;if(d.matches&&d.ma
  var send=function(b){try{fetch(U,{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify(b)})}catch(e){}};
  var sid=sessionStorage.getItem('ddl_sid');
  if(!sid){sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Math.random().toString(36).slice(2)+Date.now().toString(36));sessionStorage.setItem('ddl_sid',sid);
-  send({ev:'visita',sid:sid,lang:document.documentElement.lang,path:location.pathname,title:/^[/](pt[/]|es[/]|fr[/])?$/.test(location.pathname)?'Página inicial':(document.title.split(/ [|·–—] /).filter(function(x){return !/Dark Diamond/.test(x)})[0]||document.title),ref:document.referrer,utm:q.get('utm_source')||'',
+  send({ev:'visita',sid:sid,lang:document.documentElement.lang,path:location.pathname,title:/^[/](pt[/]|es[/]|fr[/])?$/.test(location.pathname)?'Página inicial':(document.title.split(/ [|·–—] /).filter(function(x){return !/Dark Diamond/.test(x)})[0]||document.title),ref:document.referrer,utm:q.get('utm_source')||'',utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',
    tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),mobile:matchMedia('(pointer:coarse)').matches});}
  else send({ev:'pagina',sid:sid});
  window.ddlSinal=function(b){b.sid=sid;send(b)};

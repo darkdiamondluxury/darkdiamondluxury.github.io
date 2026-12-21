@@ -1,6 +1,7 @@
 // site-sinal: recebe do site os sinais de cada visita e do formulário de reserva (D11, pedido do Bruno, 08/12/2026).
 // Sinais (POST, JSON):
-//   { ev: "visita", sid, lang, path, title, ref, utm, tz, mobile }   -> nova linha em site_sessions (+ aviso "Visita ao site")
+//   { ev: "visita", sid, lang, path, title, ref, utm, utm_source, utm_medium, utm_campaign, tz, mobile }
+//                                                                     -> nova linha em site_sessions (+ aviso "Visita ao site"); UTM: migração 0054
 //   { ev: "pagina", sid }                                             -> conta mais uma página na mesma visita (sem aviso)
 //   { ev: "form", sid, step, trip, name, phone, email }               -> começou/continua a reserva (1.º sinal: aviso "a preencher")
 //   { ev: "feito", sid }                                              -> reserva enviada ou paga (deixa de poder ser "abandonada")
@@ -121,7 +122,9 @@ Deno.serve(async (req) => {
       country_name: geo.country_name ?? (geo.country ? NAMES[geo.country] ?? geo.country : null),
       source, referrer_host: host || null,
       landing: s(b.path, 200) || "/", landing_title: s(b.title, 120) || null,
-      lang: s(b.lang, 5) || null, device: b.mobile ? "telemóvel" : "computador"
+      lang: s(b.lang, 5) || null, device: b.mobile ? "telemóvel" : "computador",
+      utm_source: s(b.utm_source, 100).toLowerCase() || null, utm_medium: s(b.utm_medium, 100).toLowerCase() || null,
+      utm_campaign: s(b.utm_campaign, 100).toLowerCase() || null
     };
     const ins = await db("site_sessions?on_conflict=sid", { method: "POST", headers: { prefer: "resolution=ignore-duplicates,return=representation" }, body: JSON.stringify(row) });
     const got = ins.ok ? await ins.json() : [];
