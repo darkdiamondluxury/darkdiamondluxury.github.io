@@ -1348,6 +1348,16 @@ addEventListener('DOMContentLoaded',()=>{ if(!window.gsap || reduce) return;
 </script>
 <script data-goatcounter="https://darkdiamondluxury.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
+/* Telemóvel ou tablet? (21/12/2026) Antes só se olhava para o tipo de ponteiro, e browsers dentro de apps (ex.: app do Claude
+   no iPhone) diziam "rato". Agora juntam-se vários sinais: o próprio browser, o nome do aparelho, o iPad que se faz passar
+   por Mac (Mac com ecrã tátil) e ecrã tátil + ecrã pequeno. Um portátil tátil (ecrã grande) continua a ser computador. */
+window.ddlIsMobile=function(){try{var n=navigator,ua=n.userAgent||'',tp=n.maxTouchPoints||0;
+ if(n.userAgentData&&n.userAgentData.mobile===true)return true;
+ if(/iPhone|iPad|iPod|Android|Mobile|Silk|Kindle|BlackBerry|Opera Mini|IEMobile/i.test(ua))return true;
+ if(/Macintosh/.test(ua)&&tp>1)return true;
+ var touch=tp>0||('ontouchstart' in window),small=Math.min(screen.width||0,screen.height||0)<=820;
+ if(touch&&small)return true;
+ return matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches&&Math.min(screen.width||0,screen.height||0)<=900}catch(e){return false}};
 /* Medição de comportamento (GoatCounter, sem cookies). Cada evento leva a página de onde veio. */
 window.gcEv=function(p,t){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:t||location.pathname,event:true})}catch(e){}};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'',ev=null;
@@ -1364,7 +1374,7 @@ document.addEventListener('toggle',function(e){var d=e.target;if(d.matches&&d.ma
  var sid=sessionStorage.getItem('ddl_sid');
  if(!sid){sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Math.random().toString(36).slice(2)+Date.now().toString(36));sessionStorage.setItem('ddl_sid',sid);
   send({ev:'visita',sid:sid,lang:document.documentElement.lang,path:location.pathname,title:/^[/](pt[/]|es[/]|fr[/])?$/.test(location.pathname)?'Página inicial':(document.title.split(/ [|·–—] /).filter(function(x){return !/Dark Diamond/.test(x)})[0]||document.title),ref:document.referrer,utm:q.get('utm_source')||'',utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',
-   tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),mobile:matchMedia('(pointer:coarse)').matches});}
+   tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),mobile:window.ddlIsMobile()});}
  else send({ev:'pagina',sid:sid});
  window.ddlSinal=function(b){b.sid=sid;send(b)};
 }catch(e){}})();
@@ -1520,7 +1530,7 @@ function ask(why){ if(asked||done()||document.querySelector('.sp-step[data-s="7"
 /* computador: o rato sai pelo topo da janela; telemóvel: sobe depressa depois de ter descido bastante */
 document.addEventListener('mouseout',function(e){ if(!e.relatedTarget&&e.clientY<=0) ask('topo'); });
 var ly=scrollY, lt=Date.now();
-addEventListener('scroll',function(){ var now=Date.now(), dy=scrollY-ly, dt=now-lt; if(dt>80){ if(matchMedia('(pointer:coarse)').matches&&dy<-900*dt/1000&&depth>=40) ask('subiu'); ly=scrollY; lt=now; } },{passive:true});
+addEventListener('scroll',function(){ var now=Date.now(), dy=scrollY-ly, dt=now-lt; if(dt>80){ if(window.ddlIsMobile&&ddlIsMobile()&&dy<-900*dt/1000&&depth>=40) ask('subiu'); ly=scrollY; lt=now; } },{passive:true});
 })();
 </script>
 </body>

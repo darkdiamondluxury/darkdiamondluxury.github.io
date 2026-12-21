@@ -207,7 +207,7 @@ function ask(why){ if(asked||done()||document.querySelector('.sp-step[data-s="7"
 /* computador: o rato sai pelo topo da janela; telemóvel: sobe depressa depois de ter descido bastante */
 document.addEventListener('mouseout',function(e){ if(!e.relatedTarget&&e.clientY<=0) ask('topo'); });
 var ly=scrollY, lt=Date.now();
-addEventListener('scroll',function(){ var now=Date.now(), dy=scrollY-ly, dt=now-lt; if(dt>80){ if(matchMedia('(pointer:coarse)').matches&&dy<-900*dt/1000&&depth>=40) ask('subiu'); ly=scrollY; lt=now; } },{passive:true});
+addEventListener('scroll',function(){ var now=Date.now(), dy=scrollY-ly, dt=now-lt; if(dt>80){ if(window.ddlIsMobile&&ddlIsMobile()&&dy<-900*dt/1000&&depth>=40) ask('subiu'); ly=scrollY; lt=now; } },{passive:true});
 })();
 </script>"""
 
