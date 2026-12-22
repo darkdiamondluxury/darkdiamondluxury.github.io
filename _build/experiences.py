@@ -126,7 +126,7 @@ def section_html(key, lang, home, url):
     facts = c['facts'] + [WAIT[lang], CAR[lang]]
     body += f'<h3 class="xp-h">{u["facts"]}</h3><ul class="ticks">' + ''.join(f'<li>{x}</li>' for x in facts) + '</ul>'
     if c.get('link'):
-        body += f'<p class="xp-link"><a href="{url(e["link"], lang)}#experiencia">{c["link"]} <span aria-hidden="true">→</span></a></p>'
+        body += f'<p class="xp-link"><a href="{url(e["link"], lang)}">{c["link"]} <span aria-hidden="true">→</span></a></p>'
     body += (f'<p class="xp-close">{u["close"]}</p>'
              f'<div class="actions"><a class="btn dark" href="{book_href(key, lang, home)}" data-xp="{key}">{u["btn"]}</a></div>')
     return (f'<section class="sec bone xp" id="experiencia"><div class="wrap split">'
@@ -139,7 +139,7 @@ def band_html(lang, url, imgtag, img):
     cards = ''
     for k in BAND:
         e = EXP[k]
-        cards += (f'<a class="xp-card" href="{url(k, lang)}#experiencia">'
+        cards += (f'<a class="xp-card" href="{url(k, lang)}">'
                   f'<div class="xp-img">{imgtag(img[k])}</div>'
                   f'<div class="xp-txt"><h3>{e["card"][lang]}</h3><p>{e[lang]["sub"]}</p><span class="xp-more">{u["more"]} <span aria-hidden="true">→</span></span></div></a>')
     return (f'<section class="xpband" id="experiencias" aria-labelledby="xp-h"><div class="xpband-in">'
