@@ -450,6 +450,13 @@ footer{padding-bottom:96px}
 #spHeard:invalid,#spHeard option[value=""]{color:var(--muted)}
 .sp-tel input{flex:1;min-width:0}
 .sp-priv{margin:-4px 0 0;font-size:.8rem;line-height:1.4;color:rgba(10,9,8,.6);max-width:46ch}
+#form label.sp-bill{display:flex;margin:0;align-items:center;gap:12px;min-height:48px;cursor:pointer;color:var(--black);font-size:.96rem;line-height:1.35}
+#form .sp-bill input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:46px;height:28px;min-height:0;margin:0;padding:0;border:0;border-radius:999px;background:rgba(10,9,8,.28);position:relative;cursor:pointer;transition:background .2s}
+#form .sp-bill input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.23,1,.32,1)}
+#form .sp-bill input:checked{background:var(--black)}#form .sp-bill input:checked::after{transform:translateX(18px)}
+#form .sp-bill input:focus-visible{outline:2px solid var(--black);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#form .sp-bill input,#form .sp-bill input::after{transition:none}}
+#spBillE{margin-top:6px}#spBillE:empty{display:none}
 .sp-extra{justify-self:start;background:none;border:0;color:var(--black);text-decoration:underline;text-underline-offset:.2em;font-size:.92rem;min-height:44px;padding:0 2px;cursor:pointer}
 .sp-sum{margin:18px 0 0;background:rgba(10,9,8,.08);border-radius:16px;padding:4px 16px}
 .sp-sum>div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;color:var(--black)}
@@ -906,7 +913,7 @@ function guessCC(){
   return base || (lang==='es'?'+34':lang==='pt'?'+351':'+44');
 }
 const SPKEY='ddl-reserva-v1';
-const sp={step:1,svc:-1,dir:0,to:'',all:false,date:'',hour:-1,min:-1,pax:1,bags:0,cabin:0,car:'',carAuto:true,extras:[],name:'',cc:guessCC(),phone:'',flight:'',email:'',notes:'',heard:''};
+const sp={step:1,svc:-1,dir:0,to:'',all:false,date:'',hour:-1,min:-1,pax:1,bags:0,cabin:0,car:'',carAuto:true,extras:[],name:'',cc:guessCC(),phone:'',flight:'',email:'',notes:'',heard:'',bill:false,billNif:'',billName:'',billAddr:'',billCountry:''};
 try{ const s=JSON.parse(localStorage.getItem(SPKEY)||'null'); if(s && s.lang===lang) Object.assign(sp,s); }catch(e){}
 if(sp.step>6) sp.step=1;
 if(sp.date && sp.date<isoOf(today0())){ sp.date=''; sp.hour=-1; sp.min=-1; }
@@ -948,6 +955,15 @@ sp$('form').innerHTML = `
       <div id="spMoreBox" class="sp-fields" hidden>
         <div><label for="spEmail" id="spEmailL"></label><input id="spEmail" type="email" autocomplete="email"></div>
         <div><label for="spNotes" id="spNotesL"></label><textarea id="spNotes" rows="3"></textarea></div>
+      </div>
+      <div id="spBillWrap" class="sp-fields ph-no-capture" data-noev hidden>
+        <label class="sp-bill" for="spBill"><input type="checkbox" id="spBill" aria-controls="spBillBox"><span id="spBillL"></span></label>
+        <div id="spBillBox" class="sp-fields" hidden>
+          <div><label for="spBillNif" id="spBillNifL"></label><input id="spBillNif" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" enterkeyhint="next" aria-describedby="spBillE"><p class="sp-err" id="spBillE" role="status"></p></div>
+          <div><label for="spBillName" id="spBillNameL"></label><input id="spBillName" autocomplete="organization" maxlength="160" enterkeyhint="next"></div>
+          <div><label for="spBillAddr" id="spBillAddrL"></label><textarea id="spBillAddr" rows="2" maxlength="200" autocomplete="street-address"></textarea></div>
+          <div><label for="spBillCountry" id="spBillCountryL"></label><input id="spBillCountry" autocomplete="country-name" maxlength="60" enterkeyhint="done"></div>
+        </div>
       </div>
       <div class="hp" aria-hidden="true"><label for="fWeb">Website</label><input id="fWeb" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     </div>
@@ -1084,6 +1100,32 @@ sp$('spHeard').addEventListener('change',()=>{ sp.heard=sp$('spHeard').value; sp
 const heardNote=(l)=>{ if(!sp.heard) return ''; const L=l||'pt', H=HEARD[L]||HEARD.pt, o=H[2].find(x=>x[0]===sp.heard); return o?H[0].replace(/ \(.*\)$/,'').replace(/\?$/,'')+': '+o[1]:''; };
 sp$('spMoreBtn').addEventListener('click',()=>{ const box=sp$('spMoreBox'), open=box.hidden; box.hidden=!open; sp$('spMoreBtn').setAttribute('aria-expanded',open); if(open) sp$('spEmail').focus(); });
 
+/* D20: fatura com NIF (opcional, desligada por defeito, só nas reservas que se pagam aqui). Nunca impede a reserva:
+   um NIF português que não bate certo pede confirmação uma vez; se a pessoa insistir, segue e o escritório é avisado. */
+const BILL={pt:['Quero fatura com NIF','NIF','Nome ou empresa','Morada','País','Confirme o NIF: o número não parece certo.','Se estiver certo, toque outra vez em Continuar.','Fatura'],
+ en:['I need an invoice with my tax or company details','Tax or VAT number','Name or company','Address','Country','Please check the tax number: it does not look right.','If it is correct, tap Continue again.','Invoice'],
+ es:['Necesito factura con mis datos fiscales o de empresa','NIF, CIF o VAT','Nombre o empresa','Dirección','País','Revise el NIF: el número no parece correcto.','Si es correcto, toque Continuar otra vez.','Factura'],
+ fr:['Je souhaite une facture avec mes données fiscales ou celles de ma société','N° fiscal ou de TVA','Nom ou société','Adresse','Pays','Vérifiez le numéro fiscal : il ne semble pas correct.','S’il est correct, touchez Continuer à nouveau.','Facture']};
+const BT=BILL[lang]||BILL.en;
+[['spBillL',0],['spBillNifL',1],['spBillNameL',2],['spBillAddrL',3],['spBillCountryL',4]].forEach(([id,i])=>{ sp$(id).textContent=BT[i]; });
+const spBillable=()=>PAY_ON&&[0,2,4,5].includes(sp.svc);
+const spBillOn=()=>sp.bill&&spBillable()&&!!(sp.billNif.trim()||sp.billName.trim()||sp.billAddr.trim());
+/* o algarismo de controlo só existe nos NIF portugueses; os 9 algarismos de outro país (ex.: França) passam sem verificação */
+function spNifBad(){ const v=sp.billNif.replace(/[\s.\-]/g,'').toUpperCase(), c=sp.billCountry.trim().toLowerCase(), pre=/^PT/.test(v), d=v.replace(/^PT/,'');
+  if(!v||!(pre||/^portug|^pt$/.test(c)||(!c&&(lang==='pt'||sp.cc==='+351')&&/^\d+$/.test(v)))) return false;
+  if(!/^\d{9}$/.test(d)) return true;
+  const r=[...d.slice(0,8)].reduce((a,x,i)=>a+x*(9-i),0)%11; return +d[8]!==(r<2?0:11-r); }
+let spNifSeen='';
+const spBillErr=t=>{ sp$('spBillE').textContent=t; sp$('spBillNif').toggleAttribute('aria-invalid',!!t); if(t) sp$('spBillNif').setAttribute('aria-invalid','true'); };
+const spBillShow=()=>{ sp$('spBillWrap').hidden=!spBillable(); sp$('spBill').checked=sp.bill; sp$('spBillBox').hidden=!sp.bill; };
+sp$('spBill').addEventListener('change',()=>{ sp.bill=sp$('spBill').checked; if(sp.bill){ if(!sp.billCountry&&lang==='pt') sp.billCountry=sp$('spBillCountry').value='Portugal'; if(!sp.billName&&sp.name.trim()) sp.billName=sp$('spBillName').value=sp.name.trim(); }
+  spBillErr(''); spBillShow(); spSave(); if(sp.bill) sp$('spBillNif').focus(); });
+[['spBillNif','billNif'],['spBillName','billName'],['spBillAddr','billAddr'],['spBillCountry','billCountry']].forEach(([id,k])=>{ sp$(id).value=sp[k]||''; sp$(id).addEventListener('input',()=>{ sp[k]=sp$(id).value; if(k==='billNif'||k==='billCountry') spBillErr(''); spSave(); }); });
+sp$('spBillNif').addEventListener('change',()=>spBillErr(spNifBad()?BT[5]:''));
+const spBillData=()=>spBillOn()?{nif:sp.billNif.trim(),name:sp.billName.trim(),addr:sp.billAddr.trim().replace(/\s*\n\s*/g,', '),country:sp.billCountry.trim()}:null;
+/* quando o pedido segue sem pagamento online, os dados da fatura vão nas notas para não se perderem */
+const billNote=()=>{ const b=spBillData(); return b?BT[7]+': '+[b.name,b.nif,b.addr,b.country].filter(Boolean).join(', '):''; };
+
 /* 6. resumo */
 const spPhoneFmt=()=>{ const d=sp.phone.replace(/\D/g,''); return sp.cc==='+351'&&d.length===9?`+351 ${d.replace(/(\d{3})(?=\d)/g,'$1 ')}`:`${sp.cc} ${sp.phone.trim()}`; };
 function spPlaceLabel(){ return isAir()&&sp.dir===1 ? ST.r.pick : sp.svc===1 ? ST.r.start : ST.r.dest; }
@@ -1100,9 +1142,10 @@ function spRenderSum(){
     [ST.r.contact, [sp.name.trim(),spPhoneFmt()].filter(Boolean).join(' · '),5],
     ...(isAir()&&sp.dir===0&&sp.flight?[[ST.r.flight, sp.flight.toUpperCase(),5]]:[]),
     ...(sp.email?[[ST.r.email, sp.email,5]]:[]),
-    ...(sp.notes?[[ST.r.notes, sp.notes,5]]:[])
+    ...(sp.notes?[[ST.r.notes, sp.notes,5]]:[]),
+    ...(spBillOn()?[[BT[7], [sp.billName.trim(),sp.billNif.trim()].filter(Boolean).join(' · ')||sp.billAddr.trim(),5]]:[])
   ];
-  sp$('spSum').innerHTML=rows.map(([k,v,s])=>`<div><div><dt>${escH(k)}</dt><dd>${escH(v)}</dd></div><button type="button" data-go="${s}">${ST.edit}</button></div>`).join('');
+  sp$('spSum').innerHTML=rows.map(([k,v,s])=>`<div><div><dt>${escH(k)}</dt><dd class="ph-no-capture">${escH(v)}</dd></div><button type="button" data-go="${s}">${ST.edit}</button></div>`).join('');
 }
 sp$('spSum').addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b){ spGo(+b.dataset.go,true); spFocusH(+b.dataset.go); } });
 
@@ -1128,6 +1171,7 @@ function spValid(s){
   if(s===2 && !sp.to.trim()){ spErr(ST.eTo); sp$('spTo').setAttribute('aria-invalid','true'); sp$('spTo').focus(); return false; }
   if(s===3){ if(!sp.date){ spErr(ST.eDay); return false; } if(sp.hour<0){ spErr(ST.eHour); return false; } if(sp.min<0){ spErr(ST.eMin); return false; } }
   if(s===5 && sp.phone.replace(/\D/g,'').length<6){ spErr(ST.ePhone); sp$('spPhone').setAttribute('aria-invalid','true'); sp$('spPhone').focus(); return false; }
+  if(s===5 && spBillOn() && spNifBad() && spNifSeen!==sp.billNif+'|'+sp.billCountry){ spNifSeen=sp.billNif+'|'+sp.billCountry; spBillErr(BT[5]+' '+BT[6]); sp$('spBillNif').focus(); return false; }
   return true;
 }
 const spNotes={1:()=>ST.n1.replace('{svc}',svcNames()[sp.svc]),2:()=>{ const t=placeTime(); return t&&isAir()?ST.n2a.replace('{to}',sp.to).replace('{t}',t):ST.n2b; },3:()=>ST.n3,4:()=>ST.n4,5:()=>ST.n5};
@@ -1143,7 +1187,7 @@ function spGo(n,back){
   if(n===2) spRenderDest();
   if(n===3){ spRenderDays(); spRenderHours(); requestAnimationFrame(spScrollHours); }
   if(n===4){ spRenderExtras(); spPaints.forEach(f=>f()); spRenderCars(); }
-  if(n===5) sp$('spFlightBox').hidden=!(isAir()&&sp.dir===0);
+  if(n===5){ sp$('spFlightBox').hidden=!(isAir()&&sp.dir===0); spBillShow(); }
   if(n===7) document.querySelector('.sp-step[data-s="7"]').focus({preventScroll:true});
 }
 function spStep6(){
@@ -1172,14 +1216,14 @@ function spSend(){
     /* menos de 24 h (48 h em Sprinter e minibus): não se paga online; segue para o WhatsApp com o pedido escrito */
     const arr=isAir()&&sp.dir===0, dep=isAir()&&sp.dir===1, [y,m,d]=sp.date.split('-');
     const msg=t.msg({svc:t.svcs[sp.svc],from:(arr?t.airport:dep?sp.to.trim():'')||'—',to:(arr?sp.to.trim():dep?t.airport:sp.to.trim())||'—',date:`${d}/${m}/${y}`,time:`${pad2(sp.hour)}:${pad2(sp.min)}`,
-      pax:String(sp.pax),bags:String(sp.bags),cabin:String(sp.cabin),flight:arr?sp.flight.trim().toUpperCase():'',name:sp.name.trim()||'—',notes:[carName()?ST.r.car+': '+carName():'',spPrice()?PR_T[2]+': '+spPrice():'',sp.extras.join(', '),sp.notes.trim(),heardNote(lang)].filter(Boolean).join(' · ')});
+      pax:String(sp.pax),bags:String(sp.bags),cabin:String(sp.cabin),flight:arr?sp.flight.trim().toUpperCase():'',name:sp.name.trim()||'—',notes:[carName()?ST.r.car+': '+carName():'',spPrice()?PR_T[2]+': '+spPrice():'',sp.extras.join(', '),sp.notes.trim(),heardNote(lang),billNote()].filter(Boolean).join(' · ')});
     if(window.gcEv) gcEv('reserva-menos-24h',location.pathname); spDone();
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank','noopener'); return; }
   const arr=isAir()&&sp.dir===0, dep=isAir()&&sp.dir===1;
   const pickup = arr ? t.airport : (dep || sp.svc===1) ? sp.to.trim() : '';
   const dropoff= arr ? sp.to.trim() : dep ? t.airport : (sp.svc===1 ? '' : sp.to.trim());
   const [y,m,d]=sp.date.split('-'), dmy=`${d}/${m}/${y}`, time=`${pad2(sp.hour)}:${pad2(sp.min)}`;
-  const phone=spPhoneFmt(), notes=[carName()?ST.r.car+': '+carName():'', spPrice()?PR_T[2]+': '+spPrice():'', sp.extras.join(', '), sp.notes.trim(), heardNote('pt')].filter(Boolean).join(' · ');
+  const phone=spPhoneFmt(), notes=[carName()?ST.r.car+': '+carName():'', spPrice()?PR_T[2]+': '+spPrice():'', sp.extras.join(', '), sp.notes.trim(), heardNote('pt'), billNote()].filter(Boolean).join(' · ');
   const flight=arr?sp.flight.trim().toUpperCase():'';
   /* em testes locais nada é enviado para o sistema: só o site ao vivo envia */
   const live=!/^(localhost|127\.)/.test(location.hostname);
@@ -1212,7 +1256,7 @@ function spPay(){
   if(window.gcEv) gcEv('reserva-pagar/'+t.svcs[sp.svc],location.pathname);
   fetch(PAY_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lang,svc:sp.svc,dir:sp.dir,to:sp.to.trim(),car:sp.car,date:sp.date,hour:sp.hour,min:sp.min,
     pax:sp.pax,bags:sp.bags,cabin:sp.cabin,flight:arr?sp.flight.trim():'',name:sp.name.trim(),phone:spPhoneFmt(),email:sp.email.trim(),notes:[sp.notes.trim(),heardNote('pt')].filter(Boolean).join(' · '),extras:sp.extras,
-    pickup,dropoff,website:sp$('fWeb').value,back:location.origin+location.pathname})})
+    pickup,dropoff,bill:spBillData(),website:sp$('fWeb').value,back:location.origin+location.pathname})})
     .then(r=>r.json().then(j=>({ok:r.ok,j})))
     .then(({ok,j})=>{ if(ok&&j.url){ spSave(); location.href=j.url; } else if(ok){ sp$('spL7').textContent=ST.l7.replace('{n}',''); spGo(7); } else { sp$('spSendErr').textContent=(j&&j.error)||t.send_err; setBusy(b,false,ST.pay.replace('{p}',eur(spPayEur()))); if(window.ddlEv) ddlEv('pagamento_falhou',{r:'erro'}); } })
     .catch(()=>{ sp$('spSendErr').textContent=t.send_err; setBusy(b,false,ST.pay.replace('{p}',eur(spPayEur()))); });
@@ -1236,7 +1280,7 @@ sp$('spBack').addEventListener('click',()=>{ spGo(Math.max(1,sp.step-1),true); s
 const FB=({pt:['Foi fácil fazer o pedido?','Sim, fácil','Podia ser mais fácil','Obrigado pela opinião.'],en:['Was it easy to book?','Yes, easy','Could be easier','Thanks for the feedback.'],es:['¿Fue fácil hacer la solicitud?','Sí, fácil','Podría ser más fácil','Gracias por su opinión.'],fr:['Était-ce facile de réserver ?','Oui, facile','Ça pourrait être plus simple','Merci pour votre avis.']})[lang];
 sp$('spFbQ').textContent=FB[0]; sp$('spFbA').textContent=FB[1]; sp$('spFbB').textContent=FB[2];
 sp$('spFb').addEventListener('click',e=>{ const b=e.target.closest('[data-fb]'); if(!b) return; if(window.gcEv) gcEv('reserva-feedback-'+b.dataset.fb,location.pathname); sp$('spFb').innerHTML='<p class="sp-l">'+FB[3]+'</p>'; });
-sp$('spAgain').addEventListener('click',()=>{ Object.assign(sp,{svc:-1,dir:0,to:'',all:false,date:'',hour:-1,min:-1,pax:1,bags:0,cabin:0,car:'',carAuto:true,extras:[],flight:'',notes:''});
+sp$('spAgain').addEventListener('click',()=>{ Object.assign(sp,{svc:-1,dir:0,to:'',all:false,date:'',hour:-1,min:-1,pax:1,bags:0,cabin:0,car:'',carAuto:true,extras:[],flight:'',notes:'',bill:false,billNif:'',billName:'',billAddr:'',billCountry:''}); ['spBillNif','spBillName','spBillAddr','spBillCountry'].forEach(i=>{ sp$(i).value=''; });
   ['spFlight','spNotes'].forEach(id=>sp$(id).value=''); spGo(1,true); });
 
 /* entradas a partir do resto da página */
@@ -1456,7 +1500,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   if(b){ var d={b:b}; if(x&&/^[a-z0-9_.-]{1,30}$/i.test(x)) d.x=x; window.ddlEv('clique',d); } },true);
 /* campos: só quanto tempo e se mudou; nunca o que se escreveu */
 var fIn={};
-document.addEventListener('focusin',function(e){ var el=e.target; if(!el.id||!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)||el.closest('.ck')) return; fIn[el.id]={t:Date.now(),v:el.value}; });
+document.addEventListener('focusin',function(e){ var el=e.target; if(!el.id||!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)||el.closest('.ck,[data-noev]')) return; fIn[el.id]={t:Date.now(),v:el.value}; });
 document.addEventListener('focusout',function(e){ var el=e.target, f=el&&fIn[el.id]; if(!f) return; delete fIn[el.id];
   var ms=Date.now()-f.t; if(ms<300) return; window.ddlEv('campo',{f:el.id.slice(0,30),ms:ms,ch:el.value!==f.v}); });
 /* saída da página */
@@ -1501,7 +1545,7 @@ function ph(){ if(!PHK||(!LIVE&&!DEBUG)||TEAM||(navigator.webdriver&&!DEBUG)) { 
   posthog.init(PHK,{api_host:'https://eu.i.posthog.com',ui_host:'https://eu.posthog.com',person_profiles:'identified_only',
     persistence:'localStorage+cookie',capture_pageview:true,capture_pageleave:true,enable_heatmaps:true,disable_surveys:true,
     mask_all_element_attributes:false,mask_personal_data_properties:true,
-    session_recording:{maskAllInputs:true,maskTextSelector:'.sp-sum, #spL7, .sp-fields, [data-ph-mask]'},
+    session_recording:{maskAllInputs:true,maskTextSelector:'.sp-sum, #spL7, .sp-fields, #spBillWrap, [data-ph-mask]'},
     loaded:function(p){ try{ var sid=sessionStorage.getItem('ddl_sid'); if(sid) p.register({ddl_sid:sid}); }catch(e){} }});
 }
 function phOff(){ try{ if(window.posthog&&posthog.opt_out_capturing){ posthog.opt_out_capturing(); posthog.reset&&posthog.reset(); } }catch(e){}

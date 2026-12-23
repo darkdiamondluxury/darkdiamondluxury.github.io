@@ -57,6 +57,7 @@
 <p>Nunca usamos técnicas para identificar a visitantes anónimos (fingerprinting), nunca guardamos la dirección IP y nunca vendemos datos.</p>
 <h2>Cuando reserva un servicio</h2>
 <p>Tratamos su nombre, datos de contacto, datos del vuelo, direcciones de recogida y destino, número de pasajeros y las notas que nos facilite, para prestar el servicio (ejecución del contrato) y cumplir obligaciones fiscales y contables. Los datos necesarios se comparten con el chófer que realiza el servicio. Si la reserva llega a través de una agencia o partner, recibimos estos datos de ellos.</p>
+<p>Si pide factura con sus datos fiscales, tratamos también el NIF o número de IVA, el nombre o empresa, la dirección y el país que indique, solo para emitir la factura (obligación legal). Es opcional: puede reservar sin darlos.</p>
 <p>Conservamos los datos mientras sean necesarios para el servicio y, después, durante el plazo exigido por la ley a efectos fiscales.</p>
 <h2>App interna (Despacho)</h2>
 <p>Nuestro equipo y los chóferes utilizan una app interna para organizar los servicios. La ubicación de los chóferes solo se registra cuando actualizan el estado de un servicio y solo es visible para la gerencia. Las agencias y partners nunca tienen acceso a la ubicación.</p>
@@ -219,7 +220,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   if(b){ var d={b:b}; if(x&&/^[a-z0-9_.-]{1,30}$/i.test(x)) d.x=x; window.ddlEv('clique',d); } },true);
 /* campos: só quanto tempo e se mudou; nunca o que se escreveu */
 var fIn={};
-document.addEventListener('focusin',function(e){ var el=e.target; if(!el.id||!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)||el.closest('.ck')) return; fIn[el.id]={t:Date.now(),v:el.value}; });
+document.addEventListener('focusin',function(e){ var el=e.target; if(!el.id||!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)||el.closest('.ck,[data-noev]')) return; fIn[el.id]={t:Date.now(),v:el.value}; });
 document.addEventListener('focusout',function(e){ var el=e.target, f=el&&fIn[el.id]; if(!f) return; delete fIn[el.id];
   var ms=Date.now()-f.t; if(ms<300) return; window.ddlEv('campo',{f:el.id.slice(0,30),ms:ms,ch:el.value!==f.v}); });
 /* saída da página */
@@ -264,7 +265,7 @@ function ph(){ if(!PHK||(!LIVE&&!DEBUG)||TEAM||(navigator.webdriver&&!DEBUG)) { 
   posthog.init(PHK,{api_host:'https://eu.i.posthog.com',ui_host:'https://eu.posthog.com',person_profiles:'identified_only',
     persistence:'localStorage+cookie',capture_pageview:true,capture_pageleave:true,enable_heatmaps:true,disable_surveys:true,
     mask_all_element_attributes:false,mask_personal_data_properties:true,
-    session_recording:{maskAllInputs:true,maskTextSelector:'.sp-sum, #spL7, .sp-fields, [data-ph-mask]'},
+    session_recording:{maskAllInputs:true,maskTextSelector:'.sp-sum, #spL7, .sp-fields, #spBillWrap, [data-ph-mask]'},
     loaded:function(p){ try{ var sid=sessionStorage.getItem('ddl_sid'); if(sid) p.register({ddl_sid:sid}); }catch(e){} }});
 }
 function phOff(){ try{ if(window.posthog&&posthog.opt_out_capturing){ posthog.opt_out_capturing(); posthog.reset&&posthog.reset(); } }catch(e){}

@@ -4,6 +4,7 @@
 // - charge.refunded → o serviço fica "cancelado" na app, com o valor reembolsado (os reembolsos fazem-se no painel da Stripe)
 // Modo de teste → empresa demo (settings.site_test_bookings); modo real → empresa com settings.site_bookings (ou a primeira).
 // Emails (Resend, a partir de reservas@): confirmação ao cliente + aviso à equipa (geral@) quando paga; cancelamento ao cliente + aviso à equipa no 1.º reembolso.
+// Faturação (D20, 23/12/2026): o site não emite faturas; o aviso à equipa leva o bloco PARA FATURAR em todas as reservas pagas, com ou sem NIF.
 // Segredos: STRIPE_WEBHOOK_SECRET (whsec_...), RESEND_API_KEY (opcional; sem ela não sai email), EMAIL_FROM (opcional).
 const SB = Deno.env.get("SUPABASE_URL")!, SR = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const db = (path: string, init: RequestInit = {}) => fetch(`${SB}/rest/v1/${path}`, { ...init, headers: { apikey: SR, authorization: `Bearer ${SR}`, "content-type": "application/json", prefer: "return=representation", ...(init.headers || {}) } });
@@ -161,8 +162,17 @@ ${h2(m.hContact)}${SIGN}`;
   return { subject: `${test ? "[TESTE] " : ""}${c.subj} ${ref} · Dark Diamond Luxury`, html: shell(inner, test ? m.test : "") };
 }
 
+// NIF português: 9 algarismos com algarismo de controlo. Só se verifica quando é mesmo português (prefixo PT ou país Portugal).
+export function nifNote(b: Record<string, any>): string {
+  const v = String(b?.nif || "").replace(/[\s.\-]/g, "").toUpperCase(), c = String(b?.country || "").trim().toLowerCase();
+  if (!v || !(v.startsWith("PT") || /^portug|^pt$/.test(c))) return "";
+  const d = v.replace(/^PT/, "");
+  if (/^\d{9}$/.test(d)) { const r = [...d.slice(0, 8)].reduce((a, x, i) => a + Number(x) * (9 - i), 0) % 11; if (Number(d[8]) === (r < 2 ? 0 : 11 - r)) return ""; }
+  return " (ATENÇÃO: não passa na verificação, confirmar com o cliente)";
+}
+
 // Aviso curto à equipa (geral@, que reencaminha para o Gmail da empresa), em cada reserva paga e em cada reembolso.
-export function teamHtml(kind: "nova" | "cancelada", p: Record<string, any>, ref: string, paidC: number, refC: number, test: boolean): { subject: string; html: string } {
+export function teamHtml(kind: "nova" | "cancelada", p: Record<string, any>, ref: string, paidC: number, refC: number, test: boolean, mail = ""): { subject: string; html: string } {
   const [y, mo, d] = String(p.date).split("-");
   const when = `${d}/${mo}/${y} ${p.time}`;
   const svc = MAIL.pt.svc(p);
@@ -183,21 +193,34 @@ export function teamHtml(kind: "nova" | "cancelada", p: Record<string, any>, ref
     li(`Depois de ${at(3)}`, "não se devolve nada") +
     li("Se for a DDL a cancelar", `devolver tudo, ${eurTxt(paidC)}`)) +
     `<p style="margin:10px 0 0;font-family:${SANS};font-size:14px;line-height:1.6;color:#555">Na Stripe: Pagamentos › este pagamento › Reembolsar › escrever o valor em Amount. Sem mudar o valor, a Stripe devolve tudo.</p>` : "";
+  // tudo o que é preciso para emitir a fatura no programa certificado
+  const b = p.bill || {}, where = [b.addr, b.country].filter(Boolean).join(", ");
+  const from = p.pickup, dest = p.svc === 2 ? p.label : (p.dropoff || p.label);
+  const desc = [svc, p.svc === 2 ? dest : [from, dest].filter(Boolean).join(" → "), p.carName ? `Mercedes ${p.carName}` : ""].filter(Boolean).join(" · ");
+  const today = new Date().toLocaleDateString("pt-PT", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Lisbon" });
+  const billRows = [["Valor pago", `${eurTxt(paidC)} (IVA incluído)`], ["Data do pagamento", today], ["Data do serviço", `${d}/${mo}/${y}`], ["Descrição", desc],
+    ["Nome", b.name || p.name || "não indicado"], ["NIF", b.nif ? b.nif + nifNote(b) : "sem NIF: consumidor final"], ["Morada", where || "não indicada"],
+    ["Email do cliente", mail || p.email || "não indicado"], ["Referência", ref]];
+  const billing = kind === "nova" ? h2("PARA FATURAR") + ul(billRows.map(([k, v]) => li(k, v)).join(""))
+    : h2("Faturação") + ul(li("Pode ser preciso nota de crédito", `se a fatura já foi emitida, corrigir ${eurTxt(refC)}`) + li("Nome", b.name || p.name || "não indicado") + li("NIF", b.nif || "sem NIF: consumidor final"));
   const inner = `<h1 style="margin:0;font-family:${SERIF};font-weight:normal;font-size:26px;line-height:1.2;color:#1a1a1a">${esc(head)}</h1>
-${note(kind === "nova" ? "O serviço já está na app, com o pagamento registado. Falta atribuir motorista." : "O serviço já passou a cancelado na app. O cliente recebeu o email de cancelamento.")}
+${note(kind === "nova" ? "O serviço já está na app, com o pagamento registado. Falta atribuir motorista e emitir a fatura." : "O serviço já passou a cancelado na app. O cliente recebeu o email de cancelamento.")}
+${billing}
 ${h2("Detalhes")}${ul(rows.map(([k, v]) => li(String(k), String(v))).join(""))}
 ${refundRows}`;
-  return { subject: `${test ? "[TESTE] " : ""}${kind === "nova" ? "Nova reserva" : "Cancelada"} ${ref} · ${when} · ${p.carName} · ${eurTxt(kind === "nova" ? paidC : refC)}`, html: shell(inner, test ? "TESTE — modo de teste da Stripe" : "") };
+  return { subject: `${test ? "[TESTE] " : ""}${kind === "nova" ? "Nova reserva" : "Cancelada"} ${ref} · ${when} · ${p.carName} · ${eurTxt(kind === "nova" ? paidC : refC)}${kind === "nova" ? " · para faturar" : ""}`, html: shell(inner, test ? "TESTE — modo de teste da Stripe" : "") };
 }
 
 const TEAM = "geral@darkdiamondluxury.pt";
 async function send(to: string, mail: { subject: string; html: string }, replyTo = "geral@darkdiamondluxury.pt"): Promise<string | null> {
   const key = Deno.env.get("RESEND_API_KEY");
   if (!key) return "sem RESEND_API_KEY";
+  try {
   const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: `Bearer ${key}`, "content-type": "application/json" }, body: JSON.stringify({
     from: (Deno.env.get("EMAIL_FROM") || "").includes("@darkdiamondluxury.pt") ? Deno.env.get("EMAIL_FROM") : "Dark Diamond Luxury <reservas@darkdiamondluxury.pt>", to: [to],
     reply_to: replyTo, subject: mail.subject, html: mail.html }) });
   return r.ok ? null : `resend ${r.status}: ${(await r.text()).slice(0, 300)}`;
+  } catch (e) { return `resend sem resposta: ${String(e).slice(0, 200)}`; }
 }
 
 async function companyFor(live: boolean): Promise<string | null> {
@@ -218,6 +241,7 @@ async function paid(session: Record<string, any>) {
   const cd = session.customer_details || {};
   const email = p.email || cd.email || null, phone = p.phone || cd.phone || null;
   const extras: string[] = p.extras || [];
+  const bill = p.bill || {}, billWhere = [bill.addr, bill.country].filter(Boolean).join(", ");
   const req = [`Viatura pedida: ${p.carName}`, ...extras].join(" · ");
   const svc = {
     company_id: co, date: p.date, time: p.time, service_type: serviceType(p), vehicle_type: VEH[p.car] ?? null,
@@ -225,7 +249,8 @@ async function paid(session: Record<string, any>) {
     client_name: p.name || cd.name || null, client_phone: phone, client_email: email, pax: p.pax, checked_bags: p.bags, cabin_bags: p.cabin,
     notes: [p.svc === 2 ? `Tour: ${p.label}` : "", p.svc === 5 ? "Cruzeiro" : "", p.notes].filter(Boolean).join(" · ") || null,
     requirements: req.slice(0, 1000), channel: "Site", source: "site", origin: "direct",
-    internal_notes: `${live ? "" : "TESTE · "}${bookingRef(row.id)} · Pago online pela Stripe: ${eurTxt(cents)} · ${session.payment_intent || session.id}`,
+    internal_notes: `${live ? "" : "TESTE · "}${bookingRef(row.id)} · Pago online pela Stripe: ${eurTxt(cents)} · ${session.payment_intent || session.id}${billWhere ? ` · Morada para a fatura: ${billWhere}` : ""}`,
+    bill_name: p.bill ? bill.name || p.name || cd.name || null : null, bill_nif: bill.nif || null,
     seat_child: extras.some((x) => SEAT.includes(x)) ? 1 : 0, seat_booster: extras.some((x) => BOOST.includes(x)) ? 1 : 0,
   };
   const ins = await db("services", { method: "POST", body: JSON.stringify(svc) });
@@ -238,9 +263,12 @@ async function paid(session: Record<string, any>) {
   const to = email;
   const ref = bookingRef(row.id);
   const err = to ? await send(to, mailHtml(p, cents, !live, ref)) : "sem email do cliente";
-  const tErr = await send(TEAM, teamHtml("nova", p, ref, cents, 0, !live), to || TEAM);
+  // o aviso à equipa é o que garante a fatura: se falhar, tenta outra vez e, se falhar de novo, fica escrito no registo da reserva
+  const team = teamHtml("nova", { ...p, name: p.name || cd.name }, ref, cents, 0, !live, email || "");
+  let tErr = await send(TEAM, team, to || TEAM);
+  if (tErr) { await new Promise((r) => setTimeout(r, 1500)); tErr = await send(TEAM, team, to || TEAM); }
   if (tErr) console.error("aviso equipa", tErr);
-  await db(`site_checkouts?id=eq.${row.id}`, { method: "PATCH", body: JSON.stringify(err ? { email_error: err } : { email_sent_at: new Date().toISOString(), email_error: null }) });
+  await db(`site_checkouts?id=eq.${row.id}`, { method: "PATCH", body: JSON.stringify({ ...(err ? {} : { email_sent_at: new Date().toISOString() }), email_error: [err, tErr && `aviso à equipa: ${tErr}`].filter(Boolean).join(" | ") || null }) });
 }
 
 async function refunded(charge: Record<string, any>) {

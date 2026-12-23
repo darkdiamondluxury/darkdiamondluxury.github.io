@@ -196,7 +196,7 @@ PAGES['cruise'] = {
    dict(type='split', bg='bone', h='Lisbon\'s cruise terminals', p=[
      'Most ships dock at the Lisbon Cruise Terminal, next to Santa Apolónia and Alfama, close to the city centre and around 20 minutes from the airport.',
      'Some ships use the Alcântara or Rocha Conde de Óbidos terminals, further west. Tell us the ship\'s name and we will meet you at the right place.']),
-   dict(type='split', h='Back on board on time', p=[
+   dict(type='split', h='Planned around all-aboard time', p=[
      'On shore excursions we plan the day backwards from the all-aboard time, with a margin for traffic. You keep the driver\'s number and the driver keeps yours.']),
    dict(type='cta', h='Docking in Lisbon?', p='Tell us the ship, the date and what you would like to do. We reply with a plan and a price.', ctas=[('book', 'Book a port transfer'), ('tel', 'Call us')]),
   ]),
@@ -547,6 +547,7 @@ PRIV = {
 <p>Nunca usamos técnicas para identificar visitantes anónimos (fingerprinting), nunca guardamos o endereço IP e nunca vendemos dados.</p>
 <h2>Quando reserva um serviço</h2>
 <p>Tratamos o nome, o contacto, os dados do voo, as moradas de recolha e destino, o número de passageiros e as notas que nos der, para prestar o serviço (execução do contrato) e para cumprir obrigações fiscais e contabilísticas. Os dados necessários são partilhados com o motorista que faz o serviço. Se a reserva vier de uma agência ou parceiro, recebemos estes dados deles.</p>
+<p>Se pedir fatura com os seus dados fiscais, tratamos também o NIF ou número de IVA, o nome ou empresa, a morada e o país que indicar, só para emitir a fatura (obrigação legal). É opcional: pode reservar sem os dar.</p>
 <p>Guardamos os dados enquanto forem necessários para o serviço e, depois, pelo prazo exigido por lei para fins fiscais.</p>
 <h2>App interna Despacho</h2>
 <p>A equipa e os motoristas usam uma app interna para organizar os serviços. A localização dos motoristas é registada apenas quando estes atualizam o estado de um serviço, e só é visível à gerência. Agências e parceiros nunca têm acesso à localização.</p>
@@ -571,6 +572,7 @@ PRIV = {
 <p>We never use techniques to identify anonymous visitors (fingerprinting), we never store your IP address and we never sell data.</p>
 <h2>When you book a service</h2>
 <p>We process your name, contact details, flight details, pick-up and drop-off addresses, number of passengers and any notes you give us, to provide the service (performance of a contract) and to meet tax and accounting obligations. The necessary details are shared with the driver who carries out the service. If the booking comes from an agency or partner, we receive these details from them.</p>
+<p>If you ask for an invoice with your tax details, we also process the tax or VAT number, name or company, address and country you give us, only to issue the invoice (legal obligation). This is optional: you can book without it.</p>
 <p>We keep the data for as long as needed for the service and then for the period required by law for tax purposes.</p>
 <h2>Internal app (Despacho)</h2>
 <p>Our team and drivers use an internal app to organise services. Drivers\' location is recorded only when they update the status of a service, and is visible only to management. Agencies and partners never have access to location data.</p>
@@ -595,6 +597,7 @@ PRIV = {
 <p>Nunca usamos técnicas para identificar a visitantes anónimos (fingerprinting), nunca guardamos la dirección IP y nunca vendemos datos.</p>
 <h2>Cuando reserva un servicio</h2>
 <p>Tratamos su nombre, datos de contacto, datos del vuelo, direcciones de recogida y destino, número de pasajeros y las notas que nos facilite, para prestar el servicio (ejecución del contrato) y cumplir obligaciones fiscales y contables. Los datos necesarios se comparten con el chófer que realiza el servicio. Si la reserva llega a través de una agencia o partner, recibimos estos datos de ellos.</p>
+<p>Si pide factura con sus datos fiscales, tratamos también el NIF o número de IVA, el nombre o empresa, la dirección y el país que indique, solo para emitir la factura (obligación legal). Es opcional: puede reservar sin darlos.</p>
 <p>Conservamos los datos mientras sean necesarios para el servicio y, después, durante el plazo exigido por la ley a efectos fiscales.</p>
 <h2>App interna (Despacho)</h2>
 <p>Nuestro equipo y los chóferes utilizan una app interna para organizar los servicios. La ubicación de los chóferes solo se registra cuando actualizan el estado de un servicio y solo es visible para la gerencia. Las agencias y partners nunca tienen acceso a la ubicación.</p>
@@ -840,6 +843,7 @@ PRIV['fr'] = f"""<p>Dernière mise à jour : décembre 2026.</p>
 <p>Nous n’utilisons jamais de techniques pour identifier les visiteurs anonymes (fingerprinting), nous ne conservons jamais l’adresse IP et nous ne vendons jamais de données.</p>
 <h2>Quand vous réservez un service</h2>
 <p>Nous traitons le nom, le contact, les données du vol, les adresses de prise en charge et de destination, le nombre de passagers et vos notes, pour assurer le service (exécution du contrat) et respecter nos obligations fiscales et comptables. Les données nécessaires sont partagées avec le chauffeur qui effectue le service. Si la réservation vient d'une agence ou d'un partenaire, nous recevons ces données de leur part.</p>
+<p>Si vous demandez une facture avec vos données fiscales, nous traitons aussi le numéro fiscal ou de TVA, le nom ou la société, l’adresse et le pays indiqués, uniquement pour émettre la facture (obligation légale). C’est facultatif : vous pouvez réserver sans les donner.</p>
 <p>Nous conservons les données tant qu'elles sont nécessaires au service, puis pendant la durée exigée par la loi à des fins fiscales.</p>
 <h2>App interne Despacho</h2>
 <p>L'équipe et les chauffeurs utilisent une app interne pour organiser les services. La position des chauffeurs n'est enregistrée que lorsqu'ils mettent à jour l'état d'un service, et seule la direction peut la voir. Les agences et partenaires n'y ont jamais accès.</p>

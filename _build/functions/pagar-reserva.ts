@@ -107,10 +107,15 @@ Deno.serve(async (req) => {
   if (Array.isArray(cnt) && cnt.length >= 10) return json({ error: t.full }, 429);
 
   const extras = Array.isArray(b.extras) ? (b.extras as unknown[]).map((x) => String(x).slice(0, 60)).slice(0, 12) : [];
+  // Dados para a fatura (D20): opcionais; nunca recusam a reserva. Ficam no nosso registo, não vão para a Stripe.
+  const bi = (b.bill && typeof b.bill === "object" ? b.bill : {}) as Record<string, unknown>;
+  const bs = (k: string, n: number) => String(bi[k] ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+  const bill = { nif: bs("nif", 30).toUpperCase(), name: bs("name", 160), addr: bs("addr", 200), country: bs("country", 60) };
   const payload = {
     lang, svc, dir: Number(b.dir) || 0, to, car, carName: P.carNames[lang][CARS.indexOf(car)], date, time: `${String(hour).padStart(2, "0")}:${String(min).padStart(2, "0")}`,
     pax, bags, cabin, flight: s("flight", 20).toUpperCase(), name: s("name", 120), phone: s("phone", 40), email: s("email", 160),
     pickup: s("pickup", 200), dropoff: s("dropoff", 200), notes: s("notes", 1200), extras, label: pr.label, eur: pr.eur,
+    ...(bill.nif || bill.name || bill.addr ? { bill } : {}),
   };
   const ins = await db("site_checkouts", { method: "POST", body: JSON.stringify({ lang, amount_cents: pr.eur * 100, payload, ip_hash: ip }) });
   if (!ins.ok) return json({ error: t.err }, 500);
