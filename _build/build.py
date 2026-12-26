@@ -241,46 +241,60 @@ def build_page(page, lang, d):
     write(url(page, lang), doc)
 
 
-def build_journal(g):
-    """D12: guia do Journal, só em inglês, sem botões de reserva (nem no cabeçalho)."""
+def journal_page(path, title, desc, h1, body, crumbs, switch, credits, top='', og=None, extra=None, plain=False):
+    """D12: página do Journal, só em inglês, sem botões de reserva (nem no cabeçalho). switch = página a que leva a troca de língua."""
     lang, t, h = 'en', T['en'], url('home', 'en')
-    h1, body = journal.body(g, _sized)
     links = (f'<a href="{h}#destinos">{t["nav_dest"]}</a><a href="{h}#servicos">{t["nav_svc"]}</a><a href="{h}#frota">{t["nav_fleet"]}</a>'
              f'<a href="{url("prices", lang)}">{t["nav_prices"]}</a><a href="{url("agencies", lang)}">{t["nav_ag"]}</a>')
-    # as outras línguas não têm este guia: a troca de língua leva à página do mesmo destino
-    top = nav(g['dest'], lang, links, '#')
-    top = re.sub(r'<a class="(?:btn|mbook)" href="#">[^<]*</a>', '', top)
-    top = top.replace(f'href="{url(g["dest"], lang)}" hreflang="en"', f'href="{g["path"]}" hreflang="en"')
-    og = _sized(g['hero'], 1200, 630)
-    art = {'@type': 'Article', 'headline': h1, 'description': g['desc'], 'image': og, 'inLanguage': 'en', 'url': SITE + g['path'],
-           'author': {'@id': SITE + '/#org', '@type': 'Organization', 'name': 'Dark Diamond Luxury', 'url': SITE + '/'},
-           'publisher': {'@id': SITE + '/#org', '@type': 'Organization', 'name': 'Dark Diamond Luxury', 'url': SITE + '/'}}
-    if g['published']:
-        art['datePublished'] = g['published']
-    ld = page_ld('journal', lang, {}, h1, h, g['path'])
-    ld['@graph'].append(art)
-    bg = pic(g['hero'], 'alt="" fetchpriority="high" onerror="this.style.display=\'none\'"', fp=g['fp'])
-    write(g['path'], f'''<!doctype html>
+    bar = nav(switch, lang, links, '#')
+    bar = re.sub(r'<a class="(?:btn|mbook)" href="#">[^<]*</a>', '', bar)
+    bar = bar.replace(f'href="{url(switch, lang)}" hreflang="en"', f'href="{path}" hreflang="en"')
+    ld = page_ld('journal', lang, {}, h1, h, path)
+    if path != journal.INDEX:
+        items = ld['@graph'][0]['itemListElement']
+        items[-1]['position'] = 3
+        items.insert(1, {'@type': 'ListItem', 'position': 2, 'name': 'Journal', 'item': SITE + journal.INDEX})
+    if extra:
+        ld['@graph'].append(extra)
+    write(path, f'''<!doctype html>
 <html lang="{lang}">
 <head>
-{head('journal', lang, g['title'], g['desc'], ld, og, path=g['path'])}
+{head('journal', lang, title, desc, ld, og, path=path)}
 <link rel="preload" href="/assets/cinzel-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/page.css?v={CSSV}">
 {journal.CSS}
 </head>
 <body class="pg-journal gp jr">
 {SVG_DEFS}
-{top}
+{bar}
 <main>
-<section class="phero"><div class="bg">{bg}</div><div class="in"><p class="crumbs"><a href="{h}">{L[lang]['home']}</a> / Journal</p><h1 class="display">{E(h1)}</h1></div></section>
+<section class="phero{' plain' if plain else ''}">{top}<div class="in"><p class="crumbs"><a href="{h}">{L[lang]['home']}</a> / {crumbs}</p><h1 class="display">{E(h1)}</h1></div></section>
 {body}
 </main>
-{footer(lang, g['credits'])}
+{footer(lang, credits)}
 {PAGE_JS}
 {GOAT}
 </body>
 </html>
 ''')
+
+
+def build_journal(g):
+    h1, body = journal.body(g)
+    hero = journal.src(g['hero'])
+    og = _sized(hero, 1200, 630)
+    org = {'@id': SITE + '/#org', '@type': 'Organization', 'name': 'Dark Diamond Luxury', 'url': SITE + '/'}
+    art = {'@type': 'Article', 'headline': h1, 'description': g['desc'], 'image': og, 'inLanguage': 'en', 'url': SITE + g['path'],
+           'author': org, 'publisher': org, 'datePublished': g['published']}
+    bg = pic(hero, 'alt="" fetchpriority="high" onerror="this.style.display=\'none\'"', fp=g['fp'])
+    journal_page(g['path'], g['title'], g['desc'], h1, body, f'<a href="{journal.INDEX}">Journal</a>', g['dest'], journal.guide_credits(g),
+                 top=f'<div class="bg">{bg}</div>', og=og, extra=art)
+
+
+def build_journal_index():
+    journal_page(journal.INDEX, 'Journal · Dark Diamond Luxury', 'Guides to Sintra, Lisbon, the road to Porto and the Douro Valley.', 'Journal',
+                 journal.index_body(), 'Journal', 'home', journal.credits([g['hero'] for g in journal.GUIDES]),
+                 og=_sized(journal.src(journal.GUIDES[0]['hero']), 1200, 630), plain=True)
 
 
 def build_redirects():
@@ -299,8 +313,8 @@ def build_sitemap():
             alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url(page, l)}"/>' for l in LANGS)
             pri = '1.0' if page == 'home' else '0.4' if page in ('privacy', 'legal', 'support', 'terms') else '0.8'
             rows.append(f'  <url><loc>{SITE}{url(page, lang)}</loc>{alts}<priority>{pri}</priority></url>')
-    for g in journal.GUIDES:  # só em inglês: sem hreflang
-        rows.append(f'  <url><loc>{SITE}{g["path"]}</loc><priority>0.6</priority></url>')
+    for p in [journal.INDEX] + [g['path'] for g in journal.GUIDES]:  # só em inglês: sem hreflang
+        rows.append(f'  <url><loc>{SITE}{p}</loc><priority>0.6</priority></url>')
     write('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
           'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(rows) + '\n</urlset>\n')
     write('/robots.txt', f'# O site público pode ser indexado; a app interna (/Despacho/) e o gerador (/_build/) não.\n'
@@ -339,6 +353,7 @@ if __name__ == '__main__':
             build_page(page, lang, data[lang])
     for g in journal.GUIDES:
         build_journal(g)
+    build_journal_index()
     build_redirects()
     build_404()
     build_sitemap()

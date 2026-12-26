@@ -5,7 +5,7 @@ import re
 
 from config import (BRAND, COVERAGE, DESTS, EMAIL, INSTAGRAM, SAME_AS, LANG_NAME, LANGS, LEGAL, LOCALE, PHONES, SITE, SLUGS,
                     WHATSAPP, WHATSAPP_ALL)
-from journal import GUIDES  # noqa: E402
+from journal import INDEX as JOURNAL_INDEX  # noqa: E402
 from terms import TERMS as _TERMS  # noqa: E402
 TERMS_LIVE = _TERMS['live']
 
@@ -192,7 +192,7 @@ def footer(lang, credits=()):
     """credits = autores das fotografias que só esta página usa: [(ligação, nome)]."""
     l = L[lang]
     more = ''.join(f',\n    <a href="{u}">{n}</a>' for u, n in credits)
-    jr = f'<a href="{GUIDES[0]["path"]}">Journal</a>' if lang == 'en' else ''  # D12: só no rodapé em inglês
+    jr = f'<a href="{JOURNAL_INDEX}">Journal</a>' if lang == 'en' else ''  # D12: só no rodapé em inglês
     wa = ''
     ig = f'<a href="{INSTAGRAM}">Instagram</a>' if INSTAGRAM else ''
     phones = ''.join(

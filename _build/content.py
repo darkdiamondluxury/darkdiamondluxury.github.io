@@ -452,7 +452,7 @@ ART = {
 }
 
 
-JOURNAL = journal.sintra_line()  # D12: ligação discreta para o guia, só em inglês
+JOURNAL = journal.dest_lines()  # D12: ligação discreta para o guia, só em inglês
 
 
 def dest_page(key, lang):
@@ -969,3 +969,8 @@ PAGES['prices'] = {l: dict(title=v['title'], desc=v['desc'], crumb=v['crumb'], h
 # D10: página de avaliações (textos em reviews.py)
 import reviews as _rv  # noqa: E402
 PAGES['reviews'] = {l: _rv.page_data(l) for l in ('pt', 'en', 'es', 'fr')}
+
+# D12: a mesma linha discreta no terminal de cruzeiros e no aeroporto (só em inglês), no bloco dourado de informação
+for _k in ('cruise', 'airport'):
+    _b = next(b for b in PAGES[_k]['en']['blocks'] if b.get('bg') == 'bone')
+    _b['after'] = list(_b.get('after', [])) + [JOURNAL[_k]]
