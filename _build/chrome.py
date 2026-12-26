@@ -5,6 +5,7 @@ import re
 
 from config import (BRAND, COVERAGE, DESTS, EMAIL, INSTAGRAM, SAME_AS, LANG_NAME, LANGS, LEGAL, LOCALE, PHONES, SITE, SLUGS,
                     WHATSAPP, WHATSAPP_ALL)
+from journal import GUIDES  # noqa: E402
 from terms import TERMS as _TERMS  # noqa: E402
 TERMS_LIVE = _TERMS['live']
 
@@ -48,10 +49,13 @@ def url(page, lang):
     return SLUGS[page][lang]
 
 
-def head(page, lang, title, desc, extra_ld=None, og_image=None):
-    """<meta>, canonical, hreflang (versões noutras línguas) e Open Graph."""
-    alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{url(page, l)}">' for l in LANGS)
-    alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{url(page, LANGS[0])}">'
+def head(page, lang, title, desc, extra_ld=None, og_image=None, path=None):
+    """<meta>, canonical, hreflang (versões noutras línguas) e Open Graph. path = página numa só língua (Journal): sem hreflang."""
+    alts = ''
+    if not path:
+        alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{url(page, l)}">' for l in LANGS)
+        alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{url(page, LANGS[0])}">'
+    here = path or url(page, lang)
     ld = ''
     if extra_ld:
         ld = f'<script type="application/ld+json">{json.dumps(extra_ld, ensure_ascii=False)}</script>'
@@ -61,15 +65,15 @@ def head(page, lang, title, desc, extra_ld=None, og_image=None):
 <meta name="description" content="{E(desc)}">
 <meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="canonical" href="{SITE}{url(page, lang)}">
+<link rel="canonical" href="{SITE}{here}">
 {alts}
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{"article" if path else "website"}">
 <meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
-<meta property="og:url" content="{SITE}{url(page, lang)}">
+<meta property="og:url" content="{SITE}{here}">
 <meta property="og:image" content="{E(og_image) if og_image else SITE + "/assets/og.png"}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="{LOCALE[lang]}">
@@ -184,8 +188,11 @@ def tel(p):
     return 'tel:' + p.replace(' ', '')
 
 
-def footer(lang):
+def footer(lang, credits=()):
+    """credits = autores das fotografias que só esta página usa: [(ligação, nome)]."""
     l = L[lang]
+    more = ''.join(f',\n    <a href="{u}">{n}</a>' for u, n in credits)
+    jr = f'<a href="{GUIDES[0]["path"]}">Journal</a>' if lang == 'en' else ''  # D12: só no rodapé em inglês
     wa = ''
     ig = f'<a href="{INSTAGRAM}">Instagram</a>' if INSTAGRAM else ''
     phones = ''.join(
@@ -203,7 +210,7 @@ def footer(lang):
       <p class="cov"><b>{l['coverage']}</b>{COVERAGE[lang]}</p></div>
     <div><b>{l['services']}</b><a href="{url('airport', lang)}">{l['airport']}</a><a href="{url('chauffeur', lang)}">{l['chauffeur']}</a><a href="{url('tours', lang)}">{l['tours']}</a><a href="{url('events', lang)}">{l['events']}</a><a href="{url('longdistance', lang)}">{l['longd']}</a><a href="{url('cruise', lang)}">{l['cruise']}</a><a href="{url('prices', lang)}">{l['prices']}</a>
       <b class="sub">{l['dests']}</b><span class="inline">{dests}</span></div>
-    <div><b>{l['info']}</b><a href="{url('agencies', lang)}">{l['agencies']}</a><a href="{url('legal', lang)}">{l['legal']}</a>{f'<a href="{url("terms", lang)}">{l["terms"]}</a>' if TERMS_LIVE else ''}<a href="{url('privacy', lang)}">{l['privacy']}</a><a href="{url('privacy', lang)}#cookies" data-ddl-cookies>Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener">{l['complaints']}</a><a href="{url('support', lang)}">{l['support']}</a></div>
+    <div><b>{l['info']}</b>{jr}<a href="{url('agencies', lang)}">{l['agencies']}</a><a href="{url('legal', lang)}">{l['legal']}</a>{f'<a href="{url("terms", lang)}">{l["terms"]}</a>' if TERMS_LIVE else ''}<a href="{url('privacy', lang)}">{l['privacy']}</a><a href="{url('privacy', lang)}#cookies" data-ddl-cookies>Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener">{l['complaints']}</a><a href="{url('support', lang)}">{l['support']}</a></div>
   </div>
   <p class="legalline">{BRAND} {l['brand_of']} {LEGAL['name']} · {l['nipc']} {LEGAL['nipc']} · {LEGAL['street']}, {LEGAL['postcode']} {LEGAL['city']} · {l['rnaat']} {LEGAL['rnaat']}</p>
   <details class="credits"><summary>{l['credits_btn']}</summary>
@@ -228,7 +235,7 @@ def footer(lang):
     <a href="https://unsplash.com/photos/a-scenic-view-of-a-valley-with-a-river-running-through-it-n0IVV6m5hfI">Thomas Gabernig</a>,
     <a href="https://unsplash.com/photos/a-historic-castle-stands-above-a-charming-town--fSVBga4c6k">João Rodrigues</a>,
     <a href="https://unsplash.com/photos/green-trees-near-body-of-water-during-daytime-Rl26Fyw6BtY">Francisco Barrento</a>,
-    <a href="https://unsplash.com/photos/white-cruise-ship-on-sea-during-daytime-xEJoSsDCnR8">Georgy Trofimov</a>.
+    <a href="https://unsplash.com/photos/white-cruise-ship-on-sea-during-daytime-xEJoSsDCnR8">Georgy Trofimov</a>{more}.
   </details>
   <p class="copy">© <span id="yr">2026</span> {BRAND}.</p>
 </footer>'''

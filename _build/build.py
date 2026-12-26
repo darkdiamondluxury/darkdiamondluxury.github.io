@@ -27,6 +27,7 @@ from partner import partner_html  # noqa: E402
 from prices_page import prices_html  # noqa: E402
 import reviews  # noqa: E402
 import experiences  # noqa: E402
+import journal  # noqa: E402
 from prices import lookup_json as prices_lookup  # noqa: E402
 from terms import TERMS, missing as terms_missing  # noqa: E402
 from home_i18n import MSG, MSG_FLIGHT, MSG_NOTES, PLACES, T  # noqa: E402
@@ -240,6 +241,48 @@ def build_page(page, lang, d):
     write(url(page, lang), doc)
 
 
+def build_journal(g):
+    """D12: guia do Journal, só em inglês, sem botões de reserva (nem no cabeçalho)."""
+    lang, t, h = 'en', T['en'], url('home', 'en')
+    h1, body = journal.body(g, _sized)
+    links = (f'<a href="{h}#destinos">{t["nav_dest"]}</a><a href="{h}#servicos">{t["nav_svc"]}</a><a href="{h}#frota">{t["nav_fleet"]}</a>'
+             f'<a href="{url("prices", lang)}">{t["nav_prices"]}</a><a href="{url("agencies", lang)}">{t["nav_ag"]}</a>')
+    # as outras línguas não têm este guia: a troca de língua leva à página do mesmo destino
+    top = nav(g['dest'], lang, links, '#')
+    top = re.sub(r'<a class="(?:btn|mbook)" href="#">[^<]*</a>', '', top)
+    top = top.replace(f'href="{url(g["dest"], lang)}" hreflang="en"', f'href="{g["path"]}" hreflang="en"')
+    og = _sized(g['hero'], 1200, 630)
+    art = {'@type': 'Article', 'headline': h1, 'description': g['desc'], 'image': og, 'inLanguage': 'en', 'url': SITE + g['path'],
+           'author': {'@id': SITE + '/#org', '@type': 'Organization', 'name': 'Dark Diamond Luxury', 'url': SITE + '/'},
+           'publisher': {'@id': SITE + '/#org', '@type': 'Organization', 'name': 'Dark Diamond Luxury', 'url': SITE + '/'}}
+    if g['published']:
+        art['datePublished'] = g['published']
+    ld = page_ld('journal', lang, {}, h1, h, g['path'])
+    ld['@graph'].append(art)
+    bg = pic(g['hero'], 'alt="" fetchpriority="high" onerror="this.style.display=\'none\'"', fp=g['fp'])
+    write(g['path'], f'''<!doctype html>
+<html lang="{lang}">
+<head>
+{head('journal', lang, g['title'], g['desc'], ld, og, path=g['path'])}
+<link rel="preload" href="/assets/cinzel-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/page.css?v={CSSV}">
+{journal.CSS}
+</head>
+<body class="pg-journal gp jr">
+{SVG_DEFS}
+{top}
+<main>
+<section class="phero"><div class="bg">{bg}</div><div class="in"><p class="crumbs"><a href="{h}">{L[lang]['home']}</a> / Journal</p><h1 class="display">{E(h1)}</h1></div></section>
+{body}
+</main>
+{footer(lang, g['credits'])}
+{PAGE_JS}
+{GOAT}
+</body>
+</html>
+''')
+
+
 def build_redirects():
     for old, new in REDIRECTS.items():
         write(old, f'<!doctype html><html lang="pt"><head><meta charset="utf-8"><title>Dark Diamond Luxury</title>'
@@ -256,6 +299,8 @@ def build_sitemap():
             alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url(page, l)}"/>' for l in LANGS)
             pri = '1.0' if page == 'home' else '0.4' if page in ('privacy', 'legal', 'support', 'terms') else '0.8'
             rows.append(f'  <url><loc>{SITE}{url(page, lang)}</loc>{alts}<priority>{pri}</priority></url>')
+    for g in journal.GUIDES:  # só em inglês: sem hreflang
+        rows.append(f'  <url><loc>{SITE}{g["path"]}</loc><priority>0.6</priority></url>')
     write('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
           'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(rows) + '\n</urlset>\n')
     write('/robots.txt', f'# O site público pode ser indexado; a app interna (/Despacho/) e o gerador (/_build/) não.\n'
@@ -292,6 +337,8 @@ if __name__ == '__main__':
         build_home(lang)
         for page, data in content.PAGES.items():
             build_page(page, lang, data[lang])
+    for g in journal.GUIDES:
+        build_journal(g)
     build_redirects()
     build_404()
     build_sitemap()

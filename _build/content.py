@@ -1,5 +1,6 @@
 # Textos das páginas interiores, em EN / PT / ES.
 # Onde falta um dado da empresa aparece <span class="todo">[…]</span> (a dourado) para ser fácil de encontrar.
+import journal
 from config import COVERAGE, DESTS, EMAIL, FLEET, LANGS_SPOKEN, LEGAL, PHONES
 
 TODO = lambda s: f'<span class="todo">[{s}]</span>'  # noqa: E731
@@ -451,6 +452,9 @@ ART = {
 }
 
 
+JOURNAL = journal.sintra_line()  # D12: ligação discreta para o guia, só em inglês
+
+
 def dest_page(key, lang):
     d, l, c = D[key], DL[lang], D[key][lang]
     n = d['name'][lang] if isinstance(d['name'], dict) else d['name']
@@ -464,7 +468,7 @@ def dest_page(key, lang):
         ctas=[('book', l['book']), ('tel', l['call'])],
         blocks=[
             dict(type='split', h=f(l['about']), p=c['about']),
-            dict(type='split', bg='bone', h=l['see'], ticks=c['see']),
+            dict(type='split', bg='bone', h=l['see'], ticks=c['see'], after=[JOURNAL[key]] if lang == 'en' and key in JOURNAL else []),
             dict(type='split', h=l['opts'], ticks=[f(x) for x in l['o']]),
             dict(type='split', bg='alt', h=l['facts'], rows=[(a, f(b)) for a, b in l['rows']], after=[l['note']],
                  related=[x for x in DESTS if x != key]),
