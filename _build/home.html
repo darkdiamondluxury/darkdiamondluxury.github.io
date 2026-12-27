@@ -306,10 +306,10 @@ footer .word em{background:linear-gradient(120deg,#A27A38,#F3DFA2 45%,#C69F5B 70
 .stmt{min-height:92svh}
 .stmt h2{font-size:clamp(2rem,.6rem + 7vw,2.7rem);max-width:none;overflow-wrap:normal}
 .stmt .lead{font-size:1.3rem}
-.stmt .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.stmt .nums div{min-width:0;max-width:none}
-.stmt .nums b{font-size:1.3rem;white-space:nowrap}
-.stmt .nums span{font-size:.86rem}
+.stmt .nums{display:grid;gap:14px}
+.stmt .nums div{min-width:0;max-width:none;display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr);gap:16px;align-items:baseline}
+.stmt .nums b{font-size:1.25rem;white-space:nowrap}
+.stmt .nums span{margin:0;font-size:.95rem}
 .dest,.services{min-height:min(100svh,900px)}
 .dest h2,.services h2{font-size:clamp(1.9rem,.6rem + 6vw,2.3rem);max-width:12ch}
 .dest .head,.services .head{align-items:flex-start;gap:14px}
@@ -494,6 +494,12 @@ footer{padding-bottom:96px}
 .xp-more{display:inline-block;margin-top:14px;color:var(--gold);font-size:.92rem}
 @media (max-width:860px){.xp-cards{grid-template-columns:1fr}.xp-img{aspect-ratio:16/10}}
 @media (prefers-reduced-motion:reduce){.xp-card,.xp-img img{transition:none}.xp-card:hover{transform:none}.xp-card:hover .xp-img img{transform:none}}
+/* 27/12: botões de língua com 44 px de altura no telemóvel (antes 27); cada um com a largura que o ecrã permite */
+@media (max-width:680px){
+.nav{gap:6px}.lang{padding:0;gap:0}.lang a{display:grid;place-items:center;min-width:40px;height:44px;padding:0 4px;font-size:.8rem}
+.nav .menu summary{width:44px;height:44px}}
+@media (max-width:420px){.lang a{min-width:37px}.nav{padding-inline:12px;gap:5px}}
+@media (max-width:374px){.brand .dk,.brand .dm{display:none}.lang a{min-width:42px}}
 </style>
 </head>
 <body>
@@ -502,7 +508,7 @@ footer{padding-bottom:96px}
   <symbol id="dd" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 9h20M9 3l3 18 3-18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" opacity=".7"/></symbol>
 </svg>
 
-<a class="btn float-cta" id="floatCta" href="#reservar"><span data-i18n="cta">Pedir orçamento</span></a>
+<a class="btn float-cta" id="floatCta" href="#reservar"><span data-i18n="cta">Reservar</span></a>
 {{NAV}}
 
 <main id="top">
@@ -657,8 +663,6 @@ function setDest(i,center){
   tr.querySelectorAll('.place').forEach((b,k)=>b.setAttribute('aria-current',k===i));
   document.querySelectorAll('#destBg img').forEach(im=>im.classList.toggle('on',+im.dataset.i===i));
   document.getElementById('selTm').innerHTML = m?`<b>≈ ${m}</b> ${t.from}`:`<b>${t.onreq}</b>`;
-  /* topo: destino escrito -> abre a reserva em passos */
-document.getElementById('quote').addEventListener('submit', e=>{ e.preventDefault(); const v=document.getElementById('qTo').value.trim(); spStart(v?{to:v}:{}); });
 document.getElementById('selGo').textContent = t.go;
   if(center){ lockUntil=Date.now()+800; const b=tr.children[i]; tr.scrollTo({left:b.offsetLeft+b.offsetWidth/2-tr.clientWidth/2}); }
 }
@@ -693,6 +697,8 @@ document.getElementById('pickChips').addEventListener('click', e=>{
   spStart({to:PLACES[pickI][0]});
 });
 document.getElementById('qTo').addEventListener('input', renderPick);
+/* topo: destino escrito -> abre a reserva em passos */
+document.getElementById('quote').addEventListener('submit', e=>{ e.preventDefault(); const v=document.getElementById('qTo').value.trim(); spStart(v?{to:v}:{}); });
 
 /* estado 'a enviar': bloqueia o botão enquanto o pedido segue, para não haver pedidos duplicados */
 function setBusy(btn,on,label){ btn.disabled=on; btn.setAttribute('aria-busy',on?'true':'false'); if(label) btn.textContent=label; }
@@ -715,7 +721,7 @@ const SP_TXT = {
   h4:'Quantos viajam?',l4:'Assim escolhemos a viatura certa para o grupo e para as malas.',pax:'Passageiros',bags:'Malas de porão',bagsSub:'as grandes',cabin:'Bagagem de mão',cabinSub:'mochilas e malas pequenas',
   carT:'Viatura',carAuto:'Sugerida para o seu grupo',cars:[['E','Classe E','Executivo, até 3 passageiros'],['V','Classe V','Até 6 passageiros e malas'],['T','Vito','Até 8 passageiros'],['S','Classe S','Topo de gama, até 3 passageiros'],['P','Sprinter','Grupos até 15 passageiros'],['M','Minibus','Grupos até 21 passageiros']],
   extrasT:'Precisa de algo mais? (opcional)',extras:['Cadeira de criança','Assento elevatório','Paragem pelo caminho','Saco de golfe','Ski ou bicicleta','Carrinho de bebé','Cadeira de rodas','Animal de estimação','Água e carregadores'],
-  priv:'Guardamos o seu contacto só para o podermos ajudar a concluir a reserva.',h5:'Como o contactamos?',l5:'Respondemos no WhatsApp com a confirmação e o preço.',name:'Nome',namePh:'O seu nome',phone:'Telefone / WhatsApp',cc:'Indicativo do país',
+  priv:'Guardamos o seu contacto só para o podermos ajudar a concluir a reserva.',h5:'Como o contactamos?',l5:'O preço aparece no passo seguinte. Nos pedidos à medida, respondemos por WhatsApp.',name:'Nome',namePh:'O seu nome',phone:'Telefone / WhatsApp',cc:'Indicativo do país',
   flight:'Número do voo (opcional): com ele acompanhamos atrasos',moreBtn:'Adicionar email ou outro pedido',email:'Email (opcional)',notes:'Outro pedido (opcional)',notesPh:'Algo que não esteja nas opções',
   h6:'Está tudo certo?',l6:'Confirme o pedido. Pode alterar qualquer ponto antes de enviar.',edit:'Alterar',
   r:{car:'Viatura',svc:'Serviço',dest:'Destino',pick:'Recolha',start:'Início',when:'Quando',land:'Aterragem',pax:'Passageiros e malas',extras:'Extras',contact:'Contacto',flight:'Voo',email:'Email',notes:'Outro pedido'},
@@ -735,7 +741,7 @@ const SP_TXT = {
   h4:'How many are travelling?',l4:'So we choose the right car for the group and the luggage.',pax:'Passengers',bags:'Checked bags',bagsSub:'the large ones',cabin:'Hand luggage',cabinSub:'backpacks and small cases',
   carT:'Vehicle',carAuto:'Suggested for your group',cars:[['E','E-Class','Executive, up to 3 passengers'],['V','V-Class','Up to 6 passengers and luggage'],['T','Vito','Up to 8 passengers'],['S','S-Class','Flagship, up to 3 passengers'],['P','Sprinter','Groups of up to 15'],['M','Minibus','Groups of up to 21']],
   extrasT:'Anything else? (optional)',extras:['Child seat','Booster seat','Stop on the way','Golf bag','Ski or bike','Pushchair','Wheelchair','Pet','Water and chargers'],
-  priv:'We keep your contact details only to help you complete your booking.',h5:'How do we reach you?',l5:'We reply on WhatsApp with the confirmation and the price.',name:'Name',namePh:'Your name',phone:'Phone / WhatsApp',cc:'Country code',
+  priv:'We keep your contact details only to help you complete your booking.',h5:'How do we reach you?',l5:'The price appears in the next step. For tailor-made requests, we reply on WhatsApp.',name:'Name',namePh:'Your name',phone:'Phone / WhatsApp',cc:'Country code',
   flight:'Flight number (optional): it lets us track delays',moreBtn:'Add email or another request',email:'Email (optional)',notes:'Other request (optional)',notesPh:'Anything not in the options',
   h6:'Is everything right?',l6:'Confirm your request. You can change anything before sending.',edit:'Change',
   r:{car:'Vehicle',svc:'Service',dest:'Destination',pick:'Pick-up',start:'Start',when:'When',land:'Landing',pax:'Passengers and luggage',extras:'Extras',contact:'Contact',flight:'Flight',email:'Email',notes:'Other request'},
@@ -755,7 +761,7 @@ const SP_TXT = {
   h4:'¿Cuántos viajan?',l4:'Así elegimos el vehículo adecuado para el grupo y el equipaje.',pax:'Pasajeros',bags:'Maletas facturadas',bagsSub:'las grandes',cabin:'Equipaje de mano',cabinSub:'mochilas y maletas pequeñas',
   carT:'Vehículo',carAuto:'Sugerido para su grupo',cars:[['E','Clase E','Ejecutivo, hasta 3 pasajeros'],['V','Clase V','Hasta 6 pasajeros y equipaje'],['T','Vito','Hasta 8 pasajeros'],['S','Clase S','Gama alta, hasta 3 pasajeros'],['P','Sprinter','Grupos de hasta 15'],['M','Minibús','Grupos de hasta 21']],
   extrasT:'¿Necesita algo más? (opcional)',extras:['Silla infantil','Elevador','Parada en el camino','Bolsa de golf','Esquí o bicicleta','Cochecito','Silla de ruedas','Mascota','Agua y cargadores'],
-  priv:'Guardamos su contacto solo para poder ayudarle a completar la reserva.',h5:'¿Cómo le contactamos?',l5:'Respondemos por WhatsApp con la confirmación y el precio.',name:'Nombre',namePh:'Su nombre',phone:'Teléfono / WhatsApp',cc:'Prefijo del país',
+  priv:'Guardamos su contacto solo para poder ayudarle a completar la reserva.',h5:'¿Cómo le contactamos?',l5:'El precio aparece en el paso siguiente. En las solicitudes a medida, respondemos por WhatsApp.',name:'Nombre',namePh:'Su nombre',phone:'Teléfono / WhatsApp',cc:'Prefijo del país',
   flight:'Número de vuelo (opcional): así seguimos los retrasos',moreBtn:'Añadir email u otra petición',email:'Email (opcional)',notes:'Otra petición (opcional)',notesPh:'Algo que no esté en las opciones',
   h6:'¿Está todo bien?',l6:'Confirme la solicitud. Puede cambiar cualquier punto antes de enviar.',edit:'Cambiar',
   r:{car:'Vehículo',svc:'Servicio',dest:'Destino',pick:'Recogida',start:'Inicio',when:'Cuándo',land:'Aterrizaje',pax:'Pasajeros y equipaje',extras:'Extras',contact:'Contacto',flight:'Vuelo',email:'Email',notes:'Otra petición'},
@@ -775,7 +781,7 @@ const SP_TXT = {
   h4:'Combien de voyageurs ?',l4:'Pour choisir le bon véhicule pour le groupe et les bagages.',pax:'Passagers',bags:'Valises en soute',bagsSub:'les grandes',cabin:'Bagages à main',cabinSub:'sacs à dos et petites valises',
   carT:'Véhicule',carAuto:'Suggéré pour votre groupe',cars:[['E','Classe E',"Exécutif, jusqu'à 3 passagers"],['V','Classe V',"Jusqu'à 6 passagers et bagages"],['T','Vito',"Jusqu'à 8 passagers"],['S','Classe S',"Haut de gamme, jusqu'à 3 passagers"],['P','Sprinter',"Groupes jusqu'à 15"],['M','Minibus',"Groupes jusqu'à 21"]],
   extrasT:"Besoin d'autre chose ? (facultatif)",extras:['Siège enfant','Rehausseur','Arrêt en chemin','Sac de golf','Ski ou vélo','Poussette','Fauteuil roulant','Animal de compagnie','Eau et chargeurs'],
-  priv:'Nous conservons vos coordonnées uniquement pour vous aider à finaliser votre réservation.',h5:'Comment vous joindre ?',l5:'Nous répondons sur WhatsApp avec la confirmation et le prix.',name:'Nom',namePh:'Votre nom',phone:'Téléphone / WhatsApp',cc:'Indicatif du pays',
+  priv:'Nous conservons vos coordonnées uniquement pour vous aider à finaliser votre réservation.',h5:'Comment vous joindre ?',l5:"Le prix s'affiche à l'étape suivante. Pour les demandes sur mesure, nous répondons sur WhatsApp.",name:'Nom',namePh:'Votre nom',phone:'Téléphone / WhatsApp',cc:'Indicatif du pays',
   flight:'Numéro de vol (facultatif) : il nous permet de suivre les retards',moreBtn:'Ajouter un email ou une autre demande',email:'Email (facultatif)',notes:'Autre demande (facultatif)',notesPh:'Ce qui ne figure pas dans les options',
   h6:'Tout est bon ?',l6:"Confirmez votre demande. Vous pouvez tout modifier avant l'envoi.",edit:'Modifier',
   r:{car:'Véhicule',svc:'Service',dest:'Destination',pick:'Prise en charge',start:'Départ',when:'Quand',land:'Atterrissage',pax:'Passagers et bagages',extras:'Extras',contact:'Contact',flight:'Vol',email:'Email',notes:'Autre demande'},
@@ -1266,13 +1272,16 @@ document.getElementById('svcGo').addEventListener('click',()=>{
   spStart({svc:svcI, dir:0});
 });
 
-/* botão flutuante de reserva: aparece depois do topo e esconde-se na reserva */
+/* botão fixo de reserva: só aparece depois do topo e enquanto não tapa (nem fica a menos de 24 px de) outra ligação, botão ou campo */
 (()=>{
-  const f=document.getElementById('floatCta'), seen=new Map(), hero=document.querySelector('.hero');
-  const io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));
-    const busy=[...seen].some(([el,v])=>v && el!==hero);
-    f.classList.toggle('on', !seen.get(hero) && !busy);},{threshold:0});
-  io.observe(hero); ['form','parceiros','servicos','frota'].forEach(id=>io.observe(document.getElementById(id)));
+  const f=document.getElementById('floatCta'), hero=document.querySelector('.hero'), G=24; let raf=0;
+  const free=()=>{ const h=f.offsetHeight||54, cs=getComputedStyle(f), b=innerHeight-(parseFloat(cs.bottom)||14), r=f.getBoundingClientRect(), t=b-h-G, l=r.left-G, rr=r.right+G;
+    return ![...document.querySelectorAll('main a,main button,main input,main select,main textarea,footer a,footer button,footer summary')].some(el=>{
+      const x=el.getBoundingClientRect(); return x.width>1&&x.height>1&&x.bottom>t&&x.top<innerHeight&&x.right>l&&x.left<rr; }); };
+  const form=document.getElementById('form'); const inForm=()=>{ const x=form.getBoundingClientRect(); return x.top<innerHeight&&x.bottom>0; };
+  const upd=()=>{ raf=0; f.classList.toggle('on', hero.getBoundingClientRect().bottom<innerHeight*.25 && !inForm() && free()); };
+  const ask=()=>{ if(!raf) raf=requestAnimationFrame(upd); };
+  addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); addEventListener('load',ask); ask();
 })();
 document.querySelectorAll('[data-svc]').forEach(a=>a.addEventListener('click',()=>{
   sp.svc=+a.dataset.svc; spSave(); spGo(sp.to.trim()?3:2);

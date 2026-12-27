@@ -4,7 +4,7 @@
 from urllib.parse import quote
 
 UI = {
-    'en': dict(facts='Good to know', close='Every journey is private and tailored to you.', btn='Reserve this experience',
+    'en': dict(facts='Good to know', close='Every journey is private and tailored to you.', btn='Book this experience',
                band_h='Experiences', band_p='Private days from Lisbon, with your chauffeur at your side.', more='Discover'),
     'pt': dict(facts='A saber', close='Cada viagem é privada e feita à sua medida.', btn='Reservar esta experiência',
                band_h='Experiências', band_p='Dias privados a partir de Lisboa, com o seu motorista ao lado.', more='Descobrir'),

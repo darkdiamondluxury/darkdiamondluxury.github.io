@@ -7,7 +7,7 @@ from prices_page import EXTRAS_H, extras_items
 
 TERMS = {
     'live': True,
-    'updated': {'pt': 'novembro de 2026', 'en': 'November 2026', 'es': 'noviembre de 2026', 'fr': 'novembre 2026'},
+    'updated': {'pt': 'dezembro de 2026', 'en': 'December 2026', 'es': 'diciembre de 2026', 'fr': 'décembre 2026'},
     'change_free_h': 24,        # alterações sem custo até 24 h antes (25/11)
     'vat_included': True,       # preços com IVA incluído (tabela de 25/11/2026)
     'night': 'extras',          # suplemento noturno e restantes extras: secção Extras (prices.py, 25/11/2026)
@@ -57,7 +57,7 @@ def terms_html(lang):
         'fr': "Une demande faite par le site, WhatsApp, téléphone ou email n'est réservée qu'après notre confirmation écrite, avec le prix.",
     }
     booking = BOOK[lang] if PAY_MODE == 'live' else OLD[lang]
-    ex = f'<h2>{EXTRAS_H[lang]}</h2><ul>' + ''.join(f'<li>{x}</li>' for x in extras_items(lang)) + '</ul>'
+    ex = f'<h2>{EXTRAS_H[lang]}</h2><ul>' + ''.join(f'<li>{x}</li>' for i, x in enumerate(extras_items(lang)) if i not in (1, 5)) + '</ul>'  # espera e cancelamento têm secção própria
     if lang == 'pt':
         pay = {'full': 'O pagamento total é feito na reserva.', 'deposit': f'Na reserva paga-se um sinal de {_v("deposit_pct")} % do preço; o restante no fim do serviço.',
                'after': 'O pagamento é feito no fim do serviço; pode também pagar antecipadamente.', None: '<mark>[a confirmar]</mark>'}[t['payment']]
@@ -79,7 +79,7 @@ def terms_html(lang):
 <h2>Tempo de espera</h2>
 <ul><li>Chegadas ao aeroporto: {_v("wait_air")} minutos sem custo, a contar da hora real de aterragem. Acompanhamos o voo, por isso um atraso não lhe custa nada.</li>
 <li>Outras recolhas: {_v("wait_other")} minutos sem custo.</li>
-<li>Espera extra: por viatura, conforme os extras acima.</li></ul>
+<li>Espera extra e paragens extra (paragens só se combinadas na reserva): cobradas por cada 15 minutos. O valor da sua viatura aparece no fim da reserva.</li></ul>
 <p>Se o passageiro não aparecer nem responder depois do tempo de espera, o serviço conta como não comparência.</p>
 <h2>Cancelamento</h2>
 <p>Cancelamento sem penalização até {_v("cancel_free_h")} h antes ({_v("cancel_long_h")} h em longa distância, eventos e serviços à disposição). Os custos bancários e de processamento do pagamento ({_v("fee_pct")} %) não são reembolsáveis. O reembolso é feito pelo mesmo meio de pagamento, em até {_v("refund_days")} dias úteis. Se o cancelamento for da nossa parte, o reembolso é total.</p>
@@ -116,7 +116,7 @@ def terms_html(lang):
 <h2>Tiempo de espera</h2>
 <ul><li>Llegadas al aeropuerto: {_v("wait_air")} minutos sin coste, desde la hora real de aterrizaje. Seguimos el vuelo, así que un retraso no le cuesta nada.</li>
 <li>Otras recogidas: {_v("wait_other")} minutos sin coste.</li>
-<li>Espera adicional: por vehículo, según los extras indicados arriba.</li></ul>
+<li>Espera adicional y paradas adicionales (paradas solo si se acuerdan al reservar): cobradas por cada 15 minutos. El importe de su vehículo aparece al final de la reserva.</li></ul>
 <p>Si el pasajero no aparece ni responde tras el tiempo de espera, el servicio cuenta como no presentado.</p>
 <h2>Cancelación</h2>
 <p>Cancelación sin penalización hasta {_v("cancel_free_h")} h antes ({_v("cancel_long_h")} h en larga distancia, eventos y servicios a disposición). Los gastos bancarios y de procesamiento del pago ({_v("fee_pct")} %) no son reembolsables. El reembolso se hace por el mismo medio de pago, en un máximo de {_v("refund_days")} días hábiles. Si la cancelación es nuestra, el reembolso es total.</p>
@@ -153,7 +153,7 @@ def terms_html(lang):
 <h2>Temps d'attente</h2>
 <ul><li>Arrivées à l'aéroport : {_v("wait_air")} minutes sans frais, à compter de l'heure réelle d'atterrissage. Nous suivons votre vol : un retard ne vous coûte rien.</li>
 <li>Autres prises en charge : {_v("wait_other")} minutes sans frais.</li>
-<li>Attente supplémentaire : par véhicule, selon les extras ci-dessus.</li></ul>
+<li>Attente et arrêts supplémentaires (arrêts uniquement s'ils sont convenus à la réservation) : facturés par tranche de 15 minutes. Le tarif de votre véhicule s'affiche à la fin de la réservation.</li></ul>
 <p>Si le passager ne se présente pas et ne répond pas après le temps d'attente, le service compte comme une non-présentation.</p>
 <h2>Annulation</h2>
 <p>Annulation sans pénalité jusqu'à {_v("cancel_free_h")} h avant ({_v("cancel_long_h")} h pour la longue distance, les événements et les services à disposition). Les frais bancaires et de traitement du paiement ({_v("fee_pct")} %) ne sont pas remboursables. Le remboursement se fait par le moyen de paiement d'origine, sous {_v("refund_days")} jours ouvrés. Si l'annulation vient de nous, le remboursement est intégral.</p>
@@ -182,14 +182,14 @@ def terms_html(lang):
 <h2>Booking and confirmation</h2>
 <p>{booking} Please check that the date, time, flight, addresses, passengers and luggage are correct. Changes are free up to {_v("change_free_h")} h before, subject to availability.</p>
 <h2>Price</h2>
-<p>The confirmed price includes vehicle, driver, fuel, tolls, airport parking and the waiting time below{", VAT included" if t["vat_included"] else "" if t["vat_included"] is False else " <mark>[VAT: to confirm]</mark>"}. It does not include extra waiting, unplanned stops, detours requested during the journey or extra hours on chauffeur-at-disposal services.</p>
+<p>The confirmed price includes vehicle, chauffeur, fuel, tolls, airport parking and the waiting time below{", VAT included" if t["vat_included"] else "" if t["vat_included"] is False else " <mark>[VAT: to confirm]</mark>"}. It does not include extra waiting, unplanned stops, detours requested during the journey or extra hours on chauffeur-at-disposal services.</p>
 {ex}
 <h2>Payment</h2>
 <p>{pay} We accept card, MB WAY and bank transfer{", and cash" if t["cash"] else "" if t["cash"] is False else " <mark>[cash: to confirm]</mark>"}. Companies and partners may be invoiced monthly, as agreed.</p>
 <h2>Waiting time</h2>
 <ul><li>Airport arrivals: {_v("wait_air")} minutes free, from the actual landing time. We track your flight, so a delay costs you nothing.</li>
 <li>Other pick-ups: {_v("wait_other")} minutes free.</li>
-<li>Extra waiting: per vehicle, as set out in Extras above.</li></ul>
+<li>Extra waiting and extra stops (stops only if agreed when booking): charged per 15 minutes. The rate for your vehicle is shown at the end of the booking.</li></ul>
 <p>If the passenger does not appear or respond after the waiting time, the service counts as a no-show.</p>
 <h2>Cancellation</h2>
 <p>Cancellation without penalty up to {_v("cancel_free_h")} h before ({_v("cancel_long_h")} h for long distance, events and chauffeur-at-disposal services). Bank and payment processing costs ({_v("fee_pct")}%) are not refundable. Refunds are made to the original payment method within {_v("refund_days")} working days. If we cancel, the refund is in full.</p>
@@ -198,7 +198,7 @@ def terms_html(lang):
 <h2>Passengers, luggage and children</h2>
 <p>The number of passengers and bags you give sets the vehicle. If more people or bags turn up than booked and they do not fit safely, another vehicle may be needed at extra cost. Child seats and boosters are required by law and provided {seat} when requested at booking. Special luggage (golf, ski, bicycles, pushchairs) should be mentioned when booking. {pets}</p>
 <h2>Conduct on board</h2>
-<p>No smoking, including e-cigarettes. {alc} Extraordinary cleaning or damage caused by passengers is charged at actual cost, with proof. The driver may refuse or stop the service if safety is at risk.</p>
+<p>No smoking, including e-cigarettes. {alc} Extraordinary cleaning or damage caused by passengers is charged at actual cost, with proof. The chauffeur may refuse or stop the service if safety is at risk.</p>
 <h2>Delays and force majeure</h2>
 <p>We are not liable for delays caused by abnormal traffic, accidents, weather, strikes, road closures or other causes beyond our control. Please allow enough time for flights and trains.</p>
 <h2>Lost property</h2>

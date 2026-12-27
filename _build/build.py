@@ -139,8 +139,8 @@ def cta_buttons(lang, ctas, ctx):
         if ctx.get('on_gold'):
             cls = 'btn dark' if i == 0 else 'btn ghost'
         if kind == 'book':
-            to = ctx.get('to')
-            href = url('home', lang) + (f'?to={to}' if to else '') + '#reservar'
+            to, svc = ctx.get('to'), ctx.get('svc')
+            href = url('home', lang) + (f'?to={to}' if to else f'?svc={svc}' if svc is not None else '') + '#reservar'
         elif kind == 'wa':
             href = f'https://wa.me/{WHATSAPP}' if WHATSAPP else url('home', lang) + '#reservar'
         elif kind == 'mail':
@@ -191,7 +191,8 @@ def build_page(page, lang, d):
     img = d.get('img')
     bg = f'<div class="bg">{pic(IMG[img], chr(97)+"lt=\"\" fetchpriority=\"high\" onerror=\"this.style.display=\'none\'\"")}</div>' if img else ''
     crumbs = f'<p class="crumbs"><a href="{url("home", lang)}">{l["home"]}</a> / {E(d.get("crumb", d["h1"]))}</p>'
-    ctx = {'to': d.get('to'), 'subject': d.get('subject')}
+    # serviços à medida: a reserva abre já com o serviço escolhido (1 = à disposição, 3 = eventos e casamentos)
+    ctx = {'to': d.get('to'), 'subject': d.get('subject'), 'svc': {'chauffeur': 1, 'events': 3}.get(page)}
     hero = (f'<section class="phero{"" if img else " plain"}">{bg}<div class="in">{crumbs}'
             f'<h1 class="display">{d["h1"]}</h1><p class="lead">{d["lead"]}</p>'
             f'{cta_buttons(lang, [("#parceria", c[1]) if page == "agencies" and c[0] == "mail" else c for c in d.get("ctas", [])], ctx) if d.get("ctas") else ""}</div></section>')
@@ -241,14 +242,12 @@ def build_page(page, lang, d):
     write(url(page, lang), doc)
 
 
-def journal_page(path, title, desc, h1, body, crumbs, switch, credits, top='', og=None, extra=None, plain=False):
-    """D12: página do Journal, só em inglês, sem botões de reserva (nem no cabeçalho). switch = página a que leva a troca de língua."""
+def journal_page(path, title, desc, h1, body, crumbs, credits, top='', og=None, extra=None, plain=False):
+    """D12: página do Journal, só em inglês. Topo igual ao do resto do site, com o botão de reservar (27/12); no texto não há botões."""
     lang, t, h = 'en', T['en'], url('home', 'en')
     links = (f'<a href="{h}#destinos">{t["nav_dest"]}</a><a href="{h}#servicos">{t["nav_svc"]}</a><a href="{h}#frota">{t["nav_fleet"]}</a>'
              f'<a href="{url("prices", lang)}">{t["nav_prices"]}</a><a href="{url("agencies", lang)}">{t["nav_ag"]}</a>')
-    bar = nav(switch, lang, links, '#')
-    bar = re.sub(r'<a class="(?:btn|mbook)" href="#">[^<]*</a>', '', bar)
-    bar = bar.replace(f'href="{url(switch, lang)}" hreflang="en"', f'href="{path}" hreflang="en"')
+    bar = nav('home', lang, links, h + '#reservar', only=True)
     ld = page_ld('journal', lang, {}, h1, h, path)
     if path != journal.INDEX:
         items = ld['@graph'][0]['itemListElement']
@@ -287,13 +286,13 @@ def build_journal(g):
     art = {'@type': 'Article', 'headline': h1, 'description': g['desc'], 'image': og, 'inLanguage': 'en', 'url': SITE + g['path'],
            'author': org, 'publisher': org, 'datePublished': g['published']}
     bg = pic(hero, 'alt="" fetchpriority="high" onerror="this.style.display=\'none\'"', fp=g['fp'])
-    journal_page(g['path'], g['title'], g['desc'], h1, body, f'<a href="{journal.INDEX}">Journal</a>', g['dest'], journal.guide_credits(g),
+    journal_page(g['path'], g['title'], g['desc'], h1, body, f'<a href="{journal.INDEX}">Journal</a>', journal.guide_credits(g),
                  top=f'<div class="bg">{bg}</div>', og=og, extra=art)
 
 
 def build_journal_index():
     journal_page(journal.INDEX, 'Journal · Dark Diamond Luxury', 'Guides to Sintra, Lisbon, the road to Porto and the Douro Valley.', 'Journal',
-                 journal.index_body(), 'Journal', 'home', journal.credits([g['hero'] for g in journal.GUIDES]),
+                 journal.index_body(), 'Journal', journal.credits([g['hero'] for g in journal.GUIDES]),
                  og=_sized(journal.src(journal.GUIDES[0]['hero']), 1200, 630), plain=True)
 
 
@@ -307,7 +306,7 @@ def build_redirects():
 def build_sitemap():
     rows = []
     for page in SLUGS:
-        if (page == 'terms' and not TERMS['live']) or page == 'reviews':
+        if (page == 'terms' and not TERMS['live']) or page in ('reviews', 'support'):  # suporte da app: é para a equipa; a página fica, fora do mapa
             continue
         for lang in LANGS:
             alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{url(page, l)}"/>' for l in LANGS)
@@ -333,17 +332,35 @@ def build_cname():
     else:
         with open(path, 'w', encoding='utf-8') as f: f.write(host + '\n')
 
+NF = {'en': ('Page not found.', 'The address may have changed. You can book from here or go back to the home page.', 'Home page'),
+      'pt': ('Página não encontrada.', 'O endereço pode ter mudado. Pode reservar a partir daqui ou voltar à página inicial.', 'Página inicial'),
+      'es': ('Página no encontrada.', 'Puede que la dirección haya cambiado. Puede reservar desde aquí o volver a la página de inicio.', 'Página de inicio'),
+      'fr': ('Page introuvable.', "L'adresse a peut-être changé. Vous pouvez réserver d'ici ou revenir à la page d'accueil.", "Page d'accueil")}
+
+
 def build_404():
-    """Página 404 de todo o domínio. Endereços da app interna (/Despacho/app/...) voltam à entrada da app,
-    porque a app trata da navegação sozinha; o resto vê uma página simples com ligações."""
-    write('/404.html', '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page not found · Dark Diamond Luxury</title><meta name="robots" content="noindex">
-<script>if(location.pathname.indexOf('/Despacho/app')===0){location.replace('/Despacho/app/');}</script>
-<link rel="stylesheet" href="/assets/page.css?v=@@V@@"></head><body>
-<section class="phero plain"><div class="in"><h1 class="display">Page not found.</h1>
-<p class="lead">Página não encontrada · Página no encontrada · Page non trouvée</p>
-<div class="actions"><a class="btn" href="/">Dark Diamond Luxury</a><a class="btn ghost" href="/pt/">Português</a><a class="btn ghost" href="/es/">Español</a><a class="btn ghost" href="/fr/">Français</a></div></div></section>
-</body></html>'''.replace('@@V@@',CSSV))
+    """Página 404 de todo o domínio, com o menu, o botão de reservar e o rodapé. Aparece na língua do endereço (/pt/, /es/, /fr/; senão inglês).
+    Endereços da app interna (/Despacho/app/...) voltam à entrada da app, porque a app trata da navegação sozinha."""
+    out = ''
+    for lang in LANGS:
+        t, h = T[lang], url('home', lang)
+        links = (f'<a href="{h}#destinos">{t["nav_dest"]}</a><a href="{h}#servicos">{t["nav_svc"]}</a><a href="{h}#frota">{t["nav_fleet"]}</a>'
+                 f'<a href="{url("prices", lang)}">{t["nav_prices"]}</a><a href="{url("agencies", lang)}">{t["nav_ag"]}</a>')
+        h1, p, back = NF[lang]
+        out += (f'<div class="nf" data-l="{lang}" lang="{lang}"{"" if lang == "en" else " hidden"}>{nav("home", lang, links, h + "#reservar")}'
+                f'<main><section class="phero plain"><div class="in"><h1 class="display">{E(h1)}</h1><p class="lead">{E(p)}</p>'
+                f'<div class="actions"><a class="btn" href="{h}#reservar">{L[lang]["book"]}</a><a class="btn ghost" href="{h}">{E(back)}</a></div></div></section></main>{footer(lang)}</div>')
+    write('/404.html', f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Page not found · Dark Diamond Luxury</title><meta name="robots" content="noindex"><meta name="theme-color" content="#050505">
+<script>if(location.pathname.indexOf('/Despacho/app')===0){{location.replace('/Despacho/app/');}}</script>
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/assets/page.css?v={CSSV}"></head><body>
+{out}
+<script>(function(){{var m=/^\\/(pt|es|fr)(\\/|$)/.exec(location.pathname),l=m?m[1]:'en';document.documentElement.lang=l;
+document.querySelectorAll('.nf').forEach(function(d){{if(d.getAttribute('data-l')===l)d.hidden=false;else d.remove();}});}})();</script>
+{PAGE_JS}
+</body></html>
+''')
 
 
 if __name__ == '__main__':

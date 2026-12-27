@@ -4,14 +4,14 @@
 FAQ_H = {'pt': 'Perguntas frequentes', 'en': 'Frequently asked questions', 'es': 'Preguntas frecuentes', 'fr': 'Questions fréquentes'}
 
 _PRICE = {
-    'pt': ('Quanto custa?', 'Os preços dos transfers e das tours estão na página Preços, por viatura e com IVA incluído. Ao reservar, o formulário mostra o preço do seu trajeto. Serviços à medida têm orçamento, confirmado por escrito antes de reservar.'),
-    'en': ('How much does it cost?', 'Transfer and tour prices are on the Prices page, per vehicle and VAT included. When you book, the form shows the price of your journey. Tailor-made services get a quote, confirmed in writing before you book.'),
-    'es': ('¿Cuánto cuesta?', 'Los precios de traslados y tours están en la página Precios, por vehículo y con IVA incluido. Al reservar, el formulario muestra el precio de su trayecto. Los servicios a medida tienen presupuesto, confirmado por escrito antes de reservar.'),
-    'fr': ('Combien ça coûte ?', "Les prix des transferts et des tours sont sur la page Tarifs, par véhicule et TVA incluse. Lors de la réservation, le formulaire affiche le prix de votre trajet. Les services sur mesure font l'objet d'un devis, confirmé par écrit avant de réserver."),
+    'pt': ('Quanto custa?', 'O preço depende do trajeto, da data e da viatura, e aparece no fim da reserva, antes de pagar, já com IVA e portagens. Nos serviços à medida, enviamos o orçamento por WhatsApp.'),
+    'en': ('How much does it cost?', 'The price depends on the route, the date and the vehicle. It appears at the end of the booking, before you pay, with VAT and tolls included. For tailor-made services, we send a quote on WhatsApp.'),
+    'es': ('¿Cuánto cuesta?', 'El precio depende del trayecto, la fecha y el vehículo. Aparece al final de la reserva, antes de pagar, con IVA y peajes incluidos. En los servicios a medida, enviamos el presupuesto por WhatsApp.'),
+    'fr': ('Combien ça coûte ?', "Le prix dépend du trajet, de la date et du véhicule. Il s'affiche à la fin de la réservation, avant de payer, TVA et péages inclus. Pour les services sur mesure, nous envoyons un devis sur WhatsApp."),
 }
 _LANGS = {
     'pt': ('Os motoristas falam inglês?', 'Sim. Os nossos motoristas falam português, inglês, espanhol e francês.'),
-    'en': ('Do the drivers speak English?', 'Yes. Our drivers speak Portuguese, English, Spanish and French.'),
+    'en': ('Do the chauffeurs speak English?', 'Yes. Our chauffeurs speak Portuguese, English, Spanish and French.'),
     'es': ('¿Los chóferes hablan español?', 'Sí. Nuestros chóferes hablan portugués, inglés, español y francés.'),
     'fr': ('Les chauffeurs parlent-ils français ?', 'Oui. Nos chauffeurs parlent français, anglais, espagnol et portugais.'),
 }
@@ -27,8 +27,8 @@ FAQ = {
             _LANGS['pt'],
         ],
         'en': [
-            ('How do I find my driver at the airport?', 'Your driver waits for you at arrivals with your name. You receive their contact before the journey.'),
-            ('What if my flight is delayed?', 'We track your flight, so the driver adjusts the pick-up to the actual landing time. You do not need to let us know.'),
+            ('How do I find my chauffeur at the airport?', 'Your chauffeur waits for you at arrivals with your name. You receive their contact before the journey.'),
+            ('What if my flight is delayed?', 'We track your flight, so the chauffeur adjusts the pick-up to the actual landing time. You do not need to let us know.'),
             _PRICE['en'],
             ('Do you have child seats?', 'Yes, on request. Tell us the children\'s ages when you book.'),
             ('What are your hours?', 'Any time, 24 hours a day, every day, for arrivals and departures.'),

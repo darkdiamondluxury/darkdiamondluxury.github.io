@@ -320,3 +320,10 @@ footer .word em{background:linear-gradient(120deg,#A27A38,#F3DFA2 45%,#C69F5B 70
 .xp .xp-link a{color:inherit;text-underline-offset:.2em}
 .xp .xp-close{font-style:italic}
 .xp .actions{margin-top:22px}
+/* 27/12: botões de língua com 44 px de altura no telemóvel (antes 27); cada um com a largura que o ecrã permite */
+@media (max-width:680px){
+.nav{gap:6px}.lang{padding:0;gap:0}.lang a{display:grid;place-items:center;min-width:40px;height:44px;padding:0 4px;font-size:.8rem}
+.nav .menu summary{width:44px;height:44px}}
+@media (max-width:420px){.lang a{min-width:37px}.nav{padding-inline:12px;gap:5px}}
+@media (max-width:374px){.brand .dk,.brand .dm{display:none}.lang a{min-width:42px}}
+.nf[hidden]{display:none}

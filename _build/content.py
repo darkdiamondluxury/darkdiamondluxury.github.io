@@ -1,6 +1,7 @@
 # Textos das páginas interiores, em EN / PT / ES.
 # Onde falta um dado da empresa aparece <span class="todo">[…]</span> (a dourado) para ser fácil de encontrar.
 import journal
+from experiences import EXP
 from config import COVERAGE, DESTS, EMAIL, FLEET, LANGS_SPOKEN, LEGAL, PHONES
 
 TODO = lambda s: f'<span class="todo">[{s}]</span>'  # noqa: E731
@@ -25,17 +26,17 @@ PAGES['agencies'] = {
      '<b>Insured.</b> Civil liability and personal accident insurance in force.',
      '<b>Flight tracking, meet and greet.</b> Your client is met at arrivals with a name sign, whatever time the flight lands.',
      '<b>A direct line, 24/7.</b> You speak to the people who plan and dispatch the service, not a call centre.',
-     '<b>Multilingual drivers.</b> Portuguese, English, Spanish and French.',
+     '<b>Multilingual chauffeurs.</b> Portuguese, English, Spanish and French.',
      '<b>From one passenger to groups of 21.</b> Mercedes-Benz S-Class, E-Class and V-Class, Sprinter and a 21-seat minibus.',
-     '<b>Written confirmation.</b> Every booking is confirmed in writing, and the driver\'s details are sent before the service.']),
+     '<b>Written confirmation.</b> Every booking is confirmed in writing, and the chauffeur\'s details are sent before the service.']),
    dict(type='split', bg='bone', h='Where we operate', p=['Based in Lisbon, with regular services across Portugal and long-distance transfers to Spain and France.'], ticks=[
      'Lisbon airport (LIS), city hotels and the cruise terminals', 'Sintra, Cascais and the Estoril coast', 'Comporta and the Alentejo coast',
      'Évora and the Alentejo', 'Fátima, Óbidos, Nazaré and Batalha', 'Porto and the Douro valley', 'The Algarve', 'Spain and France, on request']),
    dict(type='split', h='How it works', steps=[
      ('Send the booking', 'By email or WhatsApp: passenger name, date, flight or pick-up time, number of passengers and luggage.'),
      ('We confirm', 'Availability and price confirmed in writing, quickly and at any hour.'),
-     ('Before the service', 'You receive the driver\'s name, phone number and vehicle.'),
-     ('On the day', 'Meet and greet, flight tracking and direct contact with the driver. If anything changes, we tell you straight away.'),
+     ('Before the service', 'You receive the chauffeur\'s name, phone number and vehicle.'),
+     ('On the day', 'Meet and greet, flight tracking and direct contact with the chauffeur. If anything changes, we tell you straight away.'),
      ('Invoicing', f'Per service or monthly, as agreed. Invoices issued by {LEGAL["name"]}, VAT PT{LEGAL["nipc"]}.')]),
    dict(type='split', bg='alt', h='Services', ticks=[
      'Airport and cruise port transfers', 'Chauffeur at disposal, by the hour or by the day', 'Private tours and day trips',
@@ -43,7 +44,7 @@ PAGES['agencies'] = {
    dict(type='split', h='Company details', rows=[
      ('Trading name', 'Dark Diamond Luxury'), ('Legal name', LEGAL['name']), ('VAT number (NIPC)', LEGAL['nipc']),
      ('Registered office', ADDR), ('Tourism registration', f'RNAAT {LEGAL["rnaat"]}'),
-     ('Insurance', 'Civil liability · Personal accident'), ('Fleet', FLEET['en']), ('Drivers\' languages', LANGS_SPOKEN['en']), ('Operations', '24 hours, 7 days'), ('Coverage', COVERAGE['en']), ('Contact', f'{EMAIL}<br>{PH}')]),
+     ('Insurance', 'Civil liability · Personal accident'), ('Fleet', FLEET['en']), ('Chauffeurs\' languages', LANGS_SPOKEN['en']), ('Operations', '24 hours, 7 days'), ('Coverage', COVERAGE['en']), ('Contact', f'{EMAIL}<br>{PH}')]),
    dict(type='cta', h='Let\'s work together.', p='Send us your usual routes and volumes and we will prepare a rate sheet for your agency.',
         ctas=[('mail', 'Request our rates'), ('tel', 'Call us')]),
   ]),
@@ -127,19 +128,19 @@ PAGES['airport'] = {
   title='Lisbon Airport Transfer · Meet and greet · Dark Diamond Luxury',
   desc='Private transfer from Lisbon Airport (LIS) to your hotel or anywhere in Portugal. Flight tracking, meet and greet with your name, price confirmed before booking.',
   crumb='Lisbon airport transfer', h1='Lisbon airport transfers, met by name.', img='plane',
-  lead='Private transfer from Lisbon Humberto Delgado Airport (LIS) to your hotel, home or anywhere in Portugal. Your driver tracks the flight and waits at arrivals with your name.',
+  lead='Private transfer from Lisbon Humberto Delgado Airport (LIS) to your hotel, home or anywhere in Portugal. Your chauffeur tracks the flight and waits at arrivals with your name.',
   ctas=[('book', 'Book airport transfer'), ('tel', 'Call us')],
   blocks=[
    dict(type='split', h='How it works', steps=[
-     ('Book', 'Send us your flight number, destination and number of passengers and bags. We reply with confirmation and price.'),
-     ('We track your flight', 'If the flight lands early or late, your driver adjusts to the real landing time.'),
-     ('Meet at arrivals', 'Your driver waits in the arrivals hall of Terminal 1 or 2, holding a sign with your name.'),
+     ('Book', 'Choose your destination, date, passengers and bags. The price appears at the end, and your booking is confirmed when you pay.'),
+     ('We track your flight', 'If the flight lands early or late, your chauffeur adjusts to the real landing time.'),
+     ('Meet at arrivals', 'Your chauffeur waits in the arrivals hall of Terminal 1 or 2, holding a sign with your name.'),
      ('Straight to your door', 'Help with luggage and a direct ride, with no shared stops.')]),
    dict(type='split', bg='bone', h='Journey times from the airport', rows=TIMES, after=['Indicative times, which may vary.']),
    dict(type='split', h='Good to know', ticks=[
      'A private vehicle just for your group: no shared shuttles.', 'Child seats on request: tell us the children\'s ages when booking.',
-     'Departures too: pick-up at your hotel at the time you choose.', 'Drivers who speak Portuguese, English, Spanish and French.', 'Available 24/7, whatever time you land.', 'Price confirmed in writing before you book.'], related=DESTS),
-   dict(type='cta', h='Landing soon?', p='Send us your flight and destination. We reply with confirmation and price.', ctas=[('book', 'Book airport transfer'), ('tel', 'Call us')]),
+     'Departures too: pick-up at your hotel at the time you choose.', 'Chauffeurs who speak Portuguese, English, Spanish and French.', 'Available 24/7, whatever time you land.', 'The price appears at the end of the booking, before you pay.'], related=DESTS),
+   dict(type='cta', h='Landing soon?', p='Choose your destination and landing time. The price appears at the end of the booking.', ctas=[('book', 'Book airport transfer'), ('tel', 'Call us')]),
   ]),
  'pt': dict(
   title='Transfer do Aeroporto de Lisboa · Dark Diamond Luxury',
@@ -149,15 +150,15 @@ PAGES['airport'] = {
   ctas=[('book', 'Reservar transfer'), ('tel', 'Ligar')],
   blocks=[
    dict(type='split', h='Como funciona?', steps=[
-     ('Reserve', 'Envie-nos o número do voo, o destino e o número de passageiros e malas. Respondemos com a confirmação e o preço.'),
+     ('Reserve', 'Escolha o destino, a data, os passageiros e as malas. O preço aparece no fim, e a reserva fica confirmada quando paga.'),
      ('Acompanhamos o voo', 'Se o voo chegar mais cedo ou mais tarde, o motorista ajusta-se à hora real de aterragem.'),
      ('Receção nas chegadas', 'O motorista espera na zona de chegadas do Terminal 1 ou 2, com uma placa com o seu nome.'),
      ('Direto à porta', 'Ajuda com as malas e viagem direta, sem paragens partilhadas.')]),
    dict(type='split', bg='bone', h='Tempos de viagem a partir do aeroporto', rows=TIMES, after=['Tempos indicativos, que podem variar.']),
    dict(type='split', h='Bom saber', ticks=[
      'Veículo privado só para o seu grupo: sem shuttles partilhados.', 'Cadeiras de criança por pedido: indique a idade das crianças ao reservar.',
-     'Também para partidas: recolha no hotel à hora que escolher.', 'Motoristas que falam português, inglês, espanhol e francês.', 'Disponível 24/7, a qualquer hora do voo.', 'Preço confirmado por escrito antes de reservar.'], related=DESTS),
-   dict(type='cta', h='Vai aterrar em breve?', p='Envie-nos o voo e o destino. Respondemos com a confirmação e o preço.', ctas=[('book', 'Reservar transfer'), ('tel', 'Ligar')]),
+     'Também para partidas: recolha no hotel à hora que escolher.', 'Motoristas que falam português, inglês, espanhol e francês.', 'Disponível 24/7, a qualquer hora do voo.', 'O preço aparece no fim da reserva, antes de pagar.'], related=DESTS),
+   dict(type='cta', h='Vai aterrar em breve?', p='Escolha o destino e a hora de aterragem. O preço aparece no fim da reserva.', ctas=[('book', 'Reservar transfer'), ('tel', 'Ligar')]),
   ]),
  'es': dict(
   title='Traslado Aeropuerto de Lisboa · Dark Diamond Luxury',
@@ -167,15 +168,15 @@ PAGES['airport'] = {
   ctas=[('book', 'Reservar traslado'), ('tel', 'Llamar')],
   blocks=[
    dict(type='split', h='¿Cómo funciona?', steps=[
-     ('Reserve', 'Envíenos el número de vuelo, el destino y el número de pasajeros y maletas. Le respondemos con la confirmación y el precio.'),
+     ('Reserve', 'Elija el destino, la fecha, los pasajeros y las maletas. El precio aparece al final, y la reserva queda confirmada al pagar.'),
      ('Seguimos su vuelo', 'Si el vuelo llega antes o después, el chófer se ajusta a la hora real de aterrizaje.'),
      ('Recepción en llegadas', 'El chófer le espera en la zona de llegadas de la Terminal 1 o 2, con un cartel con su nombre.'),
      ('Directo a su puerta', 'Ayuda con las maletas y viaje directo, sin paradas compartidas.')]),
    dict(type='split', bg='bone', h='Tiempos de viaje desde el aeropuerto', rows=TIMES, after=['Tiempos orientativos, que pueden variar.']),
    dict(type='split', h='Conviene saber', ticks=[
      'Vehículo privado solo para su grupo: sin shuttles compartidos.', 'Sillas infantiles bajo petición: indíquenos la edad de los niños al reservar.',
-     'También para salidas: recogida en su hotel a la hora que elija.', 'Chóferes que hablan portugués, inglés, español y francés.', 'Disponible 24/7, a cualquier hora del vuelo.', 'Precio confirmado por escrito antes de reservar.'], related=DESTS),
-   dict(type='cta', h='¿Aterriza pronto?', p='Envíenos el vuelo y el destino. Le respondemos con la confirmación y el precio.', ctas=[('book', 'Reservar traslado'), ('tel', 'Llamar')]),
+     'También para salidas: recogida en su hotel a la hora que elija.', 'Chóferes que hablan portugués, inglés, español y francés.', 'Disponible 24/7, a cualquier hora del vuelo.', 'El precio aparece al final de la reserva, antes de pagar.'], related=DESTS),
+   dict(type='cta', h='¿Aterriza pronto?', p='Elija el destino y la hora de aterrizaje. El precio aparece al final de la reserva.', ctas=[('book', 'Reservar traslado'), ('tel', 'Llamar')]),
   ]),
 }
 
@@ -192,14 +193,14 @@ PAGES['cruise'] = {
   blocks=[
    dict(type='split', h='What we do at the port', ticks=[
      '<b>Port and airport.</b> Transfers on embarkation and disembarkation day.', '<b>Port and hotel.</b> For stays before or after the cruise.',
-     '<b>Private shore excursions.</b> Lisbon, Sintra, Cascais or Fátima, with a driver who plans the return around the all-aboard time.',
+     '<b>Private shore excursions.</b> Lisbon, Sintra, Cascais or Fátima, with a chauffeur who plans the return around the all-aboard time.',
      '<b>Groups.</b> V-Class, Sprinter and a 21-seat minibus, with room for luggage.']),
    dict(type='split', bg='bone', h='Lisbon\'s cruise terminals', p=[
      'Most ships dock at the Lisbon Cruise Terminal, next to Santa Apolónia and Alfama, close to the city centre and around 20 minutes from the airport.',
      'Some ships use the Alcântara or Rocha Conde de Óbidos terminals, further west. Tell us the ship\'s name and we will meet you at the right place.']),
    dict(type='split', h='Planned around all-aboard time', p=[
-     'On shore excursions we plan the day backwards from the all-aboard time, with a margin for traffic. You keep the driver\'s number and the driver keeps yours.']),
-   dict(type='cta', h='Docking in Lisbon?', p='Tell us the ship, the date and what you would like to do. We reply with a plan and a price.', ctas=[('book', 'Book a port transfer'), ('tel', 'Call us')]),
+     'On shore excursions we plan the day backwards from the all-aboard time, with a margin for traffic. You keep the chauffeur\'s number and the chauffeur keeps yours.']),
+   dict(type='cta', h='Docking in Lisbon?', p='Choose the destination and the date: the price appears at the end of the booking. For a tailor-made excursion, we reply on WhatsApp with a plan and a quote.', ctas=[('book', 'Book a port transfer'), ('tel', 'Call us')]),
   ]),
  'pt': dict(
   title='Transfers no Terminal de Cruzeiros de Lisboa · Dark Diamond Luxury',
@@ -217,7 +218,7 @@ PAGES['cruise'] = {
      'Alguns navios usam os terminais de Alcântara ou da Rocha Conde de Óbidos, mais a oeste. Diga-nos o nome do navio e esperamos no sítio certo.']),
    dict(type='split', h='De volta ao navio a horas', p=[
      'Nas excursões em terra planeamos o dia a partir da hora de regresso a bordo, com margem para o trânsito. Terá o número do motorista e ele o seu.']),
-   dict(type='cta', h='Vai fazer escala em Lisboa?', p='Diga-nos o navio, a data e o que gostaria de fazer. Respondemos com um plano e um preço.', ctas=[('book', 'Reservar transfer'), ('tel', 'Ligar')]),
+   dict(type='cta', h='Vai fazer escala em Lisboa?', p='Escolha o destino e a data: o preço aparece no fim da reserva. Para uma excursão à medida, respondemos por WhatsApp com um plano e um orçamento.', ctas=[('book', 'Reservar transfer'), ('tel', 'Ligar')]),
   ]),
  'es': dict(
   title='Traslados en la Terminal de Cruceros de Lisboa · Dark Diamond Luxury',
@@ -235,7 +236,7 @@ PAGES['cruise'] = {
      'Algunos barcos utilizan las terminales de Alcântara o Rocha Conde de Óbidos, más al oeste. Díganos el nombre del barco y le esperamos en el lugar correcto.']),
    dict(type='split', h='De vuelta al barco a tiempo', p=[
      'En las excursiones en tierra planificamos el día a partir de la hora de regreso a bordo, con margen para el tráfico. Usted tiene el número del chófer y él el suyo.']),
-   dict(type='cta', h='¿Hace escala en Lisboa?', p='Díganos el barco, la fecha y lo que le gustaría hacer. Le respondemos con un plan y un precio.', ctas=[('book', 'Reservar traslado'), ('tel', 'Llamar')]),
+   dict(type='cta', h='¿Hace escala en Lisboa?', p='Elija el destino y la fecha: el precio aparece al final de la reserva. Para una excursión a medida, le respondemos por WhatsApp con un plan y un presupuesto.', ctas=[('book', 'Reservar traslado'), ('tel', 'Llamar')]),
   ]),
 }
 
@@ -245,9 +246,9 @@ PAGES['cruise'] = {
 # km e tempo aproximados a partir do aeroporto de Lisboa
 D = {
  'd-sintra': dict(name='Sintra', km=35, time='35 min', img='d-sintra',
-  en=dict(lead='Palaces in the hills, an hour from the airport at most. Go straight to your hotel in Sintra or spend the day there with your driver.',
+  en=dict(lead='Palaces in the hills, an hour from the airport at most. Go straight to your hotel in Sintra or spend the day there with your chauffeur.',
           about=['Sintra\'s cultural landscape is a UNESCO World Heritage Site: the Pena Palace, Quinta da Regaleira, the Moorish Castle and Monserrate sit among forested hills above the town.',
-                 'The historic centre has narrow, busy roads. Your driver drops you as close to each entrance as access allows and picks you up where agreed.'],
+                 'The historic centre has narrow, busy roads. Your chauffeur drops you as close to each entrance as access allows and picks you up where agreed.'],
           see=['Pena Palace', 'Quinta da Regaleira', 'Moorish Castle', 'Monserrate Palace'], combo='Combine with Cabo da Roca and Cascais on the way back.'),
   pt=dict(lead='Palácios na serra, a menos de uma hora do aeroporto. Vá direto para o seu hotel em Sintra ou passe lá o dia com o seu motorista.',
           about=['A paisagem cultural de Sintra é Património Mundial da UNESCO: o Palácio da Pena, a Quinta da Regaleira, o Castelo dos Mouros e Monserrate ficam entre as encostas arborizadas da serra.',
@@ -284,9 +285,9 @@ D = {
                  'Le llevamos puerta a puerta, con espacio para el equipaje de playa, y le recogemos de nuevo el día que elija.'],
           see=['Playas de Comporta y Carvalhal', 'Arrozales y cigüeñas', 'Península de Tróia', 'Alcácer do Sal'], combo='Combínelo con una parada en Setúbal o la Arrábida.')),
  'd-evora': dict(name='Évora', km=140, time='1h30', img='d-evora',
-  en=dict(lead='A walled city in the heart of the Alentejo. A day trip with your driver or a transfer to your hotel or wine estate.',
+  en=dict(lead='A walled city in the heart of the Alentejo. A day trip with your chauffeur or a transfer to your hotel or wine estate.',
           about=['Évora\'s historic centre is a UNESCO World Heritage Site, with a Roman temple, a Gothic cathedral and the Chapel of Bones within its walls.',
-                 'The surrounding Alentejo is wine country. Your driver can take you to estates for tastings, so nobody in the group has to drive.'],
+                 'The surrounding Alentejo is wine country. Your chauffeur can take you to estates for tastings, so nobody in the group has to drive.'],
           see=['Roman Temple', 'Évora Cathedral', 'Chapel of Bones', 'Alentejo wine estates'], combo='Combine with Monsaraz or Arraiolos.'),
   pt=dict(lead='Uma cidade muralhada no coração do Alentejo. Passeio de um dia com motorista ou transfer para o hotel ou herdade.',
           about=['O centro histórico de Évora é Património Mundial da UNESCO, com um templo romano, uma sé gótica e a Capela dos Ossos dentro das muralhas.',
@@ -323,28 +324,28 @@ D = {
                  'Un traslado privado suele ser más sencillo que un vuelo de conexión o un coche de alquiler, sobre todo para familias y grupos con maletas. Podemos parar por el camino.'],
           see=['Albufeira', 'Vilamoura', 'Lagos y Ponta da Piedade', 'Faro'], combo='Pare en Comporta o en Évora por el camino.')),
  'd-porto': dict(name={'en': 'Porto', 'pt': 'Porto', 'es': 'Oporto', 'fr': 'Porto'}, km=310, time='3h', img='d-porto',
-  en=dict(lead='Lisbon to Porto door to door, with stops wherever you like. A comfortable alternative to the train for families and groups.',
+  en=dict(lead='Lisbon to Porto door to door, with stops agreed when you book. A comfortable alternative to the train for families and groups.',
           about=['Porto\'s riverside Ribeira district is a UNESCO World Heritage Site, and the port wine cellars sit across the river in Vila Nova de Gaia. Upriver, the Douro valley is one of the world\'s oldest wine regions.',
                  'The drive takes about three hours. Many travellers break the journey in Coimbra, Aveiro or Fátima.'],
           see=['Ribeira and the Douro riverfront', 'Port wine cellars in Gaia', 'Douro valley', 'Coimbra and Aveiro on the way'], combo='Stop in Coimbra, Aveiro or Fátima on the way.'),
-  pt=dict(lead='De Lisboa ao Porto porta a porta, com paragens onde quiser. Uma alternativa confortável ao comboio para famílias e grupos.',
+  pt=dict(lead='De Lisboa ao Porto porta a porta, com paragens combinadas na reserva. Uma alternativa confortável ao comboio para famílias e grupos.',
           about=['A Ribeira do Porto é Património Mundial da UNESCO, e as caves de vinho do Porto ficam do outro lado do rio, em Vila Nova de Gaia. Rio acima, o Douro é uma das regiões vinhateiras mais antigas do mundo.',
                  'A viagem demora cerca de três horas. Muitos viajantes param em Coimbra, Aveiro ou Fátima.'],
           see=['Ribeira e a frente do Douro', 'Caves do vinho do Porto em Gaia', 'Vale do Douro', 'Coimbra e Aveiro pelo caminho'], combo='Pare em Coimbra, Aveiro ou Fátima pelo caminho.'),
-  es=dict(lead='De Lisboa a Oporto puerta a puerta, con paradas donde quiera. Una alternativa cómoda al tren para familias y grupos.',
+  es=dict(lead='De Lisboa a Oporto puerta a puerta, con paradas acordadas al reservar. Una alternativa cómoda al tren para familias y grupos.',
           about=['La Ribeira de Oporto es Patrimonio Mundial de la UNESCO, y las bodegas de vino de Oporto están al otro lado del río, en Vila Nova de Gaia. Río arriba, el Duero es una de las regiones vinícolas más antiguas del mundo.',
                  'El viaje dura unas tres horas. Muchos viajeros paran en Coímbra, Aveiro o Fátima.'],
           see=['Ribeira y la orilla del Duero', 'Bodegas de vino de Oporto en Gaia', 'Valle del Duero', 'Coímbra y Aveiro por el camino'], combo='Pare en Coímbra, Aveiro o Fátima por el camino.')),
  'd-madrid': dict(name='Madrid', km=625, time='6h', img='d-madrid',
-  en=dict(lead='Lisbon to Madrid door to door, across the Alentejo and Extremadura. No check-in, no luggage limits, and stops wherever you like.',
+  en=dict(lead='Lisbon to Madrid door to door, across the Alentejo and Extremadura. No check-in, no luggage limits, and stops agreed when you book.',
           about=['Madrid is Spain\'s capital. The Prado, Reina Sofía and Thyssen museums line the Paseo del Prado, which together with Retiro Park is a UNESCO World Heritage Site.',
                  'The drive takes about six hours. The road passes Elvas, Badajoz and Mérida, whose Roman theatre is one of the best preserved in Spain, so the journey can include a stop.'],
           see=['Prado Museum', 'Royal Palace', 'Retiro Park', 'Gran Vía'], combo='Stop in Elvas, Mérida or Trujillo on the way.'),
-  pt=dict(lead='De Lisboa a Madrid porta a porta, pelo Alentejo e pela Extremadura. Sem check-in, sem limite de bagagem e com paragens onde quiser.',
+  pt=dict(lead='De Lisboa a Madrid porta a porta, pelo Alentejo e pela Extremadura. Sem check-in, sem limite de bagagem e com paragens combinadas na reserva.',
           about=['Madrid é a capital de Espanha. Os museus do Prado, Reina Sofía e Thyssen ficam ao longo do Paseo del Prado, que com o Parque do Retiro é Património Mundial da UNESCO.',
                  'A viagem demora cerca de seis horas. A estrada passa por Elvas, Badajoz e Mérida, cujo teatro romano é dos mais bem conservados de Espanha, por isso pode parar pelo caminho.'],
           see=['Museu do Prado', 'Palácio Real', 'Parque do Retiro', 'Gran Vía'], combo='Pare em Elvas, Mérida ou Trujillo pelo caminho.'),
-  es=dict(lead='De Lisboa a Madrid puerta a puerta, por el Alentejo y Extremadura. Sin facturación, sin límite de equipaje y con paradas donde quiera.',
+  es=dict(lead='De Lisboa a Madrid puerta a puerta, por el Alentejo y Extremadura. Sin facturación, sin límite de equipaje y con paradas acordadas al reservar.',
           about=['Madrid es la capital de España. Los museos del Prado, Reina Sofía y Thyssen se suceden en el Paseo del Prado, que junto al Parque del Retiro es Patrimonio Mundial de la UNESCO.',
                  'El viaje dura unas seis horas. La carretera pasa por Elvas, Badajoz y Mérida, cuyo teatro romano es de los mejor conservados de España, así que puede parar por el camino.'],
           see=['Museo del Prado', 'Palacio Real', 'Parque del Retiro', 'Gran Vía'], combo='Pare en Elvas, Mérida o Trujillo por el camino.')),
@@ -362,7 +363,7 @@ D = {
                  'El viaje dura unas cuatro horas y entra en España por el Guadiana, así que el Algarve es una parada fácil por el camino.'],
           see=['Catedral y Giralda', 'Real Alcázar', 'Plaza de España', 'Triana'], combo='Pare en el Algarve o en Évora por el camino.')),
  'd-marbella': dict(name='Marbella', km=660, time='5h30', img='d-marbella',
-  en=dict(lead='Lisbon to the Costa del Sol door to door. One car, one driver, and your luggage with you the whole way.',
+  en=dict(lead='Lisbon to the Costa del Sol door to door. One car, one chauffeur, and your luggage with you the whole way.',
           about=['Marbella lies on the Costa del Sol between Málaga and Gibraltar, with a whitewashed old town around the Plaza de los Naranjos and the marina at Puerto Banús.',
                  'The drive takes about five and a half hours via Seville, which makes a natural stop. Ronda, in the hills above the coast, is about an hour inland.'],
           see=['Old town and Plaza de los Naranjos', 'Puerto Banús', 'The Golden Mile', 'Ronda'], combo='Stop in Seville on the way.'),
@@ -377,7 +378,7 @@ D = {
  'd-arrabida': dict(name='Arrábida', km=45, time='45 min', img='d-arrabida',
   en=dict(lead='The Arrábida hills and their beaches, 45 minutes south of Lisbon. A day by the sea or a wine afternoon in Azeitão.',
           about=['The Serra da Arrábida natural park drops straight into the sea between Setúbal and Sesimbra, with some of the clearest water near Lisbon at Portinho da Arrábida and Galapinhos beach.',
-                 'In Azeitão, historic cellars open for tastings of moscatel and local wine, and Setúbal is known for fish restaurants and fried cuttlefish. With a driver, nobody has to skip the tasting.'],
+                 'In Azeitão, historic cellars open for tastings of moscatel and local wine, and Setúbal is known for fish restaurants and fried cuttlefish. With a chauffeur, nobody has to skip the tasting.'],
           see=['Portinho da Arrábida and Galapinhos', 'Azeitão wine cellars', 'Setúbal and its fish restaurants', 'Sesimbra'], combo='Combine with Comporta, across the Sado river.'),
   pt=dict(lead='A serra da Arrábida e as suas praias, a 45 minutos de Lisboa. Um dia de mar ou uma tarde de vinho em Azeitão.',
           about=['O parque natural da Arrábida desce a direito até ao mar entre Setúbal e Sesimbra, com algumas das águas mais límpidas perto de Lisboa, no Portinho da Arrábida e na praia dos Galapinhos.',
@@ -401,9 +402,9 @@ D = {
                  'Media hora más allá, Nazaré es un pueblo de pescadores a los pies del Sítio, donde en invierno se surfean en Praia do Norte algunas de las olas más grandes del planeta.'],
           see=['Las murallas y el centro de Óbidos', 'Ginjinha en vasito de chocolate', 'El mirador del Sítio, en Nazaré', 'Praia do Norte y las olas gigantes'], combo='Combínelo con los monasterios de Batalha o Alcobaça, o con Fátima.')),
  'd-douro': dict(name={'pt': 'Vale do Douro', 'en': 'Douro Valley', 'es': 'Valle del Duero', 'fr': 'Vallée du Douro'}, km=380, time='3h30', img='d-douro',
-  en=dict(lead='Terraced vineyards along the river, with a driver so the whole group can taste. A long day trip or part of a longer route.',
+  en=dict(lead='Terraced vineyards along the river, with a chauffeur so the whole group can taste. A long day trip or part of a longer route.',
           about=['The Alto Douro wine region is a UNESCO World Heritage Site: terraced vineyards carved into the hillsides along the river, with historic quintas open for tastings of port and Douro wines.',
-                 'Pinhão, with its tiled railway station, and Peso da Régua are the heart of the valley; the viewpoints above the river are among the finest in Portugal. With a driver, nobody misses the tastings.'],
+                 'Pinhão, with its tiled railway station, and Peso da Régua are the heart of the valley; the viewpoints above the river are among the finest in Portugal. With a chauffeur, nobody misses the tastings.'],
           see=['Quintas and wine tastings', 'Pinhão and its tiled station', 'The viewpoints over the river', 'Peso da Régua and Lamego'], combo='Combine with Porto, an hour and a half from the valley.'),
   pt=dict(lead='Vinhas em socalcos ao longo do rio, com motorista para todo o grupo poder provar. Um dia longo ou parte de uma rota maior.',
           about=['O Alto Douro Vinhateiro é Património Mundial da UNESCO: vinhas em socalcos talhadas nas encostas ao longo do rio, com quintas históricas abertas para provas de vinho do Porto e do Douro.',
@@ -417,26 +418,26 @@ D = {
 
 DL = {  # rótulos comuns às páginas de destino
  'en': dict(title='Private transfer from Lisbon to {nt} · Dark Diamond Luxury',
-            desc='Private transfer from Lisbon or Lisbon airport to {nt}, about {t}. One-way, return or a day trip with a driver. Price confirmed before you book.',
+            desc='Private transfer from Lisbon or Lisbon airport to {nt}, about {t}. One-way, return or a day trip with a chauffeur. Price confirmed before you book.',
             h1='Private transfer from Lisbon to {nt}', about='About {nt}', see='Worth seeing', opts='How to go',
-            o=['<b>One-way or return transfer</b>, from the airport, your hotel, the cruise port or any address.', '<b>Day trip</b> with the driver waiting and moving you between stops.', '{combo}'],
+            o=['<b>One-way or return transfer</b>, from the airport, your hotel, the cruise port or any address.', '<b>Day trip</b> with the chauffeur waiting and moving you between stops.', '{combo}'],
             facts='The journey', rows=[('From Lisbon airport', '≈ {km} km'), ('Journey time', '≈ {t}'), ('Vehicle', FLEET['en']), ('Pick-up', 'Airport, hotel, cruise port or any address')],
             note='Indicative times, which may vary.', others='Other destinations', book='Book this transfer', call='Call us',
-            cta='Going to {nt}?', ctap='Tell us the date, time and number of passengers. We reply with confirmation and price.'),
+            cta='Going to {nt}?', ctap='Choose the date, the time and the number of passengers. The price appears at the end of the booking.'),
  'pt': dict(title='Transfer privado de Lisboa para {nt} · Dark Diamond Luxury',
             desc='Transfer privado de Lisboa ou do aeroporto para {nt}, cerca de {t}. Só ida, ida e volta ou passeio de um dia com motorista. Preço confirmado antes de reservar.',
             h1='Transfer privado de Lisboa para {nt}', about='Sobre {nt}', see='A não perder', opts='Como ir',
             o=['<b>Transfer só de ida ou ida e volta</b>, a partir do aeroporto, do hotel, do porto de cruzeiros ou de qualquer morada.', '<b>Passeio de um dia</b> com o motorista à espera e a levá-lo entre paragens.', '{combo}'],
             facts='A viagem', rows=[('Desde o aeroporto de Lisboa', '≈ {km} km'), ('Duração', '≈ {t}'), ('Veículo', FLEET['pt']), ('Recolha', 'Aeroporto, hotel, porto de cruzeiros ou qualquer morada')],
             note='Tempos indicativos, que podem variar.', others='Outros destinos', book='Reservar este transfer', call='Ligar',
-            cta='Vai {ng}?', ctap='Diga-nos a data, a hora e o número de passageiros. Respondemos com a confirmação e o preço.'),
+            cta='Vai {ng}?', ctap='Escolha a data, a hora e o número de passageiros. O preço aparece no fim da reserva.'),
  'es': dict(title='Traslado privado de Lisboa {ng} · Dark Diamond Luxury',
             desc='Traslado privado desde Lisboa o el aeropuerto {ng}, unos {t}. Solo ida, ida y vuelta o excursión de un día con chófer. Precio confirmado antes de reservar.',
             h1='Traslado privado de Lisboa {ng}', about='Sobre {nt}', see='Imprescindibles', opts='Cómo ir',
             o=['<b>Traslado solo ida o ida y vuelta</b>, desde el aeropuerto, el hotel, el puerto de cruceros o cualquier dirección.', '<b>Excursión de un día</b> con el chófer esperando y llevándole entre paradas.', '{combo}'],
             facts='El viaje', rows=[('Desde el aeropuerto de Lisboa', '≈ {km} km'), ('Duración', '≈ {t}'), ('Vehículo', FLEET['es']), ('Recogida', 'Aeropuerto, hotel, puerto de cruceros o cualquier dirección')],
             note='Tiempos orientativos, que pueden variar.', others='Otros destinos', book='Reservar este traslado', call='Llamar',
-            cta='¿Va {ng}?', ctap='Díganos la fecha, la hora y el número de pasajeros. Le respondemos con la confirmación y el precio.'),
+            cta='¿Va {ng}?', ctap='Elija la fecha, la hora y el número de pasajeros. El precio aparece al final de la reserva.'),
 }
 
 
@@ -452,6 +453,20 @@ ART = {
 }
 
 
+FAR = ('d-madrid', 'd-sevilla', 'd-marbella')
+FAR_DESC = {
+    'en': 'Private transfer from Lisbon or Lisbon airport to {nt}, about {t}, door to door. One-way or return, with a chauffeur. The price appears at the end of the booking.',
+    'pt': 'Transfer privado de Lisboa ou do aeroporto para {nt}, cerca de {t}, de porta a porta. Só ida ou ida e volta, com motorista. O preço aparece no fim da reserva.',
+    'es': 'Traslado privado desde Lisboa o el aeropuerto {ng}, unos {t}, puerta a puerta. Solo ida o ida y vuelta, con chófer. El precio aparece al final de la reserva.',
+    'fr': "Transfert privé depuis Lisbonne ou l'aéroport {ng}, environ {t}, porte à porte. Aller simple ou aller-retour, avec chauffeur. Le prix s'affiche à la fin de la réservation.",
+}
+# O Algarve é uma região: o preço depende da localidade, por isso segue por WhatsApp quando se escolhe só "Algarve"
+ALG = {
+    'en': 'Choose the town, the date and the number of passengers. The price appears at the end of the booking; if you only choose the Algarve, we reply on WhatsApp with your quote.',
+    'pt': 'Escolha a localidade, a data e o número de passageiros. O preço aparece no fim da reserva; se escolher só Algarve, respondemos por WhatsApp com o orçamento.',
+    'es': 'Elija la localidad, la fecha y el número de pasajeros. El precio aparece al final de la reserva; si elige solo Algarve, le respondemos por WhatsApp con el presupuesto.',
+    'fr': "Choisissez la localité, la date et le nombre de passagers. Le prix s'affiche à la fin de la réservation ; si vous choisissez seulement l'Algarve, nous répondons sur WhatsApp avec un devis.",
+}
 JOURNAL = journal.dest_lines()  # D12: ligação discreta para o guia, só em inglês
 
 
@@ -463,16 +478,19 @@ def dest_page(key, lang):
     nt = art.get('nt', n)
     ng = art.get('ng', {'pt': f'a {n}', 'es': f'a {n}', 'en': f'to {n}', 'fr': f'à {n}'}[lang])
     f = lambda s: s.format(n=n, nt=nt, ng=ng, t=d['time'], km=d['km'], combo=c['combo'])  # noqa: E731
+    far = key in FAR  # Espanha: nunca "passeio de um dia" (6 h só de ida até Madrid)
+    jr = [JOURNAL[key]] if lang == 'en' and key in JOURNAL else []
+    blocks = []
+    if key not in EXP:  # onde há experiência (Sintra, Cascais, Porto, Fátima), ela já conta o destino
+        blocks += [dict(type='split', h=f(l['about']), p=c['about']),
+                   dict(type='split', bg='bone', h=l['see'], ticks=c['see'], after=jr)]
     return dict(
-        title=f(l['title']), desc=f(l['desc']), crumb=n, h1=f(l['h1']), lead=c['lead'], img=d['img'], to=n,
+        title=f(l['title']), desc=f(FAR_DESC[lang] if far else l['desc']), crumb=n, h1=f(l['h1']), lead=c['lead'], img=d['img'], to=n,
         ctas=[('book', l['book']), ('tel', l['call'])],
-        blocks=[
-            dict(type='split', h=f(l['about']), p=c['about']),
-            dict(type='split', bg='bone', h=l['see'], ticks=c['see'], after=[JOURNAL[key]] if lang == 'en' and key in JOURNAL else []),
-            dict(type='split', h=l['opts'], ticks=[f(x) for x in l['o']]),
-            dict(type='split', bg='alt', h=l['facts'], rows=[(a, f(b)) for a, b in l['rows']], after=[l['note']],
-                 related=[x for x in DESTS if x != key]),
-            dict(type='cta', h=f(l['cta']), p=l['ctap'], ctas=[('book', l['book']), ('tel', l['call'])]),
+        blocks=blocks + [
+            dict(type='split', h=l['opts'], ticks=[f(x) for i, x in enumerate(l['o']) if not (far and i == 1)], after=jr if key in EXP else []),
+            dict(type='split', bg='alt', h=l['facts'], rows=[(a, f(b)) for a, b in l['rows']], after=[l['note']]),
+            dict(type='cta', h=f(l['cta']), p=ALG[lang] if key == 'd-algarve' else l['ctap'], ctas=[('book', l['book']), ('tel', l['call'])]),
         ])
 
 
@@ -575,11 +593,11 @@ PRIV = {
 <li><b>Marketing (only with your permission):</b> tools to measure our ads (Meta, Google). They are not switched on yet; we will update this policy before we switch them on.</li></ul>
 <p>We never use techniques to identify anonymous visitors (fingerprinting), we never store your IP address and we never sell data.</p>
 <h2>When you book a service</h2>
-<p>We process your name, contact details, flight details, pick-up and drop-off addresses, number of passengers and any notes you give us, to provide the service (performance of a contract) and to meet tax and accounting obligations. The necessary details are shared with the driver who carries out the service. If the booking comes from an agency or partner, we receive these details from them.</p>
+<p>We process your name, contact details, flight details, pick-up and drop-off addresses, number of passengers and any notes you give us, to provide the service (performance of a contract) and to meet tax and accounting obligations. The necessary details are shared with the chauffeur who carries out the service. If the booking comes from an agency or partner, we receive these details from them.</p>
 <p>If you ask for an invoice with your tax details, we also process the tax or VAT number, name or company, address and country you give us, only to issue the invoice (legal obligation). This is optional: you can book without it.</p>
 <p>We keep the data for as long as needed for the service and then for the period required by law for tax purposes.</p>
 <h2>Internal app (Despacho)</h2>
-<p>Our team and drivers use an internal app to organise services. Drivers\' location is recorded only when they update the status of a service, and is visible only to management. Agencies and partners never have access to location data.</p>
+<p>Our team and chauffeurs use an internal app to organise services. Chauffeurs\' location is recorded only when they update the status of a service, and is visible only to management. Agencies and partners never have access to location data.</p>
 <h2>Your rights</h2>
 <p>You can request access to, rectification, erasure, restriction or portability of your data, or object to its processing, by writing to <a href="mailto:{EMAIL}">{EMAIL}</a>. You can also lodge a complaint with the Portuguese data protection authority, CNPD (<a href="https://www.cnpd.pt" rel="noopener">www.cnpd.pt</a>).</p>''',
  'es': f'''<p>Última actualización: diciembre de 2026.</p>
@@ -620,8 +638,8 @@ PAGES['privacy'] = {
 SUP = {
  'pt': ('Suporte da app Despacho', 'Despacho é a app interna da equipa e dos motoristas da Dark Diamond Luxury.',
         f'<h2>Precisa de ajuda?</h2><p>Para problemas de acesso, palavra-passe ou funcionamento da app, contacte-nos:</p><p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a><br>Telefone: {PH}</p><p>O acesso à app é criado pela gerência. Se é motorista e ainda não tem acesso, fale com o escritório.</p>'),
- 'en': ('Despacho app support', 'Despacho is the internal app used by the Dark Diamond Luxury team and drivers.',
-        f'<h2>Need help?</h2><p>For sign-in, password or app issues, contact us:</p><p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a><br>Phone: {PH}</p><p>Access to the app is created by management. If you are a driver without access yet, please contact the office.</p>'),
+ 'en': ('Despacho app support', 'Despacho is the internal app used by the Dark Diamond Luxury team and chauffeurs.',
+        f'<h2>Need help?</h2><p>For sign-in, password or app issues, contact us:</p><p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a><br>Phone: {PH}</p><p>Access to the app is created by management. If you are a chauffeur without access yet, please contact the office.</p>'),
  'es': ('Soporte de la app Despacho', 'Despacho es la app interna del equipo y los chóferes de Dark Diamond Luxury.',
         f'<h2>¿Necesita ayuda?</h2><p>Para problemas de acceso, contraseña o funcionamiento de la app, contáctenos:</p><p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a><br>Teléfono: {PH}</p><p>El acceso a la app lo crea la gerencia. Si es chófer y aún no tiene acceso, hable con la oficina.</p>'),
 }
@@ -652,7 +670,7 @@ DL['fr'] = dict(
     o=["<b>Transfert aller simple ou aller-retour</b>, depuis l'aéroport, votre hôtel, le port de croisières ou toute adresse.", "<b>Excursion d'une journée</b> avec le chauffeur qui vous attend et vous conduit d'étape en étape.", '{combo}'],
     facts='Le trajet', rows=[("Depuis l'aéroport de Lisbonne", '≈ {km} km'), ('Durée', '≈ {t}'), ('Véhicule', FLEET['fr']), ('Prise en charge', 'Aéroport, hôtel, port de croisières ou toute adresse')],
     note='Temps indicatifs, pouvant varier.', others='Autres destinations', book='Réserver ce transfert', call='Appeler',
-    cta='Vous allez {ng} ?', ctap="Indiquez-nous la date, l'heure et le nombre de passagers. Nous répondons avec la confirmation et le prix.")
+    cta='Vous allez {ng} ?', ctap="Choisissez la date, l'heure et le nombre de passagers. Le prix s'affiche à la fin de la réservation.")
 
 ART.setdefault('d-algarve', {})['fr'] = {'nt': "l'Algarve", 'ng': 'en Algarve'}
 ART.setdefault('d-arrabida', {})['fr'] = {'nt': "l'Arrábida", 'ng': "à l'Arrábida"}
@@ -700,7 +718,7 @@ D['d-algarve']['fr'] = dict(
            "Un transfert privé est souvent plus simple qu'une correspondance ou une voiture de location, surtout pour les familles et les groupes chargés. Nous pouvons nous arrêter en chemin."],
     see=['Albufeira', 'Vilamoura', 'Lagos et Ponta da Piedade', 'Faro'], combo='Arrêt possible à Comporta ou à Évora en descendant.')
 D['d-porto']['fr'] = dict(
-    lead='De Lisbonne à Porto porte à porte, avec des arrêts où vous voulez. Une alternative confortable au train pour les familles et les groupes.',
+    lead='De Lisbonne à Porto porte à porte, avec des arrêts convenus à la réservation. Une alternative confortable au train pour les familles et les groupes.',
     about=["La Ribeira de Porto est classée au patrimoine mondial de l'UNESCO, et les caves de porto se trouvent juste en face, à Vila Nova de Gaia. En amont, le Douro est l'une des plus anciennes régions viticoles du monde.",
            'Le trajet dure environ trois heures. Beaucoup de voyageurs font étape à Coimbra, Aveiro ou Fátima.'],
     see=['La Ribeira et les quais du Douro', 'Les caves de porto à Gaia', 'La vallée du Douro', 'Coimbra et Aveiro en chemin'], combo='Arrêt possible à Coimbra, Aveiro ou Fátima en chemin.')
@@ -710,7 +728,7 @@ D['d-douro']['fr'] = dict(
            'Pinhão, avec sa gare aux azulejos, et Peso da Régua sont le cœur de la vallée ; les belvédères au-dessus du fleuve comptent parmi les plus beaux du Portugal. Avec un chauffeur, personne ne manque les dégustations.'],
     see=['Quintas et dégustations', 'Pinhão et sa gare aux azulejos', 'Les belvédères sur le fleuve', 'Peso da Régua et Lamego'], combo='À combiner avec Porto, à une heure et demie de la vallée.')
 D['d-madrid']['fr'] = dict(
-    lead="De Lisbonne à Madrid porte à porte, par l'Alentejo et l'Estrémadure. Sans enregistrement, sans limite de bagages, avec des arrêts où vous voulez.",
+    lead="De Lisbonne à Madrid porte à porte, par l'Alentejo et l'Estrémadure. Sans enregistrement, sans limite de bagages, avec des arrêts convenus à la réservation.",
     about=["Madrid est la capitale de l'Espagne. Les musées du Prado, Reina Sofía et Thyssen bordent le Paseo del Prado, classé avec le parc du Retiro au patrimoine mondial de l'UNESCO.",
            "Le trajet dure environ six heures. La route passe par Elvas, Badajoz et Mérida, dont le théâtre romain est l'un des mieux conservés d'Espagne : l'occasion d'une étape."],
     see=['Musée du Prado', 'Palais royal', 'Parc du Retiro', 'Gran Vía'], combo='Arrêt possible à Elvas, Mérida ou Trujillo en chemin.')
@@ -736,7 +754,7 @@ PAGES['airport']['fr'] = dict(
   ctas=[('book', 'Réserver un transfert'), ('tel', 'Appeler')],
   blocks=[
    dict(type='split', h='Comment ça marche ?', steps=[
-     ['Réservez', 'Envoyez-nous le numéro de vol, la destination et le nombre de passagers et de valises. Nous répondons avec la confirmation et le prix.'],
+     ['Réservez', "Choisissez la destination, la date, les passagers et les valises. Le prix s'affiche à la fin, et la réservation est confirmée par le paiement."],
      ['Nous suivons le vol', "Si le vol arrive en avance ou en retard, le chauffeur s'adapte à l'heure réelle d'atterrissage."],
      ['Accueil aux arrivées', 'Le chauffeur vous attend dans la zone des arrivées du Terminal 1 ou 2, avec une pancarte à votre nom.'],
      ['Directement à destination', 'Aide avec les bagages et trajet direct, sans arrêts partagés.']]),
@@ -750,8 +768,8 @@ PAGES['airport']['fr'] = dict(
      "Aussi pour les départs : prise en charge à l'hôtel à l'heure de votre choix.",
      'Des chauffeurs qui parlent français, anglais, espagnol et portugais.',
      'Disponible 24/7, à toute heure du vol.',
-     'Prix confirmé par écrit avant de réserver.'], related=list(DESTS)),
-   dict(type='cta', h='Vous atterrissez bientôt ?', p='Envoyez-nous le vol et la destination. Nous répondons avec la confirmation et le prix.', ctas=[('book', 'Réserver un transfert'), ('tel', 'Appeler')]),
+     'Le prix s\'affiche à la fin de la réservation, avant de payer.'], related=list(DESTS)),
+   dict(type='cta', h='Vous atterrissez bientôt ?', p="Choisissez la destination et l'heure d'atterrissage. Le prix s'affiche à la fin de la réservation.", ctas=[('book', 'Réserver un transfert'), ('tel', 'Appeler')]),
   ])
 
 PAGES['cruise']['fr'] = dict(
@@ -771,7 +789,7 @@ PAGES['cruise']['fr'] = dict(
      "Certains navires utilisent les terminaux d'Alcântara ou de Rocha Conde de Óbidos, plus à l'ouest. Donnez-nous le nom du navire et nous attendrons au bon endroit."]),
    dict(type='split', h="De retour à bord à l'heure", p=[
      "Pour les excursions à terre, nous planifions la journée à partir de l'heure de retour à bord, avec de la marge pour la circulation. Vous aurez le numéro du chauffeur et lui le vôtre."]),
-   dict(type='cta', h='Escale à Lisbonne ?', p='Indiquez-nous le navire, la date et vos envies. Nous répondons avec un plan et un prix.', ctas=[('book', 'Réserver un transfert'), ('tel', 'Appeler')]),
+   dict(type='cta', h='Escale à Lisbonne ?', p="Choisissez la destination et la date : le prix s'affiche à la fin de la réservation. Pour une excursion sur mesure, nous répondons sur WhatsApp avec un plan et un devis.", ctas=[('book', 'Réserver un transfert'), ('tel', 'Appeler')]),
   ])
 
 PAGES['agencies']['fr'] = dict(
@@ -876,7 +894,7 @@ PAGES['chauffeur']['fr'] = dict(
   desc="Chauffeur et voiture privés à votre disposition à Lisbonne et dans tout le pays, à l'heure ou à la journée. Réunions, shopping, tours et soirées.",
   crumb='Chauffeur à disposition', h1="Un chauffeur à votre disposition, à l'heure ou à la journée.", img='van',
   lead='Un chauffeur et une voiture rien que pour vous : réunions, shopping ou une journée sans regarder la montre.',
-  ctas=[('book', 'Réserver un chauffeur'), ('tel', 'Appeler')],
+  ctas=[('book', 'Demander un devis'), ('tel', 'Appeler')],
   blocks=[
    dict(type='split', h='Comment ça marche ?', steps=[
      ['Choisissez le jour et les heures', 'Date, heure de début, durée prévue et point de départ.'],
@@ -889,29 +907,29 @@ PAGES['chauffeur']['fr'] = dict(
    dict(type='split', h='Bon à savoir', ticks=[
      'Véhicule privé rien que pour vous et votre groupe.', 'Mercedes-Benz Classe S, Classe E et Classe V, Sprinter et minibus de 21 places.',
      'Des chauffeurs qui parlent français, anglais, espagnol et portugais.', 'Disponible 24/7.', 'Prix confirmé par écrit avant de réserver.']),
-   dict(type='cta', h="Besoin d'un chauffeur ?", p='Indiquez la date, les heures et le point de départ. Nous répondons avec la confirmation et le prix.', ctas=[('book', 'Réserver un chauffeur'), ('tel', 'Appeler')]),
+   dict(type='cta', h="Besoin d'un chauffeur ?", p='Indiquez la date, les heures et le point de départ. Nous répondons sur WhatsApp avec le devis.', ctas=[('book', 'Demander un devis'), ('tel', 'Appeler')]),
   ])
 
 PAGES['tours']['fr'] = dict(
   title='Tours privés au Portugal avec chauffeur · Dark Diamond Luxury',
-  desc="Excursions privées d'une journée au départ de Lisbonne : Sintra, Cascais, Fátima, Évora, le Douro et plus encore, avec un chauffeur rien que pour vous et des arrêts où vous voulez.",
+  desc="Excursions privées d'une journée au départ de Lisbonne : Sintra, Cascais, Fátima, Évora, le Douro et plus encore, avec un chauffeur rien que pour vous et des arrêts convenus à la réservation.",
   crumb='Tours privés', h1='Tours privés au Portugal, à votre rythme.', img='d-sintra',
-  lead='Sintra, Cascais, Fátima, Évora ou le Douro, avec un chauffeur rien que pour vous et des arrêts où vous voulez.',
+  lead='Sintra, Cascais, Fátima, Évora ou le Douro, avec un chauffeur rien que pour vous et des arrêts convenus à la réservation.',
   ctas=[('book', 'Réserver un tour'), ('tel', 'Appeler')],
   blocks=[
    dict(type='split', h='Comment ça marche ?', steps=[
      ['Choisissez la destination', 'Choisissez un lieu de la liste ou demandez une suggestion.'],
-     ['Confirmation par écrit', 'Horaires et prix confirmés par écrit.'],
+     ['Le prix à la fin', "Vous voyez le prix à la fin de la réservation, avant de payer. Pour un tour sur mesure, nous envoyons un devis sur WhatsApp."],
      ["Prise en charge à l'hôtel", "Le chauffeur vient vous chercher à l'heure et au lieu convenus."],
-     ['Des arrêts à votre mesure', 'Le temps passé à chaque étape dépend de vous, et la journée est planifiée en conséquence.']]),
+     ['Arrêts convenus à la réservation', 'Vous choisissez les étapes en réservant, et nous planifions la journée en conséquence.']]),
    dict(type='split', bg='bone', h='Tours les plus demandés', ticks=[
      'Sintra et le cap de Roca', "Cascais et la côte d'Estoril", 'Fátima, Nazaré et Óbidos', "Évora et l'Alentejo",
      'La vallée du Douro', "Comporta et le littoral de l'Alentejo", "L'Algarve"]),
    dict(type='split', h='Bon à savoir', ticks=[
      'Véhicule privé rien que pour votre groupe : pas de tours partagés.', "D'un passager aux groupes de 21.",
      "Sièges enfants sur demande : indiquez l'âge des enfants en réservant.",
-     'Des chauffeurs qui parlent français, anglais, espagnol et portugais.', 'Prix confirmé par écrit avant de réserver.'], related=list(DESTS)),
-   dict(type='cta', h='Vous préparez une excursion ?', p='Dites-nous où vous aimeriez aller et quand. Nous répondons avec un plan et un prix.', ctas=[('book', 'Réserver un tour'), ('tel', 'Appeler')]),
+     'Des chauffeurs qui parlent français, anglais, espagnol et portugais.', 'Le prix s\'affiche à la fin de la réservation, avant de payer.'], related=list(DESTS)),
+   dict(type='cta', h='Vous préparez une excursion ?', p='Choisissez un tour et voyez le prix à la fin de la réservation. Si vous avez une autre idée, nous répondons sur WhatsApp avec un plan et un devis.', ctas=[('book', 'Réserver un tour'), ('tel', 'Appeler')]),
   ])
 
 PAGES['events']['fr'] = dict(
@@ -919,7 +937,7 @@ PAGES['events']['fr'] = dict(
   desc="Transport avec chauffeur pour grands événements, événements d'entreprise comme le Web Summit, sport professionnel, golf et mariages au Portugal.",
   crumb='Événements et mariages', h1="Événements et mariages, un transport à l'heure.", img='events',
   lead="Des invités accueillis et conduits à l'heure, avec la coordination assurée par nous.",
-  subject='Transport pour événement / mariage', ctas=[('mail', 'Demander une proposition'), ('tel', 'Appeler')],
+  subject='Transport pour événement / mariage', ctas=[('book', 'Demander un devis'), ('tel', 'Appeler')],
   blocks=[
    dict(type='split', h='Les événements que nous accompagnons', ticks=[
      '<b>Grands événements.</b> Conférences et salons internationaux, comme le Web Summit.',
@@ -937,7 +955,7 @@ PAGES['events']['fr'] = dict(
      ['Proposition et prix', 'Envoyés par écrit, avec les véhicules et les horaires.'],
      ["Planification avec l'organisation", "Prises en charge, trajets et horaires définis à l'avance."],
      ['Le jour même', 'Coordination directe avec les chauffeurs, pour traiter tout changement immédiatement.']]),
-   dict(type='cta', h='Vous préparez un événement ?', p="Envoyez les dates, les lieux et le nombre d'invités. Nous répondons avec une proposition.", ctas=[('mail', 'Demander une proposition'), ('tel', 'Appeler')]),
+   dict(type='cta', h='Vous préparez un événement ?', p="Envoyez les dates, les lieux et le nombre d'invités. Nous répondons sur WhatsApp avec un devis.", ctas=[('book', 'Demander un devis'), ('tel', 'Appeler')]),
   ])
 
 PAGES['longdistance']['fr'] = dict(
@@ -952,13 +970,13 @@ PAGES['longdistance']['fr'] = dict(
      'Lisbonne – Marbella', 'France, sur demande'], related=['d-porto', 'd-douro', 'd-algarve', 'd-madrid', 'd-sevilla', 'd-marbella']),
    dict(type='split', bg='bone', h='Comment ça marche ?', steps=[
      ['Envoyez le trajet', 'Origine, destination, date, heure, nombre de passagers et de valises.'],
-     ['Confirmation par écrit', 'Prix et horaires confirmés par écrit avant de réserver.'],
+     ['Le prix à la fin', "Vous voyez le prix à la fin de la réservation, avant de payer. Pour les trajets hors liste, nous envoyons un devis sur WhatsApp."],
      ['Voyage porte à porte', "Véhicule privé, de l'adresse de prise en charge à la destination finale."],
      ['Arrêts convenus', "Des pauses en chemin, convenues à l'avance avec le chauffeur."]]),
    dict(type='split', h='Bon à savoir', ticks=[
      'Véhicule privé rien que pour vous et votre groupe.', 'Mercedes-Benz Classe S, Classe E et Classe V, Sprinter et minibus de 21 places.',
-     'Des chauffeurs qui parlent français, anglais, espagnol et portugais.', 'Disponible 24/7.', 'Prix confirmé par écrit avant de réserver.']),
-   dict(type='cta', h='Un long voyage en vue ?', p='Indiquez le trajet, la date et le nombre de passagers. Nous répondons avec la confirmation et le prix.', ctas=[('book', 'Réserver un transfert'), ('tel', 'Appeler')]),
+     'Des chauffeurs qui parlent français, anglais, espagnol et portugais.', 'Disponible 24/7.', 'Le prix s\'affiche à la fin de la réservation, avant de payer.']),
+   dict(type='cta', h='Un long voyage en vue ?', p="Choisissez le trajet, la date et le nombre de passagers. Le prix s'affiche à la fin de la réservation.", ctas=[('book', 'Réserver un transfert'), ('tel', 'Appeler')]),
   ])
 
 # PREÇOS (tabela fechada a 25/11/2026; valores em prices.py, textos em prices_page.py)

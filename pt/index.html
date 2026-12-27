@@ -326,10 +326,10 @@ footer .word em{background:linear-gradient(120deg,#A27A38,#F3DFA2 45%,#C69F5B 70
 .stmt{min-height:92svh}
 .stmt h2{font-size:clamp(2rem,.6rem + 7vw,2.7rem);max-width:none;overflow-wrap:normal}
 .stmt .lead{font-size:1.3rem}
-.stmt .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.stmt .nums div{min-width:0;max-width:none}
-.stmt .nums b{font-size:1.3rem;white-space:nowrap}
-.stmt .nums span{font-size:.86rem}
+.stmt .nums{display:grid;gap:14px}
+.stmt .nums div{min-width:0;max-width:none;display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr);gap:16px;align-items:baseline}
+.stmt .nums b{font-size:1.25rem;white-space:nowrap}
+.stmt .nums span{margin:0;font-size:.95rem}
 .dest,.services{min-height:min(100svh,900px)}
 .dest h2,.services h2{font-size:clamp(1.9rem,.6rem + 6vw,2.3rem);max-width:12ch}
 .dest .head,.services .head{align-items:flex-start;gap:14px}
@@ -514,6 +514,12 @@ footer{padding-bottom:96px}
 .xp-more{display:inline-block;margin-top:14px;color:var(--gold);font-size:.92rem}
 @media (max-width:860px){.xp-cards{grid-template-columns:1fr}.xp-img{aspect-ratio:16/10}}
 @media (prefers-reduced-motion:reduce){.xp-card,.xp-img img{transition:none}.xp-card:hover{transform:none}.xp-card:hover .xp-img img{transform:none}}
+/* 27/12: botões de língua com 44 px de altura no telemóvel (antes 27); cada um com a largura que o ecrã permite */
+@media (max-width:680px){
+.nav{gap:6px}.lang{padding:0;gap:0}.lang a{display:grid;place-items:center;min-width:40px;height:44px;padding:0 4px;font-size:.8rem}
+.nav .menu summary{width:44px;height:44px}}
+@media (max-width:420px){.lang a{min-width:37px}.nav{padding-inline:12px;gap:5px}}
+@media (max-width:374px){.brand .dk,.brand .dm{display:none}.lang a{min-width:42px}}
 </style>
 </head>
 <body>
@@ -522,7 +528,7 @@ footer{padding-bottom:96px}
   <symbol id="dd" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 9h20M9 3l3 18 3-18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" opacity=".7"/></symbol>
 </svg>
 
-<a class="btn float-cta" id="floatCta" href="#reservar"><span data-i18n="cta">Pedir orçamento</span></a>
+<a class="btn float-cta" id="floatCta" href="#reservar"><span data-i18n="cta">Reservar</span></a>
 <header class="nav" id="nav">
   <a class="brand" href="/pt/" aria-label="Dark Diamond Luxury"><img src="/assets/logo-96.webp" alt="" width="40" height="40"><span class="dk">Dark</span> <span class="dm">Diamond</span> <span class="lux">Luxury</span></a>
   <nav class="links" aria-label="Principal"><a href="#destinos">Destinos</a><a href="#servicos">Serviços</a><a href="#frota">Frota</a><a href="/pt/destinos-e-condicoes/">Condições</a><a href="#parceiros">Parceiros</a></nav>
@@ -603,7 +609,7 @@ footer{padding-bottom:96px}
         <div><b data-i18n="f1b">Até 21 lugares</b><span data-i18n="f1s">da Classe S ao minibus</span></div>
         <div><b data-i18n="f2b">Bagagem</b><span data-i18n="f2s">malas de porão incluídas</span></div>
       </div>
-      <a class="btn" href="#reservar" data-i18n="cta">Pedir orçamento</a>
+      <a class="btn" href="#reservar" data-i18n="cta">Reservar</a>
     </div>
   </section>
 
@@ -631,7 +637,7 @@ footer{padding-bottom:96px}
     <div class="wrap">
       <div>
         <h2 class="display" id="b-h" data-i18n="bh">Reserve em poucos toques.</h2>
-        <p class="lead" data-i18n="bp">Seis passos rápidos, quase sem escrever. Respondemos no WhatsApp com a confirmação e o preço.</p>
+        <p class="lead" data-i18n="bp">Seis passos rápidos, quase sem escrever. O preço e o pagamento aparecem no fim. Nos pedidos à medida, respondemos por WhatsApp.</p>
       </div>
       <form class="form" id="form" novalidate></form>
     </div>
@@ -657,9 +663,9 @@ footer{padding-bottom:96px}
   <div class="cols">
     <div><b>Contacto</b><span class="ph"><a href="tel:+351932666254">+351 932 666 254</a> · <a href="https://wa.me/351932666254">WhatsApp</a></span><span class="ph"><a href="tel:+351960033622">+351 960 033 622</a> · <a href="https://wa.me/351960033622">WhatsApp</a></span><a href="mailto:geral@darkdiamondluxury.pt">geral@darkdiamondluxury.pt</a>
       <p class="cov"><b>Cobertura</b>Portugal, Espanha e França</p></div>
-    <div><b>Serviços</b><a href="/pt/transfer-aeroporto-lisboa/">Transfer aeroporto</a><a href="/pt/motorista-disposicao-lisboa/">Motorista à disposição</a><a href="/pt/tours-privados-portugal/">Tours privados</a><a href="/pt/eventos-casamentos-transporte/">Eventos e casamentos</a><a href="/pt/transfers-longa-distancia/">Longa distância</a><a href="/pt/transfer-terminal-cruzeiros-lisboa/">Terminal de cruzeiros</a><a href="/pt/destinos-e-condicoes/">Preços</a>
+    <div><b>Serviços</b><a href="/pt/transfer-aeroporto-lisboa/">Transfer aeroporto</a><a href="/pt/motorista-disposicao-lisboa/">Motorista à disposição</a><a href="/pt/tours-privados-portugal/">Tours privados</a><a href="/pt/eventos-casamentos-transporte/">Eventos e casamentos</a><a href="/pt/transfers-longa-distancia/">Longa distância</a><a href="/pt/transfer-terminal-cruzeiros-lisboa/">Terminal de cruzeiros</a>
       <b class="sub">Destinos</b><span class="inline"><a href="/pt/lisboa-sintra/">Sintra</a> <a href="/pt/lisboa-cascais/">Cascais</a> <a href="/pt/lisboa-arrabida/">Arrábida</a> <a href="/pt/lisboa-obidos-nazare/">Óbidos e Nazaré</a> <a href="/pt/lisboa-comporta/">Comporta</a> <a href="/pt/lisboa-evora/">Évora</a> <a href="/pt/lisboa-fatima/">Fátima</a> <a href="/pt/lisboa-algarve/">Algarve</a> <a href="/pt/lisboa-porto/">Porto</a> <a href="/pt/lisboa-vale-do-douro/">Vale do Douro</a> <a href="/pt/lisboa-madrid/">Madrid</a> <a href="/pt/lisboa-sevilha/">Sevilha</a> <a href="/pt/lisboa-marbella/">Marbella</a></span></div>
-    <div><b>Informação</b><a href="/pt/agencias/">Agências e parceiros</a><a href="/pt/informacao-legal/">Informação legal</a><a href="/pt/termos/">Termos e condições</a><a href="/pt/privacidade/">Privacidade</a><a href="/pt/privacidade/#cookies" data-ddl-cookies>Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações</a><a href="/pt/suporte/">Suporte da app</a></div>
+    <div><b>Informação</b><a href="/pt/agencias/">Agências e parceiros</a><a href="/pt/informacao-legal/">Informação legal</a><a href="/pt/termos/">Termos e condições</a><a href="/pt/privacidade/">Privacidade</a><a href="/pt/privacidade/#cookies" data-ddl-cookies>Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações</a></div>
   </div>
   <p class="legalline">Dark Diamond Luxury é uma marca de Artur Danilo, Unipessoal Lda · NIPC 515565458 · Av. Vergílio Ferreira, Lote 764, 6.º Esq., 1950-339 Lisboa · Registo RNAAT n.º 682/2022</p>
   <details class="credits"><summary>Créditos das fotografias</summary>
@@ -705,7 +711,7 @@ const BK_URL = 'https://ccwzqtdxugutkgdupgxc.supabase.co/rest/v1/rpc/submit_book
 
 /* ---------- Textos (gerados por _build/build.py a partir de _build/home_i18n.py) ---------- */
 const lang = 'pt';
-const T = {}; T[lang] = {"nav_dest": "Destinos", "nav_svc": "Serviços", "nav_fleet": "Frota", "nav_ag": "Parceiros", "nav_prices": "Condições", "cta_short": "Reservar", "h1a": "O seu motorista,", "h1b": "à sua medida.", "sub": "Transfers, tours, eventos e motorista à disposição em Portugal, Espanha e França.", "cta": "Pedir orçamento", "pick_q": "Para onde o levam os seus sonhos?", "pick_cta": "Reservar este trajeto", "more_dest": "Mais destinos", "sending": "A enviar…", "date_err": "Data inválida. Escreva dd/mm/aaaa.", "send_err": "Não foi possível enviar agora. Pode escrever-nos pelo WhatsApp.", "date_ph": "dd/mm/aaaa", "q_to": "Destino", "q_to_ph": "Cidade, hotel ou morada", "q_date": "Data", "q_phone_ph": "Telefone / WhatsApp", "q_send": "Pedir orçamento", "q_svc": "Orçamento", "q_ok": "Pedido recebido. Respondemos em breve com o orçamento.", "qmsg": "Olá! Gostaria de um orçamento.\nDestino: {to}\nData: {date}\nContacto: {phone}", "sth": "Sem complicações.", "stp": "Planeamos o trajeto, acompanhamos o voo e cumprimos a hora combinada.", "fa_b": "24/7", "fa_s": "a qualquer hora do voo", "fb_b": "4 línguas", "fb_s": "português, inglês, espanhol e francês", "fc_b": "3 países", "fc_s": "Portugal, Espanha e França", "dh": "Para onde vamos?", "dp": "Tempo aproximado de viagem a partir do aeroporto de Lisboa. Escolha um destino para reservar.", "onreq": "Sob consulta", "dnote": "Tempos indicativos, que podem variar. Levamo-lo a qualquer destino em Portugal, Espanha e França.", "swipe": "Deslize para ver mais destinos", "go": "Reservar este destino", "more": "Saber mais", "svch": "Ao seu ritmo.", "svcp": "Escolha o serviço que procura.", "v1h": "Aeroporto", "v1p": "Acompanhamos o voo e esperamos por si nas chegadas. Também o deixamos nas partidas.", "v2h": "À disposição", "v2p": "Um motorista e um carro só para si, à hora ou ao dia: reuniões, compras ou um dia sem olhar para o relógio.", "v3h": "Tours privados", "v3p": "Sintra, Cascais, Fátima, Évora ou o Douro, ao seu ritmo e com paragens onde quiser.", "v4h": "Eventos e casamentos", "v4p": "Convidados recebidos e levados a horas, com a coordenação feita por nós.", "v5h": "Longa distância", "v5p": "Porto, Algarve, Espanha e França, de porta a porta.", "v6h": "Cruzeiros", "v6p": "Recebemos no cais e levamos ao hotel, ao aeroporto ou a um passeio, sempre com o horário do navio em conta.", "vh": "Uma sala de estar sobre rodas.", "vp": "A Mercedes-Benz Classe V é o centro da nossa frota: espaço para o grupo e para as malas, bancos frente a frente e um interior pensado para relaxar.", "f1b": "Até 21 lugares", "f1s": "da Classe S ao minibus", "f2b": "Bagagem", "f2s": "malas de porão incluídas", "bh": "Reserve em poucos toques.", "bp": "Seis passos rápidos, quase sem escrever. Respondemos no WhatsApp com a confirmação e o preço.", "l_svc": "Serviço", "l_to": "Destino", "ph_to": "Hotel, morada ou cidade", "l_dir": "Sentido", "l_from": "Recolha", "ph_from": "Aeroporto de Lisboa", "l_bags": "Malas de porão", "l_cabin": "Bagagem de mão", "l_notes": "Notas (opcional)", "ph_notes": "Cadeira de criança, paragem pelo caminho, pedidos especiais…", "dirs": ["Do aeroporto", "Para o aeroporto", "Outro trajeto"], "airport": "Aeroporto de Lisboa", "l_date": "Data", "l_time": "Hora", "l_pax": "Passageiros", "l_flight": "Voo (opcional)", "l_name": "Nome", "l_phone": "Telefone / WhatsApp", "l_email": "Email (opcional)", "need_phone": "Indique um telefone para lhe respondermos.", "sent_ok": "Pedido recebido. Respondemos em breve com a confirmação e o preço.", "send": "Pedir orçamento", "hint": "Recebemos o pedido e abrimos o WhatsApp com a mensagem pronta, se quiser falar connosco já. Usamos os seus dados só para responder ao pedido.", "nowa": "O número de WhatsApp ainda não está definido neste site. Contacte-nos pelo telefone ou email no fundo da página.", "pbh": "Quer trabalhar connosco?", "pbp": "Trabalhamos com agências, operadores e linhas de cruzeiro em Portugal, Espanha e França. Veja como trabalhamos e peça as nossas condições.", "pbc": "Ser nosso parceiro", "top": "Voltar ao início", "svcs": ["Aeroporto", "À disposição", "Tour", "Evento", "Longa distância", "Cruzeiro"], "from": "desde o aeroporto", "dest_label": "Destinos"};
+const T = {}; T[lang] = {"nav_dest": "Destinos", "nav_svc": "Serviços", "nav_fleet": "Frota", "nav_ag": "Parceiros", "nav_prices": "Condições", "cta_short": "Reservar", "h1a": "O seu motorista,", "h1b": "à sua medida.", "sub": "Transfers, tours, eventos e motorista à disposição em Portugal, Espanha e França.", "cta": "Reservar", "pick_q": "Para onde o levam os seus sonhos?", "pick_cta": "Reservar este trajeto", "more_dest": "Mais destinos", "sending": "A enviar…", "date_err": "Data inválida. Escreva dd/mm/aaaa.", "send_err": "Não foi possível enviar agora. Pode escrever-nos pelo WhatsApp.", "date_ph": "dd/mm/aaaa", "q_to": "Destino", "q_to_ph": "Cidade, hotel ou morada", "q_date": "Data", "q_phone_ph": "Telefone / WhatsApp", "q_send": "Pedir orçamento", "q_svc": "Orçamento", "q_ok": "Pedido recebido. Respondemos em breve com o orçamento.", "qmsg": "Olá! Gostaria de um orçamento.\nDestino: {to}\nData: {date}\nContacto: {phone}", "sth": "Sem complicações.", "stp": "Planeamos o trajeto, acompanhamos o voo e cumprimos a hora combinada.", "fa_b": "24/7", "fa_s": "a qualquer hora do voo", "fb_b": "4 línguas", "fb_s": "português, inglês, espanhol e francês", "fc_b": "3 países", "fc_s": "Portugal, Espanha e França", "dh": "Para onde vamos?", "dp": "Tempo aproximado de viagem a partir do aeroporto de Lisboa. Escolha um destino para reservar.", "onreq": "Sob consulta", "dnote": "Tempos indicativos, que podem variar. Levamo-lo a qualquer destino em Portugal, Espanha e França.", "swipe": "Deslize para ver mais destinos", "go": "Reservar este destino", "more": "Saber mais", "svch": "Ao seu ritmo.", "svcp": "Escolha o serviço que procura.", "v1h": "Aeroporto", "v1p": "Acompanhamos o voo e esperamos por si nas chegadas. Também o deixamos nas partidas.", "v2h": "À disposição", "v2p": "Um motorista e um carro só para si, à hora ou ao dia: reuniões, compras ou um dia sem olhar para o relógio.", "v3h": "Tours privados", "v3p": "Sintra, Cascais, Fátima, Évora ou o Douro, ao seu ritmo e com paragens combinadas na reserva.", "v4h": "Eventos e casamentos", "v4p": "Convidados recebidos e levados a horas, com a coordenação feita por nós.", "v5h": "Longa distância", "v5p": "Porto, Algarve, Espanha e França, de porta a porta.", "v6h": "Cruzeiros", "v6p": "Recebemos no cais e levamos ao hotel, ao aeroporto ou a um passeio, sempre com o horário do navio em conta.", "vh": "Uma sala de estar sobre rodas.", "vp": "A Mercedes-Benz Classe V é o centro da nossa frota: espaço para o grupo e para as malas, bancos frente a frente e um interior pensado para relaxar.", "f1b": "Até 21 lugares", "f1s": "da Classe S ao minibus", "f2b": "Bagagem", "f2s": "malas de porão incluídas", "bh": "Reserve em poucos toques.", "bp": "Seis passos rápidos, quase sem escrever. O preço e o pagamento aparecem no fim. Nos pedidos à medida, respondemos por WhatsApp.", "l_svc": "Serviço", "l_to": "Destino", "ph_to": "Hotel, morada ou cidade", "l_dir": "Sentido", "l_from": "Recolha", "ph_from": "Aeroporto de Lisboa", "l_bags": "Malas de porão", "l_cabin": "Bagagem de mão", "l_notes": "Notas (opcional)", "ph_notes": "Cadeira de criança, paragem pelo caminho, pedidos especiais…", "dirs": ["Do aeroporto", "Para o aeroporto", "Outro trajeto"], "airport": "Aeroporto de Lisboa", "l_date": "Data", "l_time": "Hora", "l_pax": "Passageiros", "l_flight": "Voo (opcional)", "l_name": "Nome", "l_phone": "Telefone / WhatsApp", "l_email": "Email (opcional)", "need_phone": "Indique um telefone para lhe respondermos.", "sent_ok": "Pedido recebido. Respondemos em breve com a confirmação e o preço.", "send": "Pedir orçamento", "hint": "Recebemos o pedido e abrimos o WhatsApp com a mensagem pronta, se quiser falar connosco já. Usamos os seus dados só para responder ao pedido.", "nowa": "O número de WhatsApp ainda não está definido neste site. Contacte-nos pelo telefone ou email no fundo da página.", "pbh": "Quer trabalhar connosco?", "pbp": "Trabalhamos com agências, operadores e linhas de cruzeiro em Portugal, Espanha e França. Veja como trabalhamos e peça as nossas condições.", "pbc": "Ser nosso parceiro", "top": "Voltar ao início", "svcs": ["Aeroporto", "À disposição", "Tour", "Evento", "Longa distância", "Cruzeiro"], "from": "desde o aeroporto", "dest_label": "Destinos"};
 const MSGT = {"tpl": "Olá! Gostaria de reservar.\nServiço: {svc}\nRecolha: {from}\nDestino: {to}\nData: {date} {time}\nPassageiros: {pax}\nMalas: {bags} de porão, {cabin} de mão{flight}\nNome: {name}{notes}", "flight": "\nVoo: ", "notes": "\nNotas: "};
 T[lang].msg = d => MSGT.tpl.replace(/\{(\w+)\}/g, (_, k) => k==='flight' ? (d.flight ? MSGT.flight + d.flight : '') : k==='notes' ? (d.notes ? MSGT.notes + d.notes : '') : (d[k] ?? ''));
 const PLACES = [["Baixa · Chiado", "20 min"], ["Cascais", "35 min"], ["Sintra", "35 min"], ["Arrábida", "45 min"], ["Óbidos e Nazaré", "1h"], ["Comporta", "1h15"], ["Évora", "1h30"], ["Fátima", "1h30"], ["Algarve", "2h45"], ["Porto", "3h"], ["Vale do Douro", "3h30"], ["Madrid", "6h"], ["Sevilha", "4h"], ["Marbella", "5h30"]];
@@ -737,8 +743,6 @@ function setDest(i,center){
   tr.querySelectorAll('.place').forEach((b,k)=>b.setAttribute('aria-current',k===i));
   document.querySelectorAll('#destBg img').forEach(im=>im.classList.toggle('on',+im.dataset.i===i));
   document.getElementById('selTm').innerHTML = m?`<b>≈ ${m}</b> ${t.from}`:`<b>${t.onreq}</b>`;
-  /* topo: destino escrito -> abre a reserva em passos */
-document.getElementById('quote').addEventListener('submit', e=>{ e.preventDefault(); const v=document.getElementById('qTo').value.trim(); spStart(v?{to:v}:{}); });
 document.getElementById('selGo').textContent = t.go;
   if(center){ lockUntil=Date.now()+800; const b=tr.children[i]; tr.scrollTo({left:b.offsetLeft+b.offsetWidth/2-tr.clientWidth/2}); }
 }
@@ -773,6 +777,8 @@ document.getElementById('pickChips').addEventListener('click', e=>{
   spStart({to:PLACES[pickI][0]});
 });
 document.getElementById('qTo').addEventListener('input', renderPick);
+/* topo: destino escrito -> abre a reserva em passos */
+document.getElementById('quote').addEventListener('submit', e=>{ e.preventDefault(); const v=document.getElementById('qTo').value.trim(); spStart(v?{to:v}:{}); });
 
 /* estado 'a enviar': bloqueia o botão enquanto o pedido segue, para não haver pedidos duplicados */
 function setBusy(btn,on,label){ btn.disabled=on; btn.setAttribute('aria-busy',on?'true':'false'); if(label) btn.textContent=label; }
@@ -795,7 +801,7 @@ const SP_TXT = {
   h4:'Quantos viajam?',l4:'Assim escolhemos a viatura certa para o grupo e para as malas.',pax:'Passageiros',bags:'Malas de porão',bagsSub:'as grandes',cabin:'Bagagem de mão',cabinSub:'mochilas e malas pequenas',
   carT:'Viatura',carAuto:'Sugerida para o seu grupo',cars:[['E','Classe E','Executivo, até 3 passageiros'],['V','Classe V','Até 6 passageiros e malas'],['T','Vito','Até 8 passageiros'],['S','Classe S','Topo de gama, até 3 passageiros'],['P','Sprinter','Grupos até 15 passageiros'],['M','Minibus','Grupos até 21 passageiros']],
   extrasT:'Precisa de algo mais? (opcional)',extras:['Cadeira de criança','Assento elevatório','Paragem pelo caminho','Saco de golfe','Ski ou bicicleta','Carrinho de bebé','Cadeira de rodas','Animal de estimação','Água e carregadores'],
-  priv:'Guardamos o seu contacto só para o podermos ajudar a concluir a reserva.',h5:'Como o contactamos?',l5:'Respondemos no WhatsApp com a confirmação e o preço.',name:'Nome',namePh:'O seu nome',phone:'Telefone / WhatsApp',cc:'Indicativo do país',
+  priv:'Guardamos o seu contacto só para o podermos ajudar a concluir a reserva.',h5:'Como o contactamos?',l5:'O preço aparece no passo seguinte. Nos pedidos à medida, respondemos por WhatsApp.',name:'Nome',namePh:'O seu nome',phone:'Telefone / WhatsApp',cc:'Indicativo do país',
   flight:'Número do voo (opcional): com ele acompanhamos atrasos',moreBtn:'Adicionar email ou outro pedido',email:'Email (opcional)',notes:'Outro pedido (opcional)',notesPh:'Algo que não esteja nas opções',
   h6:'Está tudo certo?',l6:'Confirme o pedido. Pode alterar qualquer ponto antes de enviar.',edit:'Alterar',
   r:{car:'Viatura',svc:'Serviço',dest:'Destino',pick:'Recolha',start:'Início',when:'Quando',land:'Aterragem',pax:'Passageiros e malas',extras:'Extras',contact:'Contacto',flight:'Voo',email:'Email',notes:'Outro pedido'},
@@ -815,7 +821,7 @@ const SP_TXT = {
   h4:'How many are travelling?',l4:'So we choose the right car for the group and the luggage.',pax:'Passengers',bags:'Checked bags',bagsSub:'the large ones',cabin:'Hand luggage',cabinSub:'backpacks and small cases',
   carT:'Vehicle',carAuto:'Suggested for your group',cars:[['E','E-Class','Executive, up to 3 passengers'],['V','V-Class','Up to 6 passengers and luggage'],['T','Vito','Up to 8 passengers'],['S','S-Class','Flagship, up to 3 passengers'],['P','Sprinter','Groups of up to 15'],['M','Minibus','Groups of up to 21']],
   extrasT:'Anything else? (optional)',extras:['Child seat','Booster seat','Stop on the way','Golf bag','Ski or bike','Pushchair','Wheelchair','Pet','Water and chargers'],
-  priv:'We keep your contact details only to help you complete your booking.',h5:'How do we reach you?',l5:'We reply on WhatsApp with the confirmation and the price.',name:'Name',namePh:'Your name',phone:'Phone / WhatsApp',cc:'Country code',
+  priv:'We keep your contact details only to help you complete your booking.',h5:'How do we reach you?',l5:'The price appears in the next step. For tailor-made requests, we reply on WhatsApp.',name:'Name',namePh:'Your name',phone:'Phone / WhatsApp',cc:'Country code',
   flight:'Flight number (optional): it lets us track delays',moreBtn:'Add email or another request',email:'Email (optional)',notes:'Other request (optional)',notesPh:'Anything not in the options',
   h6:'Is everything right?',l6:'Confirm your request. You can change anything before sending.',edit:'Change',
   r:{car:'Vehicle',svc:'Service',dest:'Destination',pick:'Pick-up',start:'Start',when:'When',land:'Landing',pax:'Passengers and luggage',extras:'Extras',contact:'Contact',flight:'Flight',email:'Email',notes:'Other request'},
@@ -835,7 +841,7 @@ const SP_TXT = {
   h4:'¿Cuántos viajan?',l4:'Así elegimos el vehículo adecuado para el grupo y el equipaje.',pax:'Pasajeros',bags:'Maletas facturadas',bagsSub:'las grandes',cabin:'Equipaje de mano',cabinSub:'mochilas y maletas pequeñas',
   carT:'Vehículo',carAuto:'Sugerido para su grupo',cars:[['E','Clase E','Ejecutivo, hasta 3 pasajeros'],['V','Clase V','Hasta 6 pasajeros y equipaje'],['T','Vito','Hasta 8 pasajeros'],['S','Clase S','Gama alta, hasta 3 pasajeros'],['P','Sprinter','Grupos de hasta 15'],['M','Minibús','Grupos de hasta 21']],
   extrasT:'¿Necesita algo más? (opcional)',extras:['Silla infantil','Elevador','Parada en el camino','Bolsa de golf','Esquí o bicicleta','Cochecito','Silla de ruedas','Mascota','Agua y cargadores'],
-  priv:'Guardamos su contacto solo para poder ayudarle a completar la reserva.',h5:'¿Cómo le contactamos?',l5:'Respondemos por WhatsApp con la confirmación y el precio.',name:'Nombre',namePh:'Su nombre',phone:'Teléfono / WhatsApp',cc:'Prefijo del país',
+  priv:'Guardamos su contacto solo para poder ayudarle a completar la reserva.',h5:'¿Cómo le contactamos?',l5:'El precio aparece en el paso siguiente. En las solicitudes a medida, respondemos por WhatsApp.',name:'Nombre',namePh:'Su nombre',phone:'Teléfono / WhatsApp',cc:'Prefijo del país',
   flight:'Número de vuelo (opcional): así seguimos los retrasos',moreBtn:'Añadir email u otra petición',email:'Email (opcional)',notes:'Otra petición (opcional)',notesPh:'Algo que no esté en las opciones',
   h6:'¿Está todo bien?',l6:'Confirme la solicitud. Puede cambiar cualquier punto antes de enviar.',edit:'Cambiar',
   r:{car:'Vehículo',svc:'Servicio',dest:'Destino',pick:'Recogida',start:'Inicio',when:'Cuándo',land:'Aterrizaje',pax:'Pasajeros y equipaje',extras:'Extras',contact:'Contacto',flight:'Vuelo',email:'Email',notes:'Otra petición'},
@@ -855,7 +861,7 @@ const SP_TXT = {
   h4:'Combien de voyageurs ?',l4:'Pour choisir le bon véhicule pour le groupe et les bagages.',pax:'Passagers',bags:'Valises en soute',bagsSub:'les grandes',cabin:'Bagages à main',cabinSub:'sacs à dos et petites valises',
   carT:'Véhicule',carAuto:'Suggéré pour votre groupe',cars:[['E','Classe E',"Exécutif, jusqu'à 3 passagers"],['V','Classe V',"Jusqu'à 6 passagers et bagages"],['T','Vito',"Jusqu'à 8 passagers"],['S','Classe S',"Haut de gamme, jusqu'à 3 passagers"],['P','Sprinter',"Groupes jusqu'à 15"],['M','Minibus',"Groupes jusqu'à 21"]],
   extrasT:"Besoin d'autre chose ? (facultatif)",extras:['Siège enfant','Rehausseur','Arrêt en chemin','Sac de golf','Ski ou vélo','Poussette','Fauteuil roulant','Animal de compagnie','Eau et chargeurs'],
-  priv:'Nous conservons vos coordonnées uniquement pour vous aider à finaliser votre réservation.',h5:'Comment vous joindre ?',l5:'Nous répondons sur WhatsApp avec la confirmation et le prix.',name:'Nom',namePh:'Votre nom',phone:'Téléphone / WhatsApp',cc:'Indicatif du pays',
+  priv:'Nous conservons vos coordonnées uniquement pour vous aider à finaliser votre réservation.',h5:'Comment vous joindre ?',l5:"Le prix s'affiche à l'étape suivante. Pour les demandes sur mesure, nous répondons sur WhatsApp.",name:'Nom',namePh:'Votre nom',phone:'Téléphone / WhatsApp',cc:'Indicatif du pays',
   flight:'Numéro de vol (facultatif) : il nous permet de suivre les retards',moreBtn:'Ajouter un email ou une autre demande',email:'Email (facultatif)',notes:'Autre demande (facultatif)',notesPh:'Ce qui ne figure pas dans les options',
   h6:'Tout est bon ?',l6:"Confirmez votre demande. Vous pouvez tout modifier avant l'envoi.",edit:'Modifier',
   r:{car:'Véhicule',svc:'Service',dest:'Destination',pick:'Prise en charge',start:'Départ',when:'Quand',land:'Atterrissage',pax:'Passagers et bagages',extras:'Extras',contact:'Contact',flight:'Vol',email:'Email',notes:'Autre demande'},
@@ -1346,13 +1352,16 @@ document.getElementById('svcGo').addEventListener('click',()=>{
   spStart({svc:svcI, dir:0});
 });
 
-/* botão flutuante de reserva: aparece depois do topo e esconde-se na reserva */
+/* botão fixo de reserva: só aparece depois do topo e enquanto não tapa (nem fica a menos de 24 px de) outra ligação, botão ou campo */
 (()=>{
-  const f=document.getElementById('floatCta'), seen=new Map(), hero=document.querySelector('.hero');
-  const io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));
-    const busy=[...seen].some(([el,v])=>v && el!==hero);
-    f.classList.toggle('on', !seen.get(hero) && !busy);},{threshold:0});
-  io.observe(hero); ['form','parceiros','servicos','frota'].forEach(id=>io.observe(document.getElementById(id)));
+  const f=document.getElementById('floatCta'), hero=document.querySelector('.hero'), G=24; let raf=0;
+  const free=()=>{ const h=f.offsetHeight||54, cs=getComputedStyle(f), b=innerHeight-(parseFloat(cs.bottom)||14), r=f.getBoundingClientRect(), t=b-h-G, l=r.left-G, rr=r.right+G;
+    return ![...document.querySelectorAll('main a,main button,main input,main select,main textarea,footer a,footer button,footer summary')].some(el=>{
+      const x=el.getBoundingClientRect(); return x.width>1&&x.height>1&&x.bottom>t&&x.top<innerHeight&&x.right>l&&x.left<rr; }); };
+  const form=document.getElementById('form'); const inForm=()=>{ const x=form.getBoundingClientRect(); return x.top<innerHeight&&x.bottom>0; };
+  const upd=()=>{ raf=0; f.classList.toggle('on', hero.getBoundingClientRect().bottom<innerHeight*.25 && !inForm() && free()); };
+  const ask=()=>{ if(!raf) raf=requestAnimationFrame(upd); };
+  addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); addEventListener('load',ask); ask();
 })();
 document.querySelectorAll('[data-svc]').forEach(a=>a.addEventListener('click',()=>{
   sp.svc=+a.dataset.svc; spSave(); spGo(sp.to.trim()?3:2);
@@ -1425,6 +1434,8 @@ document.addEventListener('toggle',function(e){var d=e.target;if(d.matches&&d.ma
 </script><style>
 .ck,.fq{position:fixed;z-index:90;left:16px;right:16px;bottom:16px;max-width:520px;background:#141311;color:#EEEADF;border-radius:16px;
  box-shadow:0 18px 48px rgba(0,0,0,.45);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;padding:20px 20px 18px}
+/* o aviso fica em cima, por baixo do menu: em baixo tapava o campo do destino e o botão (27/12). z-index abaixo do menu, para o menu abrir por cima */
+.ck{z-index:45;top:calc(80px + env(safe-area-inset-top));bottom:auto;left:auto;width:min(440px,calc(100vw - 32px));max-height:calc(100svh - 96px);overflow:auto}
 .ck[hidden],.fq[hidden],.ck [hidden]{display:none!important}
 .ck h2,.fq h2{font-family:inherit;font-weight:600;font-size:17px;line-height:1.35;margin:0 0 6px;color:#EEEADF;letter-spacing:0;text-transform:none}
 .ck p{margin:0;color:#CFC9BB;font-size:14px}
@@ -1451,8 +1462,10 @@ document.addEventListener('toggle',function(e){var d=e.target;if(d.matches&&d.ma
 .fq-r button{text-align:left;font-family:inherit;font-size:15px;line-height:1.35;color:#EEEADF;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:46px}
 .fq-r button:hover{background:rgba(201,162,94,.16);border-color:#C9A25E}
 .fq p{margin:6px 0 0;color:#CFC9BB}.fq p a{color:#E3C68C}
-@media (max-width:600px){.ck,.fq{left:10px;right:10px;bottom:10px;max-width:none;padding:18px 16px 16px}.fq{left:10px}}
-@media (prefers-reduced-motion:no-preference){.ck,.fq{animation:ckIn .45s cubic-bezier(.23,1,.32,1) both}
+@media (max-width:600px){.fq{left:10px;right:10px;bottom:10px;max-width:none;padding:18px 16px 16px}
+ .ck{left:10px;right:10px;top:calc(70px + env(safe-area-inset-top));width:auto;max-width:none;padding:14px 16px 8px;max-height:calc(100svh - 82px)}
+ .ck h2{font-size:16px;margin-bottom:4px}.ck p{font-size:13.5px;line-height:1.42}.ck-b{margin-top:12px}.ck-b button{min-height:44px}.ck-more{margin:2px auto 0;min-height:40px}}
+@media (prefers-reduced-motion:no-preference){.ck,.fq{animation:ckIn .45s cubic-bezier(.23,1,.32,1) both}.ck{animation-name:ckDown}@keyframes ckDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
  @keyframes ckIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
 </style><script>
 (function(){

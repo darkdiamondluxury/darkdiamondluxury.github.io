@@ -17,7 +17,7 @@ EN = {
     'ok': 'Thank you. We have received your request.',
     'h': 'Let\'s work together.',
     'p': 'Tell us who you are and what you need. We reply with a rate sheet for your business.',
-    'type_q': 'Your business', 'types': ['Travel agency', 'Tour operator or DMC', 'Hotel or rental', 'Cruise line', 'Company', 'Transport company or driver', 'Other'],
+    'type_q': 'Your business', 'types': ['Travel agency', 'Tour operator or DMC', 'Hotel or rental', 'Cruise line', 'Company', 'Transport company or chauffeur', 'Other'],
     'vol_q': 'Services per month, roughly', 'vols': ['Up to 10', '10 to 50', 'More than 50', 'Not sure yet'],
     'svc_q': 'What you need', 'svcs': ['Airport', 'Cruises', 'Chauffeur at disposal', 'Tours', 'Events', 'Long distance'],
     'name': 'Your name', 'company': 'Company', 'contact': 'Email or phone',

@@ -55,6 +55,8 @@ TXT = {
 CSS = """<style>
 .ck,.fq{position:fixed;z-index:90;left:16px;right:16px;bottom:16px;max-width:520px;background:#141311;color:#EEEADF;border-radius:16px;
  box-shadow:0 18px 48px rgba(0,0,0,.45);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;padding:20px 20px 18px}
+/* o aviso fica em cima, por baixo do menu: em baixo tapava o campo do destino e o botão (27/12). z-index abaixo do menu, para o menu abrir por cima */
+.ck{z-index:45;top:calc(80px + env(safe-area-inset-top));bottom:auto;left:auto;width:min(440px,calc(100vw - 32px));max-height:calc(100svh - 96px);overflow:auto}
 .ck[hidden],.fq[hidden],.ck [hidden]{display:none!important}
 .ck h2,.fq h2{font-family:inherit;font-weight:600;font-size:17px;line-height:1.35;margin:0 0 6px;color:#EEEADF;letter-spacing:0;text-transform:none}
 .ck p{margin:0;color:#CFC9BB;font-size:14px}
@@ -81,8 +83,10 @@ CSS = """<style>
 .fq-r button{text-align:left;font-family:inherit;font-size:15px;line-height:1.35;color:#EEEADF;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:46px}
 .fq-r button:hover{background:rgba(201,162,94,.16);border-color:#C9A25E}
 .fq p{margin:6px 0 0;color:#CFC9BB}.fq p a{color:#E3C68C}
-@media (max-width:600px){.ck,.fq{left:10px;right:10px;bottom:10px;max-width:none;padding:18px 16px 16px}.fq{left:10px}}
-@media (prefers-reduced-motion:no-preference){.ck,.fq{animation:ckIn .45s cubic-bezier(.23,1,.32,1) both}
+@media (max-width:600px){.fq{left:10px;right:10px;bottom:10px;max-width:none;padding:18px 16px 16px}
+ .ck{left:10px;right:10px;top:calc(70px + env(safe-area-inset-top));width:auto;max-width:none;padding:14px 16px 8px;max-height:calc(100svh - 82px)}
+ .ck h2{font-size:16px;margin-bottom:4px}.ck p{font-size:13.5px;line-height:1.42}.ck-b{margin-top:12px}.ck-b button{min-height:44px}.ck-more{margin:2px auto 0;min-height:40px}}
+@media (prefers-reduced-motion:no-preference){.ck,.fq{animation:ckIn .45s cubic-bezier(.23,1,.32,1) both}.ck{animation-name:ckDown}@keyframes ckDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
  @keyframes ckIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
 </style>"""
 

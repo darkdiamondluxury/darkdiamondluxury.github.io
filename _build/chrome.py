@@ -13,22 +13,22 @@ E = html.escape
 
 L = {
  'pt': dict(nav_label='Principal', menu='Menu', lang_label='Língua', contact='Contacto', company='Empresa', info='Informação', services='Serviços',
-            airport='Transfer aeroporto', cruise='Terminal de cruzeiros', chauffeur='Motorista à disposição', tours='Tours privados', events='Eventos e casamentos', longd='Longa distância', prices='Preços', agencies='Agências e parceiros', dests='Destinos',
+            airport='Transfer aeroporto', cruise='Terminal de cruzeiros', chauffeur='Motorista à disposição', tours='Tours privados', events='Eventos e casamentos', longd='Longa distância', agencies='Agências e parceiros', dests='Destinos',
             privacy='Privacidade', legal='Informação legal', support='Suporte da app', complaints='Livro de Reclamações',
             top='Voltar ao início', book='Reservar', rnaat='Registo RNAAT n.º', nipc='NIPC', brand_of='é uma marca de',
             terms='Termos e condições', credits_btn='Créditos das fotografias', credits='Fotografias ilustrativas, Unsplash License:', home='Início', coverage='Cobertura'),
  'en': dict(nav_label='Main', menu='Menu', lang_label='Language', contact='Contact', company='Company', info='Information', services='Services',
-            airport='Airport transfer', cruise='Cruise terminal', chauffeur='Chauffeur at disposal', tours='Private tours', events='Events and weddings', longd='Long distance', prices='Prices', agencies='Agencies and partners', dests='Destinations',
+            airport='Airport transfer', cruise='Cruise terminal', chauffeur='Chauffeur at disposal', tours='Private tours', events='Events and weddings', longd='Long distance', agencies='Agencies and partners', dests='Destinations',
             privacy='Privacy', legal='Legal information', support='App support', complaints='Complaints Book (Livro de Reclamações)',
             top='Back to top', book='Book', rnaat='RNAAT registration no.', nipc='VAT no. (NIPC)', brand_of='is a brand of',
             terms='Terms and conditions', credits_btn='Photo credits', credits='Illustrative photographs, Unsplash License:', home='Home', coverage='Coverage'),
  'fr': dict(nav_label='Principal', menu='Menu', lang_label='Langue', contact='Contact', company='Entreprise', info='Informations', services='Services',
-            airport='Transfert aéroport', cruise='Terminal de croisières', chauffeur='Chauffeur à disposition', tours='Tours privés', events='Événements et mariages', longd='Longue distance', prices='Tarifs', agencies='Agences et partenaires', dests='Destinations',
+            airport='Transfert aéroport', cruise='Terminal de croisières', chauffeur='Chauffeur à disposition', tours='Tours privés', events='Événements et mariages', longd='Longue distance', agencies='Agences et partenaires', dests='Destinations',
             privacy='Confidentialité', legal='Mentions légales', support="Assistance de l'app", complaints='Livre de réclamations (Livro de Reclamações)',
             top='Retour en haut', book='Réserver', rnaat='Enregistrement RNAAT nº', nipc='NIF (NIPC)', brand_of='est une marque de',
             terms='Conditions générales', credits_btn='Crédits des photographies', credits='Photographies illustratives, Unsplash License :', home='Accueil', coverage='Zone couverte'),
  'es': dict(nav_label='Principal', menu='Menú', lang_label='Idioma', contact='Contacto', company='Empresa', info='Información', services='Servicios',
-            airport='Traslado aeropuerto', cruise='Terminal de cruceros', chauffeur='Chófer a disposición', tours='Tours privados', events='Eventos y bodas', longd='Larga distancia', prices='Precios', agencies='Agencias y partners', dests='Destinos',
+            airport='Traslado aeropuerto', cruise='Terminal de cruceros', chauffeur='Chófer a disposición', tours='Tours privados', events='Eventos y bodas', longd='Larga distancia', agencies='Agencias y partners', dests='Destinos',
             privacy='Privacidad', legal='Aviso legal', support='Soporte de la app', complaints='Libro de Reclamaciones (Livro de Reclamações)',
             top='Volver arriba', book='Reservar', rnaat='Registro RNAAT n.º', nipc='NIF (NIPC)', brand_of='es una marca de',
             terms='Términos y condiciones', credits_btn='Créditos de las fotografías', credits='Fotografías ilustrativas, Unsplash License:', home='Inicio', coverage='Cobertura'),
@@ -159,8 +159,11 @@ def page_ld(page, lang, d, crumb_name, home_url, page_url, faq=None):
     return {'@context': 'https://schema.org', '@graph': graph}
 
 
-def lang_switch(page, lang):
+def lang_switch(page, lang, only=None):
+    """only = página que só existe nesta língua (Journal): mostra só essa, sem ligação para outras páginas."""
     l = L[lang]
+    if only:
+        return f'<div class="lang"><a aria-current="true" lang="{lang}">{LANG_NAME[lang]}</a></div>'
     cur = ' aria-current="true"'
     items = ''.join(
         f'<a href="{url(page, x)}" hreflang="{x}" lang="{x}"{cur if x == lang else ""}>{LANG_NAME[x]}</a>'
@@ -168,12 +171,12 @@ def lang_switch(page, lang):
     return f'<nav class="lang" aria-label="{l["lang_label"]}">{items}</nav>'
 
 
-def nav(page, lang, links_html, cta_href):
+def nav(page, lang, links_html, cta_href, only=None):
     l = L[lang]
     return f'''<header class="nav" id="nav">
   <a class="brand" href="{url('home', lang)}" aria-label="{BRAND}"><img src="/assets/logo-96.webp" alt="" width="40" height="40"><span class="dk">Dark</span> <span class="dm">Diamond</span> <span class="lux">Luxury</span></a>
   <nav class="links" aria-label="{l['nav_label']}">{links_html}</nav>
-  {lang_switch(page, lang)}
+  {lang_switch(page, lang, only)}
   <details class="menu" onclick="if(event.target.closest('a'))this.removeAttribute('open')"><summary aria-label="{l['menu']}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><nav aria-label="{l['menu']}">{links_html}<a class="mbook" href="{cta_href}">{l['book']}</a></nav></details>
   <a class="btn" href="{cta_href}">{l['book']}</a>
 </header>'''
@@ -208,9 +211,9 @@ def footer(lang, credits=()):
   <div class="cols">
     <div><b>{l['contact']}</b>{phones}<a href="mailto:{EMAIL}">{EMAIL}</a>{wa}{ig}
       <p class="cov"><b>{l['coverage']}</b>{COVERAGE[lang]}</p></div>
-    <div><b>{l['services']}</b><a href="{url('airport', lang)}">{l['airport']}</a><a href="{url('chauffeur', lang)}">{l['chauffeur']}</a><a href="{url('tours', lang)}">{l['tours']}</a><a href="{url('events', lang)}">{l['events']}</a><a href="{url('longdistance', lang)}">{l['longd']}</a><a href="{url('cruise', lang)}">{l['cruise']}</a><a href="{url('prices', lang)}">{l['prices']}</a>
+    <div><b>{l['services']}</b><a href="{url('airport', lang)}">{l['airport']}</a><a href="{url('chauffeur', lang)}">{l['chauffeur']}</a><a href="{url('tours', lang)}">{l['tours']}</a><a href="{url('events', lang)}">{l['events']}</a><a href="{url('longdistance', lang)}">{l['longd']}</a><a href="{url('cruise', lang)}">{l['cruise']}</a>
       <b class="sub">{l['dests']}</b><span class="inline">{dests}</span></div>
-    <div><b>{l['info']}</b>{jr}<a href="{url('agencies', lang)}">{l['agencies']}</a><a href="{url('legal', lang)}">{l['legal']}</a>{f'<a href="{url("terms", lang)}">{l["terms"]}</a>' if TERMS_LIVE else ''}<a href="{url('privacy', lang)}">{l['privacy']}</a><a href="{url('privacy', lang)}#cookies" data-ddl-cookies>Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener">{l['complaints']}</a><a href="{url('support', lang)}">{l['support']}</a></div>
+    <div><b>{l['info']}</b>{jr}<a href="{url('agencies', lang)}">{l['agencies']}</a><a href="{url('legal', lang)}">{l['legal']}</a>{f'<a href="{url("terms", lang)}">{l["terms"]}</a>' if TERMS_LIVE else ''}<a href="{url('privacy', lang)}">{l['privacy']}</a><a href="{url('privacy', lang)}#cookies" data-ddl-cookies>Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener">{l['complaints']}</a></div>
   </div>
   <p class="legalline">{BRAND} {l['brand_of']} {LEGAL['name']} · {l['nipc']} {LEGAL['nipc']} · {LEGAL['street']}, {LEGAL['postcode']} {LEGAL['city']} · {l['rnaat']} {LEGAL['rnaat']}</p>
   <details class="credits"><summary>{l['credits_btn']}</summary>
