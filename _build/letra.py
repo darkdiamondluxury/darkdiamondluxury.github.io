@@ -1,7 +1,7 @@
 """Copia os blocos de CSS partilhados (_build/letra.css e _build/movel.css) para o fim de assets/page.css e do <style> principal de _build/home.html, entre marcas."""
 import re, os
 D = os.path.dirname(os.path.abspath(__file__))
-for tag, src in (('LETRA', 'letra.css'), ('MOVEL', 'movel.css')):
+for tag, src in (('LETRA', 'letra.css'), ('MOVEL', 'movel.css'), ('AJUSTES', 'ajustes.css')):
     css = open(os.path.join(D, src), encoding='utf-8').read().strip()
     block = f'/*{tag}-INI*/\n' + css + f'\n/*{tag}-FIM*/'
     pat = re.compile(rf'/\*{tag}-INI\*/.*?/\*{tag}-FIM\*/', re.S)

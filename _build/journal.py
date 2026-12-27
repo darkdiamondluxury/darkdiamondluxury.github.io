@@ -139,6 +139,7 @@ CSS = '''<style>
 .jr .j-fig img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--green-3)}
 .jr .j-list{list-style:none;padding:0;margin:0;display:grid;gap:clamp(44px,7vh,72px) clamp(24px,3vw,40px)}
 @media (min-width:861px){.jr .j-list{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.jr .j-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .jr .j-list a{display:block;text-decoration:none}
 .jr .j-list img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--green-3)}
 .jr .j-list h2{font-size:clamp(1.35rem,2.1vw,1.8rem);line-height:1.2;color:var(--gold);margin:20px 0 8px;text-wrap:balance}

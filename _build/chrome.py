@@ -177,7 +177,7 @@ def nav(page, lang, links_html, cta_href, only=None):
   <a class="brand" href="{url('home', lang)}" aria-label="{BRAND}"><img src="/assets/logo-96.webp" alt="" width="40" height="40"><span class="dk">Dark</span> <span class="dm">Diamond</span> <span class="lux">Luxury</span></a>
   <nav class="links" aria-label="{l['nav_label']}">{links_html}</nav>
   {lang_switch(page, lang, only)}
-  <details class="menu" onclick="if(event.target.closest('a'))this.removeAttribute('open')"><summary aria-label="{l['menu']}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><nav aria-label="{l['menu']}">{links_html}<a class="mbook" href="{cta_href}">{l['book']}</a></nav></details>
+  <details class="menu" onclick="if(event.target.closest('a'))this.removeAttribute('open')"><summary aria-label="{l['menu']}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><nav aria-label="{l['menu']}">{links_html}<a class="mbook" href="{cta_href}">{l['book']}</a><span class="mcall"><a href="{tel(PHONES[0])}">{PHONES[0]}</a><a href="https://wa.me/{PHONES[0].replace('+', '').replace(' ', '')}" rel="noopener">WhatsApp</a></span></nav></details>
   <a class="btn" href="{cta_href}">{l['book']}</a>
 </header>'''
 
@@ -211,10 +211,11 @@ def footer(lang, credits=()):
   <div class="cols">
     <div><b>{l['contact']}</b>{phones}<a href="mailto:{EMAIL}">{EMAIL}</a>{wa}{ig}
       <p class="cov"><b>{l['coverage']}</b>{COVERAGE[lang]}</p></div>
-    <div><b>{l['services']}</b><a href="{url('airport', lang)}">{l['airport']}</a><a href="{url('chauffeur', lang)}">{l['chauffeur']}</a><a href="{url('tours', lang)}">{l['tours']}</a><a href="{url('events', lang)}">{l['events']}</a><a href="{url('longdistance', lang)}">{l['longd']}</a><a href="{url('cruise', lang)}">{l['cruise']}</a>
-      <b class="sub">{l['dests']}</b><span class="inline">{dests}</span></div>
-    <div><b>{l['info']}</b>{jr}<a href="{url('agencies', lang)}">{l['agencies']}</a><a href="{url('legal', lang)}">{l['legal']}</a>{f'<a href="{url("terms", lang)}">{l["terms"]}</a>' if TERMS_LIVE else ''}<a href="{url('privacy', lang)}">{l['privacy']}</a><a href="{url('privacy', lang)}#cookies" data-ddl-cookies>Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener">{l['complaints']}</a></div>
+    <div><details class="fold" open><summary>{l['services']}</summary><a href="{url('airport', lang)}">{l['airport']}</a><a href="{url('chauffeur', lang)}">{l['chauffeur']}</a><a href="{url('tours', lang)}">{l['tours']}</a><a href="{url('events', lang)}">{l['events']}</a><a href="{url('longdistance', lang)}">{l['longd']}</a><a href="{url('cruise', lang)}">{l['cruise']}</a></details>
+      <details class="fold sub" open><summary>{l['dests']}</summary><span class="inline">{dests}</span></details></div>
+    <div><details class="fold" open><summary>{l['info']}</summary>{jr}<a href="{url('agencies', lang)}">{l['agencies']}</a><a href="{url('legal', lang)}">{l['legal']}</a>{f'<a href="{url("terms", lang)}">{l["terms"]}</a>' if TERMS_LIVE else ''}<a href="{url('privacy', lang)}">{l['privacy']}</a><a href="{url('privacy', lang)}#cookies" data-ddl-cookies>Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener">{l['complaints']}</a></details></div>
   </div>
+  <script>if(matchMedia('(max-width:700px)').matches)document.querySelectorAll('footer details.fold,details.dc-g').forEach(function(d){{d.open=false}})</script>
   <p class="legalline">{BRAND} {l['brand_of']} {LEGAL['name']} · {l['nipc']} {LEGAL['nipc']} · {LEGAL['street']}, {LEGAL['postcode']} {LEGAL['city']} · {l['rnaat']} {LEGAL['rnaat']}</p>
   <details class="credits"><summary>{l['credits_btn']}</summary>
     <p><span>{'Illustrative photographs. Unsplash License, unless another licence is shown:' if any(r for _u, _n, r in credits) else l['credits']}</span>

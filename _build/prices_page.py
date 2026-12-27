@@ -52,7 +52,7 @@ def prices_html(lang, home):
             name = n[lang]
             svc = 4 if km >= 190 else 0
             items += f'<li><a href="{_book(home, svc, name.replace(" ¹", ""))}" data-l>{name}</a></li>'
-        groups += f'<div class="dc-g"><h3>{g[lang]}</h3><ul>{items}</ul></div>'
+        groups += f'<details class="dc-g" open><summary><h3>{g[lang]}</h3></summary><ul>{items}</ul></details>'
     tours = ''.join(f'<li><a href="{_book(home, 2, n[lang])}" data-l>{n[lang]}</a></li>' for n, _p in TOURS)
     qbtn = ''.join(f'<a class="btn{"" if i == 0 else " ghost"}" href="{home}?svc={s}#reservar">{lbl}</a>' for i, (s, lbl) in enumerate(zip((1, 2, 3, 4), t['q'])))
     return f'''<section class="sec dc"><div class="wrap">

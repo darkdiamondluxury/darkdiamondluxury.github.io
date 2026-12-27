@@ -174,7 +174,7 @@ def block_html(b, lang, ctx):
             body += '<dl class="rows">' + ''.join(f'<div><dt>{a}</dt><dd>{d}</dd></div>' for a, d in b['rows']) + '</dl>'
         if b.get('after'):
             body += ''.join(f'<p class="muted">{p}</p>' for p in b['after'])
-        if b.get('related'):
+        if b.get('related') and False:  # 27/12: a lista dos destinos já está no rodapé; no corpo repetia-a
             body += '<div class="related">' + ' '.join(f'<a href="{url(d, lang)}">{dest_name(d, lang)}</a>' for d in b['related']) + '</div>'
         return f'<section class="sec{cls}"><div class="wrap split"><h2 class="display">{b["h"]}</h2><div class="body">{body}</div></div></section>'
     if k == 'cta':

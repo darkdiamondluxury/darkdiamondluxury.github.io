@@ -364,3 +364,37 @@ footer details.credits summary{display:inline-flex;align-items:center;min-height
 }
 @media (max-width:700px) and (prefers-reduced-motion:reduce){.mbar{transition:none;transform:none}}
 /*MOVEL-FIM*/
+/*AJUSTES-INI*/
+/* AJUSTES (27/12, 3.ª passagem da auditoria). Fonte única: _build/ajustes.css */
+/* bloco dourado com botões: o texto deixa de ficar espremido e o 1.º botão vê-se */
+.ctab .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ctab .actions{flex-wrap:wrap}
+.ctab .btn:not(.ghost){background:var(--black);color:var(--gold)}
+@media (max-width:860px){.ctab .wrap{grid-template-columns:1fr}}
+/* topo com fotografia: base mais escura, para o título se ler por cima de fotografias claras */
+.phero:not(.plain)::after{background:linear-gradient(180deg,rgba(5,5,5,.55) 0%,rgba(5,5,5,.3) 30%,rgba(5,5,5,.78) 62%,rgba(5,5,5,.96) 100%)}
+.phero:not(.plain) h1,.phero:not(.plain) .lead{text-shadow:0 1px 22px rgba(0,0,0,.6)}
+/* rodapé e condições: títulos que abrem e fecham só no telemóvel */
+details.fold summary,details.dc-g summary{list-style:none}
+details.fold summary::-webkit-details-marker,details.dc-g summary::-webkit-details-marker{display:none}
+footer details.fold summary{color:var(--ink);font-family:var(--display);font-weight:500;margin-bottom:8px}
+footer details.fold.sub{margin-top:18px}
+.dc-g summary h3{display:inline}
+@media (min-width:701px){details.fold summary,details.dc-g summary{pointer-events:none}}
+@media (max-width:700px){
+footer details.fold summary,details.dc-g summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin:0;cursor:pointer;border-top:1px solid rgba(238,234,223,.12)}
+footer details.fold summary::after,details.dc-g summary::after{content:"+";font-family:var(--text);font-size:1.3rem;color:var(--gold);line-height:1}
+footer details.fold[open] summary::after,details.dc-g[open] summary::after{content:"–"}
+footer details.fold.sub{margin-top:0}
+footer .cols{gap:0}
+footer .cols>div:first-child{margin-bottom:22px}
+footer details.fold[open]{padding-bottom:10px}
+.dc-grid{gap:0}
+.dc-g summary h3{margin:0}
+.dc-g li a,.dc-tours li a{min-height:44px;display:flex;align-items:center}
+}
+/* menu do telemóvel: telefone e WhatsApp */
+.nav .menu nav .mcall{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.nav .menu nav .mcall a{justify-content:center;font-family:var(--text);font-size:.95rem;box-shadow:inset 0 0 0 1px rgba(238,234,223,.18);padding:0 8px;white-space:nowrap}
+.nav .menu nav{min-width:264px}
+/*AJUSTES-FIM*/
