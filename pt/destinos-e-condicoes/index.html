@@ -131,6 +131,16 @@ document.addEventListener('toggle',function(e){var d=e.target;if(d.matches&&d.ma
    tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),mobile:window.ddlIsMobile()});}
  else send({ev:'pagina',sid:sid});
  window.ddlSinal=function(b){b.sid=sid;send(b)};
+ /* D21: pessoa ou robô. Um gesto verdadeiro (toque, tecla, roda, rato a mexer) ou 10 s com a página à vista marcam a visita como de uma pessoa.
+    Só diz que houve sinal, não qual gesto. Uma vez por visita; espera 1,5 s para a visita já estar registada. */
+ if(!sessionStorage.getItem('ddl_h')){var t0=Date.now(),hd=0,hv=0,hi,G=['pointerdown','touchstart','keydown','wheel','mousemove'],
+  hu=function(k){if(hd)return;hd=1;clearInterval(hi);G.forEach(function(n){removeEventListener(n,hg,true)});try{sessionStorage.setItem('ddl_h','1')}catch(e){}
+   setTimeout(function(){send({ev:'pessoa',sid:sid,por:k})},Math.max(0,1500-(Date.now()-t0)))},
+  mx=null,hg=function(e){if(!e||e.isTrusted===false)return;
+   if(e.type==='mousemove'){var c=e.clientX+','+e.clientY;if(mx===null||mx===c){mx=c;return}} /* um só movimento parado (robôs dão um em 0,0) não conta */
+   hu('gesto')};
+  G.forEach(function(n){addEventListener(n,hg,{capture:true,passive:true})});
+  hi=setInterval(function(){if(document.visibilityState==='visible'&&++hv>=10)hu('tempo')},1000);}
 }catch(e){}})();
 </script><style>
 .ck,.fq{position:fixed;z-index:90;left:16px;right:16px;bottom:16px;max-width:520px;background:#141311;color:#EEEADF;border-radius:16px;

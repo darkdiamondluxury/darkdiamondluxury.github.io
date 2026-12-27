@@ -4,6 +4,8 @@
 //                                                                     -> nova linha em site_sessions (+ aviso "Visita ao site"); UTM: migração 0054
 //   { ev: "pagina", sid }                                             -> conta mais uma página na mesma visita (sem aviso)
 //   { ev: "form", sid, step, trip, name, phone, email }               -> começou/continua a reserva (1.º sinal: aviso "a preencher")
+//   { ev: "pessoa", sid, por }                                        -> D21 (migração 0061): a visita teve um gesto verdadeiro (por: "gesto") ou
+//                                                                        10 s com a página à vista (por: "tempo"); marca human_at uma só vez
 //   { ev: "feito", sid }                                              -> reserva enviada ou paga (deixa de poder ser "abandonada")
 //   { ev: "evs", sid, e: [{ k, p, d }, ...] }                          -> eventos da visita em site_events (D17, migração 0053): k = tipo,
 //                                                                        p = página, d = números ou códigos curtos (nunca o que se escreve)
@@ -183,6 +185,12 @@ Deno.serve(async (req) => {
       await db(`site_sessions?id=eq.${v.id}`, { method: "PATCH", body: JSON.stringify({ last_at: now }) });
     }
     return json({ ok: true, n: rows.length });
+  }
+
+  if (ev === "pessoa") {
+    // só a primeira marca conta; não diz que gesto foi
+    await db(`site_sessions?id=eq.${v.id}&human_at=is.null`, { method: "PATCH", headers: { prefer: "return=minimal" }, body: JSON.stringify({ human_at: now, human_by: b.por === "tempo" ? "tempo" : "gesto" }) });
+    return json({ ok: true });
   }
 
   if (ev === "feito") {
