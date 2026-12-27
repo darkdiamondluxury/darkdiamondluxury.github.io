@@ -194,7 +194,7 @@ def tel(p):
 def footer(lang, credits=()):
     """credits = autores das fotografias que só esta página usa: [(ligação, nome)]."""
     l = L[lang]
-    more = ''.join(f',\n    <a href="{u}">{n}</a>' for u, n in credits)
+    more = ''.join(f',\n    <a href="{u}">{n}</a>{r}' for u, n, r in credits)
     jr = f'<a href="{JOURNAL_INDEX}">Journal</a>' if lang == 'en' else ''  # D12: só no rodapé em inglês
     wa = ''
     ig = f'<a href="{INSTAGRAM}">Instagram</a>' if INSTAGRAM else ''
@@ -217,7 +217,7 @@ def footer(lang, credits=()):
   </div>
   <p class="legalline">{BRAND} {l['brand_of']} {LEGAL['name']} · {l['nipc']} {LEGAL['nipc']} · {LEGAL['street']}, {LEGAL['postcode']} {LEGAL['city']} · {l['rnaat']} {LEGAL['rnaat']}</p>
   <details class="credits"><summary>{l['credits_btn']}</summary>
-    <p><span>{l['credits']}</span>
+    <p><span>{'Illustrative photographs. Unsplash License, unless another licence is shown:' if any(r for _u, _n, r in credits) else l['credits']}</span>
     <a href="https://unsplash.com/photos/jHw55im3a8Q">Marc Najera</a>,
     <a href="https://unsplash.com/photos/JlnS8Zl9RcQ">Dani and Juan</a>,
     <a href="https://unsplash.com/photos/yydI2Op7ILs">Iler Stoe</a>,

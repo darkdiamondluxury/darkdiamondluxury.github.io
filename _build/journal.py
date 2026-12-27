@@ -4,47 +4,50 @@ nem dizer que é o roteiro que oferecemos; sem botões de reserva na página, s�
 import html
 import os
 import re
+from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
-# Fotografias: chave -> (ficheiro no Unsplash, página da fotografia, autor). Todas "Free to use under the Unsplash License".
-# O sítio de cada uma foi confirmado a 26/12/2026 pela página da fotografia e à vista.
+# Fotografias: uma por sítio, vista geral ou panorâmica (Fábio, 26/12/2026). O sítio de cada uma foi confirmado na página da fotografia.
+# P: Unsplash (ficheiro, página, autor), "Free to use under the Unsplash License". Servidas pelo Unsplash.
 P = {
-    'pena-torres': ('1753112982199-d2a448263224', 'ddSrouAtBZo', 'Andres Oropeza'),
-    'pena': ('1697394494123-c6c1323a14f7', 'a-castle-like-building-with-a-yellow-roof-LhYFlcgQQJA', 'Hasmik Ghazaryan Olson'),
-    'mouros': ('1639995779567-ab147cfc9a8d', 'rm-rnNlagxo', 'Dominik Dancs'),
-    'sintra-palacio': ('1726508513828-ccecbba710ff', 'Bz6mw5lyUqM', 'Cesare Gramatica'),
     'sintra-vila': ('1727530840121-8c4ba4c86ce0', 'PlXeqNR2Tys', 'Alma Haracic'),
-    'regaleira': ('1696535203558-47e6461fbd8e', 'ChNFgs0mYEI', 'Andrey Masiero'),
-    'monserrate': ('1580504734863-5f2ef3fc987e', 'zi8uMnnKY5s', 'Dulcineia Dias'),
+    'mouros': ('1792802141318-f020d6567fc2', 'i5kzmyPd5HI', 'Vincent Yap'),
     'roca': ('1646646508929-1d4131712a6a', 'uCLwK784Zvs', 'Anastasiya Dalenka'),
-    'guincho': ('1600790867491-b3ac27ec9406', '7i80KH8HtwI', 'Afonso Azevedo Neves'),
-    'cascais': ('1587973878097-ef3aabd5eeaa', '1V-hH2oF3ls', 'Calin Stan'),
-    'alfama-rio': ('1653580978823-2f087049fa04', 'xmVC-K5U268', 'Lisha Riabinina'),
-    'alfama': ('1605641532626-5ab1dab56350', 'mR_AxcbVivg', 'Veronika Martinelli'),
-    'castelo': ('1731049326707-fd355ea1ae8b', 'OEg5LzUlnew', 'Desiree M'),
-    'se': ('1592861921989-48098261df8c', '7YU15hXa5FI', 'Mark Lawson'),
-    'comercio': ('1583917328190-49b66e91bc67', 'm3pLCoIgYoc', 'Reiseuhu'),
-    'brasileira': ('1779092292700-c0117a5ddfae', 'tMoR4eDIUmc', 'Leah Leong'),
-    'jeronimos': ('1680126800710-255188bbd1ac', 'Po4ba7Zuifs', 'José Francisco García Cuenca'),
+    'lisboa': ('1585334954347-e50fe83cc6ce', 'BWmtnSBbBuk', 'gemmmm'),
+    'alfama': ('1501927023255-9063be98970c', 'VHWyqXsWHg0', 'Liam McKay'),
+    'comercio': ('1695000089639-cea69840e669', 'MoFg0FWzx_Y', 'Hanvin Cheong'),
+    'chiado': ('1582460546225-5f3ed5b59805', 'Z9_s2Zp8_Zw', 'Sandra Grünewald'),
     'ponte': ('1637619294930-6da753c61365', 'Z7BE73trW-c', 'Denis Ismailaj'),
     'lisboa-noite': ('1525207934214-58e69a8f8a3e', 'X87yB-jvYHw', 'Andreas Brücker'),
-    'principe-real': ('1550759876-3971cbd6f42d', 'bmCIfdTASLE', 'Martin Kallur'),
-    'mesa': ('1575373162495-a9390f1905e0', 'RnEAH_39UBA', 'Theodor Vasile'),
-    'fado': ('1773489425897-56d20c17d923', '7uRg_I-knuo', 'Edgar'),
-    'obidos-poente': ('1586029714704-d864f4603de0', 'igdMOAseMpg', 'Henrique Ferreira'),
-    'obidos': ('1697394491967-c6faf458ced7', 'zrS1BMZjvyM', 'Hasmik Ghazaryan Olson'),
-    'alcobaca': ('1630078167061-3afaf6fed300', 'SYUD3b7TvmQ', 'Francisco Surrador'),
-    'nazare': ('1677618031630-768ddc4f4fad', '9QvAt30RLoE', 'Slava Jamm'),
-    'batalha': ('1602382782696-8017c93f6d98', 'G4DwlLR3ubI', 'Maria da Saudade Paiva'),
-    'coimbra': ('1697992251532-3e3b197b4722', 'uQFnfKPbbd4', 'Miriam Pereira'),
-    'aveiro': ('1562564875-478697867200', 'mgdH55YI9Lg', 'Ricardo Resende'),
-    'porto': ('1725126147246-167960b69c25', 'qeRlAGk6R5Y', 'Filipe Nobre'),
+    'vasco-da-gama': ('1740607815788-d62a356bacf2', 'tLDGaDcc_LY', 'Dmitry Voronov'),
+    'obidos': ('1586029714704-d864f4603de0', 'igdMOAseMpg', 'Henrique Ferreira'),
+    'nazare': ('1582109256496-a53ee27a51ff', 'wrHatf3xp84', 'Jan vT'),
+    'batalha': ('1768064248821-56844c9e18b7', 'FBL--n6wlgw', 'Edson Junior'),
+    'coimbra': ('1631053744868-8afbc4df3d4e', 'EAphdmvq6L0', 'Etienne Girardet'),
+    'aveiro': ('1720909230544-00469cf830e7', 'VVK6w_W9OGU', 'Margarida Afonso'),
+    'porto': ('1570082799531-e8a190b717ca', 'BxniMAJWFAQ', 'Drew Bae'),
     'douro-vinhas': ('1603657289433-e4983d2114b9', '5ZmAyIG_OrI', 'Maksym Kaharlytskyi'),
-    'lamego': ('1708896676159-6549b0accbfc', 'BQyglGNaUdM', 'Marcelo Santos'),
     'galafura': ('1563819872450-a43b108af96f', 'WE4TA80ntzU', 'Antonio Sessa'),
-    'pinhao': ('1768501363555-85f477d5420d', 'NYqTuh8f1Zw', 'Steve Matthews'),
+    'pinhao': ('1768501363698-b8e2af36b2bf', 'qQ7fzbF18M4', 'Steve Matthews'),
     'quinta': ('1638664370752-8188076afbab', '53kK4Wmr4Cs', 'Rach Sam'),
+}
+# C: Wikimedia Commons (página do ficheiro, autor, licença). Cópias nossas em /assets/journal/, cortadas a 16:9.
+# A licença obriga a dizer autor, licença e que foi cortada: sai sozinho nos créditos do rodapé.
+C = {
+    'pena': ('Palais_national_Pena_Sintra_111.jpg', 'Chabe01', 'by-sa/4.0'),
+    'sintra-palacio': ('Palacio_Nacional,_Sintra,_Portugal,_2019-05-25,_DD_78.jpg', 'Diego Delso', 'by-sa/4.0'),
+    'regaleira': ('Palácio_da_Regaleira,_Quinta_da_Regaleira_(50657119418).jpg', 'Sonse', 'by/2.0'),
+    'monserrate': ('The_beautiful_Palace_of_Monserrate_near_Sintra_(27752301440).jpg', 'travelmag.com', 'by/2.0'),
+    'guincho': ('The_Praia_do_Guincho,_Lisbon.jpg', 'Баранов Георгий', 'by-sa/4.0'),
+    'castelo-se': ('Lisboa_November_2011-1.jpg', 'Alvesgaspar', 'by-sa/3.0'),
+    'belem': ('013832_-_Lisboa_(48086530896).jpg', 'M.Peinado', 'by/2.0'),
+    'principe-real': ('16.4.14_Lisbon_57_(13929761434).jpg', 'Donald Judge', 'by/2.0'),
+    'sao-pedro': ('Lisboa_al_atardecer_(3937360784).jpg', 'Edgar Jiménez', 'by-sa/2.0'),
+    'bairro-alto': ('Lisboa_Bairro_Alto_(53893930842).jpg', 'Jorge Franganillo', 'by/2.0'),
+    'alfama-noite': ('Lisbon_Alfama_Night.JPG', 'TeWeBs', 'by-sa/4.0'),
+    'alcobaca': ('2026-03-29_Mosteiro_de_Alcobaça_1.jpg', 'Alexkom000', 'by/4.0'),
+    'lamego': ('Lamego,_Igreja_de_Nossa_Senhora_dos_Remédios_(6244307442).jpg', 'Arian Zwegers', 'by/2.0'),
 }
 INDEX = '/journal/'
 
@@ -54,51 +57,51 @@ GUIDES = [
     dict(file='a-day-in-sintra.md', path='/journal/a-day-in-sintra/', dest='d-sintra', label='A day in Sintra',
          title='A day in Sintra from Lisbon: palaces, gardens and the coast',
          desc='The classic Sintra route, from Pena Palace and the old town to Quinta da Regaleira, Monserrate, Cabo da Roca and Cascais.',
-         published='2026-12-26', hero='pena-torres', fp=.76, figs={
-             'On the heights: Pena Palace': [('pena', 'Pena Palace above the hills of Sintra', .5)],
-             'Along the ridge: the Moorish Castle': [('mouros', 'The walls and towers of the Moorish Castle', .55)],
-             'The old town and the National Palace': [('sintra-palacio', 'The National Palace of Sintra', .5), ('sintra-vila', 'The old town of Sintra', .5)],
-             'Quinta da Regaleira': [('regaleira', 'The Initiation Well at Quinta da Regaleira, seen from above', .5)],
-             'Monserrate': [('monserrate', 'Monserrate Palace and its garden', .5)],
-             'Cabo da Roca': [('roca', 'The lighthouse and cliffs of Cabo da Roca', .5)],
-             'Guincho and Cascais': [('guincho', 'The dunes of Guincho late in the day', .5), ('cascais', 'The bay of Cascais', .5)]}),
+         published='2026-12-26', hero='sintra-vila', fp=.5, figs={
+             'On the heights: Pena Palace': ('pena', 'Pena Palace on its hilltop, with the plain beyond', .5),
+             'Along the ridge: the Moorish Castle': ('mouros', 'The walls of the Moorish Castle above the plain', .5),
+             'The old town and the National Palace': ('sintra-palacio', 'The National Palace and the old town of Sintra, seen from above', .5),
+             'Quinta da Regaleira': ('regaleira', 'The palace of Quinta da Regaleira and its garden', .5),
+             'Monserrate': ('monserrate', 'Monserrate Palace above its lawn', .5),
+             'Cabo da Roca': ('roca', 'The lighthouse and cliffs of Cabo da Roca', .5),
+             'Guincho and Cascais': ('guincho', 'The dunes and beach of Guincho', .5)}),
     dict(file='a-day-in-lisbon.md', path='/journal/a-day-in-lisbon/', dest='cruise', label='A day in Lisbon',
          title='A day in Lisbon from the cruise terminal: Alfama, Chiado, Belém',
          desc='The classic Lisbon route for a day ashore, from Alfama and the castle to Praça do Comércio, Chiado and Belém by the Tagus.',
-         published='2026-12-26', hero='alfama-rio', fp=.72, figs={
-             'Alfama, in the morning': [('alfama', 'Morning light over the rooftops of Alfama', .45)],
-             'The castle and the cathedral': [('castelo', 'The Castle of São Jorge', .5), ('se', 'Lisbon Cathedral', .45)],
-             'Praça do Comércio and the Baixa': [('comercio', 'Praça do Comércio and its triumphal arch', .5)],
-             'Chiado': [('brasileira', 'The entrance of the café A Brasileira, in Chiado', .5)],
-             'Belém': [('jeronimos', 'The Jerónimos Monastery', .5)],
-             'The river, late in the day': [('ponte', 'The 25 de Abril Bridge and the statue of Christ the King at dusk', .5)]}),
+         published='2026-12-26', hero='lisboa', fp=.3, figs={
+             'Alfama, in the morning': ('alfama', 'The rooftops of Alfama', .45),
+             'The castle and the cathedral': ('castelo-se', 'The Castle of São Jorge and Lisbon Cathedral above the rooftops', .5),
+             'Praça do Comércio and the Baixa': ('comercio', 'Praça do Comércio, open to the Tagus', .6),
+             'Chiado': ('chiado', 'Chiado and the Carmo ruins, seen from the castle', .5),
+             'Belém': ('belem', 'The Jerónimos Monastery and its gardens in Belém', .5),
+             'The river, late in the day': ('ponte', 'The 25 de Abril Bridge and the statue of Christ the King at dusk', .5)}),
     dict(file='a-first-evening-in-lisbon.md', path='/journal/a-first-evening-in-lisbon/', dest='airport', label='A first evening in Lisbon',
          title='A first evening in Lisbon: viewpoints, dinner and fado',
          desc='How a first evening in Lisbon unfolds, from the garden terraces above the city to dinner in the old quarters and the sound of fado.',
          published='2026-12-26', hero='lisboa-noite', fp=.3, figs={
-             'Príncipe Real, before sunset': [('principe-real', 'A tram passing the mansions of Príncipe Real', .6)],
-             # São Pedro de Alcântara: sem fotografia confirmada (26/12/2026)
-             'Dinner in the old quarters': [('mesa', 'A table by the window, above the rooftops of Lisbon', .7)],
-             'Fado, to end the night': [('fado', 'The sign of a fado house in Lisbon', .6)]}),
+             'Príncipe Real, before sunset': ('principe-real', 'The old cedar in the garden of Príncipe Real', .5),
+             'São Pedro de Alcântara, at dusk': ('sao-pedro', 'The castle seen from the garden of São Pedro de Alcântara at dusk', .5),
+             'Dinner in the old quarters': ('bairro-alto', 'An evening street between Bairro Alto and Chiado', .5),
+             'Fado, to end the night': ('alfama-noite', 'Alfama at night', .5)}),
     dict(file='lisbon-to-porto-by-road.md', path='/journal/lisbon-to-porto-by-road/', dest='d-porto', label='From Lisbon to Porto: the road north',
          title='Lisbon to Porto by road: Óbidos, Nazaré, Coimbra, Aveiro',
          desc='The classic road from Lisbon to Porto: walled Óbidos, the monasteries of Alcobaça and Batalha, the ocean at Nazaré, Coimbra and Aveiro.',
-         published='2026-12-26', hero='obidos-poente', fp=.45, figs={
-             'Óbidos': [('obidos', 'A street in Óbidos', .5)],
-             'Alcobaça': [('alcobaca', 'The façade of the abbey of Alcobaça', .45)],
-             'Nazaré': [('nazare', 'The promontory of Nazaré', .5)],
-             'Batalha': [('batalha', 'The monastery of Batalha', .5)],
-             'Coimbra': [('coimbra', 'The old university palace in Coimbra', .5)],
-             'Aveiro': [('aveiro', 'A moliceiro on the canal in Aveiro', .5)],
-             'Porto': [('porto', 'Ribeira and the Dom Luís I Bridge in Porto', .5)]}),
+         published='2026-12-26', hero='vasco-da-gama', fp=.33, figs={
+             'Óbidos': ('obidos', 'Óbidos and its castle at sunset', .4),
+             'Alcobaça': ('alcobaca', 'The abbey of Alcobaça, seen from above the town', .5),
+             'Nazaré': ('nazare', 'The beach and town of Nazaré, seen from the Sítio', .55),
+             'Batalha': ('batalha', 'The monastery of Batalha from the air', .5),
+             'Coimbra': ('coimbra', 'Coimbra and its university above the river', .65),
+             'Aveiro': ('aveiro', 'Moliceiros on the canal in Aveiro', .5),
+             'Porto': ('porto', 'Porto, the Douro and the Dom Luís I Bridge', .5)}),
     dict(file='douro-valley-one-day-or-two.md', path='/journal/douro-valley-one-day-or-two/', dest='d-douro', label='The Douro Valley: one day or two?',
          title='The Douro Valley from Lisbon: one day or two?',
          desc='What to see in the Douro Valley, from Lamego and Régua to Pinhão and its terraced vineyards, and why many travellers stay the night.',
          published='2026-12-26', hero='douro-vinhas', fp=.5, figs={
-             'Lamego': [('lamego', 'The sanctuary of Nossa Senhora dos Remédios in Lamego', .65)],
-             'Régua and the high viewpoints': [('galafura', 'The Douro seen from São Leonardo de Galafura', .5)],
-             'Pinhão': [('pinhao', 'Pinhão, seen from above', .5)],
-             'The quintas': [('quinta', 'A wine estate above the Douro, near Pinhão', .5)]}),
+             'Lamego': ('lamego', 'The stairway of Nossa Senhora dos Remédios in Lamego', .5),
+             'Régua and the high viewpoints': ('galafura', 'The Douro seen from São Leonardo de Galafura', .5),
+             'Pinhão': ('pinhao', 'Pinhão and the hills around it', .5),
+             'The quintas': ('quinta', 'A wine estate above the Douro, near Pinhão', .6)}),
 ]
 
 
@@ -107,12 +110,19 @@ def src(k):
 
 
 def credits(keys):
-    seen = dict((P[k][1], P[k][2]) for k in keys)
-    return [('https://unsplash.com/photos/' + p, n) for p, n in seen.items()]
+    """[(ligação, texto, resto em HTML)] sem repetidos; o resto leva a licença quando a fotografia vem do Wikimedia Commons."""
+    out = {}
+    for k in keys:
+        if k in P:
+            out['https://unsplash.com/photos/' + P[k][1]] = (P[k][2], '')
+        else:
+            f, who, lic = C[k]
+            out['https://commons.wikimedia.org/wiki/File:' + quote(f)] = (who, f' (Wikimedia Commons, <a href="https://creativecommons.org/licenses/{lic}/">CC {lic.replace("/", " ").upper()}</a>, cropped)')
+    return [(u, n, r) for u, (n, r) in out.items()]
 
 
 def guide_credits(g):
-    return credits([g['hero']] + [k for f in g['figs'].values() for k, _a, _y in f])
+    return credits([g['hero']] + [f[0] for f in g['figs'].values()])
 
 
 CSS = '''<style>
@@ -126,14 +136,11 @@ CSS = '''<style>
 .jr .split h2{position:static}
 .jr .split p{max-width:62ch;line-height:1.7}
 .jr .j-fig{margin:0 0 clamp(28px,4vw,48px)}
-.jr .j-fig img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--green-3)}
-@media (min-width:861px){.jr .j-fig img{aspect-ratio:16/9}}
-.jr .j-two{display:grid;gap:12px}
-@media (min-width:861px){.jr .j-two{grid-template-columns:1fr 1fr}.jr .j-two img{aspect-ratio:3/2}}
+.jr .j-fig img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--green-3)}
 .jr .j-list{list-style:none;padding:0;margin:0;display:grid;gap:clamp(44px,7vh,72px) clamp(24px,3vw,40px)}
 @media (min-width:861px){.jr .j-list{grid-template-columns:1fr 1fr}}
 .jr .j-list a{display:block;text-decoration:none}
-.jr .j-list img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--green-3)}
+.jr .j-list img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--green-3)}
 .jr .j-list h2{font-size:clamp(1.35rem,2.1vw,1.8rem);line-height:1.2;color:var(--gold);margin:20px 0 8px;text-wrap:balance}
 .jr .j-list p{max-width:56ch;line-height:1.6}
 @media (hover:hover){.jr .j-list a:hover h2{text-decoration:underline;text-decoration-thickness:.05em}}
@@ -162,17 +169,18 @@ def inline(p):
 
 
 def img(k, alt, y, sizes, eager=False):
-    """Fotografia 3:2 já cortada no servidor de imagens; o telemóvel recebe só o tamanho de que precisa."""
-    base = f'https://images.unsplash.com/photo-{P[k][0]}?auto=format&fit=crop&ar=3:2&crop=focalpoint&fp-x=.5&fp-y={y}&q=50'
-    s = ', '.join(f'{base}&w={w} {w}w' for w in (400, 640, 828, 1100, 1500))
-    return (f'<img src="{base}&w=828" srcset="{s}" sizes="{sizes}" width="1200" height="800" alt="{E(alt)}" '
+    """Fotografia 16:9; o telemóvel recebe só o tamanho de que precisa."""
+    if k in P:
+        base = f'https://images.unsplash.com/photo-{P[k][0]}?auto=format&fit=crop&ar=16:9&crop=focalpoint&fp-x=.5&fp-y={y}&q=50'
+        one, s = f'{base}&w=828', ', '.join(f'{base}&w={w} {w}w' for w in (400, 640, 828, 1100, 1500))
+    else:
+        one, s = f'/assets/journal/{k}-1056.webp', ', '.join(f'/assets/journal/{k}-{w}.webp {w}w' for w in (640, 1056))
+    return (f'<img src="{one}" srcset="{s}" sizes="{sizes}" width="1280" height="720" alt="{E(alt)}" '
             f'{"" if eager else "loading=" + chr(34) + "lazy" + chr(34) + " "}decoding="async">')
 
 
-def fig(items):
-    two = len(items) > 1
-    sizes = '(min-width:1200px) 545px, (min-width:861px) 45vw, 92vw' if two else '(min-width:1200px) 1100px, 92vw'
-    return f'<figure class="j-fig{" j-two" if two else ""}">' + ''.join(img(k, a, y, sizes) for k, a, y in items) + '</figure>'
+def fig(f):
+    return f'<figure class="j-fig">{img(*f, "(min-width:1200px) 1100px, 92vw")}</figure>'
 
 
 def body(g):

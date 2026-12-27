@@ -514,7 +514,7 @@ def legal_html(lang):
 <h2>Resolução alternativa de litígios</h2>
 <p>Em caso de litígio de consumo, o consumidor pode recorrer ao Centro de Arbitragem de Conflitos de Consumo de Lisboa (<a href="https://www.centroarbitragemlisboa.pt" rel="noopener">www.centroarbitragemlisboa.pt</a>). Mais informação no Portal do Consumidor (<a href="https://www.consumidor.gov.pt" rel="noopener">www.consumidor.gov.pt</a>).</p>
 <h2>Fotografias</h2>
-<p>As fotografias deste site são ilustrativas e usadas ao abrigo da Unsplash License. Os autores estão identificados no rodapé.</p>'''
+<p>As fotografias deste site são ilustrativas e usadas ao abrigo das licenças do Unsplash e do Pexels e, nos guias do Journal, de licenças Creative Commons (Wikimedia Commons). Os autores e as licenças estão identificados no rodapé.</p>'''
     if lang == 'es':
         return f'''<h2>Identificación de la empresa</h2>
 <p><b>Dark Diamond Luxury</b> es el nombre comercial de <b>{LEGAL["name"]}</b>, {t.lower()} de derecho portugués, con domicilio social en {ADDR}, Portugal, inscrita en el {reg} con el número único de registro y de identificación fiscal {LEGAL["nipc"]}, con un capital social de {LEGAL["capital"]}.</p>
@@ -526,7 +526,7 @@ def legal_html(lang):
 <h2>Resolución alternativa de litigios</h2>
 <p>En caso de litigio de consumo, el consumidor puede recurrir al Centro de Arbitraje de Conflictos de Consumo de Lisboa (<a href="https://www.centroarbitragemlisboa.pt" rel="noopener">www.centroarbitragemlisboa.pt</a>). Más información en el Portal do Consumidor (<a href="https://www.consumidor.gov.pt" rel="noopener">www.consumidor.gov.pt</a>).</p>
 <h2>Fotografías</h2>
-<p>Las fotografías de este sitio son ilustrativas y se utilizan bajo la Unsplash License. Los autores se indican al pie de página.</p>'''
+<p>Las fotografías de este sitio son ilustrativas y se utilizan bajo las licencias de Unsplash y Pexels y, en las guías del Journal, bajo licencias Creative Commons (Wikimedia Commons). Los autores y las licencias se indican al pie de página.</p>'''
     return f'''<h2>Company details</h2>
 <p><b>Dark Diamond Luxury</b> is the trading name of <b>{LEGAL["name"]}</b>, a {t.lower()} under Portuguese law, with registered office at {ADDR}, Portugal, registered with the {reg} under the single registration and tax number {LEGAL["nipc"]}, with a share capital of {LEGAL["capital"]}.</p>
 <p>Tourism activity operator registered with Turismo de Portugal, RNAAT no. {LEGAL["rnaat"]}. Civil liability and personal accident insurance in force.</p>
@@ -537,7 +537,7 @@ def legal_html(lang):
 <h2>Alternative dispute resolution</h2>
 <p>In the event of a consumer dispute, consumers may refer to the Lisbon Consumer Arbitration Centre (<a href="https://www.centroarbitragemlisboa.pt" rel="noopener">www.centroarbitragemlisboa.pt</a>). More information on the Portuguese Consumer Portal (<a href="https://www.consumidor.gov.pt" rel="noopener">www.consumidor.gov.pt</a>).</p>
 <h2>Photographs</h2>
-<p>The photographs on this site are illustrative and used under the Unsplash License. Authors are credited in the footer.</p>'''
+<p>The photographs on this site are illustrative and used under the Unsplash and Pexels licences and, in the Journal guides, under Creative Commons licences (Wikimedia Commons). Authors and licences are credited in the footer.</p>'''
 
 
 PAGES['legal'] = {
@@ -844,7 +844,7 @@ PAGES['legal']['fr'] = dict(
 <h2>Résolution alternative des litiges</h2>
 <p>En cas de litige de consommation, le consommateur peut s'adresser au Centre d'arbitrage des conflits de consommation de Lisbonne (<a href="https://www.centroarbitragemlisboa.pt" rel="noopener">www.centroarbitragemlisboa.pt</a>).</p>
 <h2>Photographies</h2>
-<p>Les photographies de ce site sont illustratives et utilisées dans le cadre de la licence Unsplash. Les auteurs sont crédités en bas de page.</p>""")])
+<p>Les photographies de ce site sont illustratives et utilisées dans le cadre des licences Unsplash et Pexels et, pour les guides du Journal, de licences Creative Commons (Wikimedia Commons). Les auteurs et les licences sont crédités en bas de page.</p>""")])
 
 PRIV['fr'] = f"""<p>Dernière mise à jour : décembre 2026.</p>
 <h2>Qui est responsable de vos données</h2>
