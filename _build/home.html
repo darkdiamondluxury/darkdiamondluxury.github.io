@@ -500,6 +500,23 @@ footer{padding-bottom:96px}
 .nav .menu summary{width:44px;height:44px}}
 @media (max-width:420px){.lang a{min-width:37px}.nav{padding-inline:12px;gap:5px}}
 @media (max-width:374px){.brand .dk,.brand .dm{display:none}.lang a{min-width:42px}}
+/*LETRA-INI*/
+/* LETRA (27/12, decisão do Fábio): texto corrido em Jost, com maiúsculas e minúsculas; Cinzel só em títulos, botões e etiquetas curtas. Fonte única: _build/letra.css (copiada para page.css e home.html por _build/letra.py) */
+@font-face{font-family:"Jost";src:url(/assets/jost-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Jost";src:url(/assets/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jost";src:url(/assets/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--text:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;--font:var(--text)}
+body{font-family:var(--text);font-weight:400;font-size:clamp(1.0625rem,1rem + .25vw,1.16rem);letter-spacing:0;line-height:1.6}
+h1,h2,h3,h4,.display,.brand,.btn,.nav .links a,.nav .menu nav a,.lang a,.crumbs,footer .cols b,footer .word{font-family:var(--display)}
+/* textos pequenos: em minúsculas precisam de mais corpo do que tinham em maiúsculas */
+.sp-card small,.sp-car small,.sp-count small,.sp-pill small,.sp-row em,.sp-sum dt,.sp-priv{font-size:.86rem;line-height:1.35}
+.sp-of,.sp-gt,.sp-sum button,.pf-fields label,.pf-q,.pr-veh button,.pt thead th,.pr-vl{font-size:.92rem}
+.dest .note,.services .note,.dlinks,footer .legalline,footer .credits,footer details.credits,footer p.copy,.pr-foot,.rv figcaption{font-size:.9rem}
+p,li,dd{text-wrap:pretty}
+/* corpo do texto: 17 px no telemóvel, até 18,5 px no PC */
+.gp main{font-size:clamp(1.0625rem,1rem + .25vw,1.16rem)}
+.sp-l,.xp-txt p,footer .cols{font-size:1rem}
+/*LETRA-FIM*/
 </style>
 </head>
 <body>

@@ -54,7 +54,7 @@ TXT = {
 
 CSS = """<style>
 .ck,.fq{position:fixed;z-index:90;left:16px;right:16px;bottom:16px;max-width:520px;background:#141311;color:#EEEADF;border-radius:16px;
- box-shadow:0 18px 48px rgba(0,0,0,.45);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;padding:20px 20px 18px}
+ box-shadow:0 18px 48px rgba(0,0,0,.45);font:15px/1.5 "Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:20px 20px 18px}
 /* o aviso fica em cima, por baixo do menu: em baixo tapava o campo do destino e o botão (27/12). z-index abaixo do menu, para o menu abrir por cima */
 .ck{z-index:45;top:calc(80px + env(safe-area-inset-top));bottom:auto;left:auto;width:min(440px,calc(100vw - 32px));max-height:calc(100svh - 96px);overflow:auto}
 .ck[hidden],.fq[hidden],.ck [hidden]{display:none!important}
