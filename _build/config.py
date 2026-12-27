@@ -36,6 +36,11 @@ INSTAGRAM = ''         # ex.: 'https://instagram.com/darkdiamondluxury' (se pree
 # Acrescentar aqui o Facebook, o TikTok, o Perfil Google e o TripAdvisor quando estiverem confirmados.
 SAME_AS = ['https://www.instagram.com/darkdiamondluxury/']
 
+# Linha "Veículo" das páginas de destino (27/12, aprovada pelo Fábio): curta; a lista completa (FLEET) fica nas agências, na página inicial e na reserva.
+FLEET_SHORT = {'pt': 'Mercedes-Benz, do Classe E ao minibus de 21 lugares, conforme o grupo',
+               'en': 'Mercedes-Benz, from the E-Class to a 21-seat minibus, to suit your group',
+               'es': 'Mercedes-Benz, del Clase E al minibús de 21 plazas, según el grupo',
+               'fr': 'Mercedes-Benz, de la Classe E au minibus de 21 places, selon le groupe'}
 FLEET = {'fr': 'Mercedes-Benz Classe S, Classe E, Classe V, Vito, Sprinter et minibus de 21 places',
          'pt': 'Mercedes-Benz Classe S, Classe E, Classe V, Vito, Sprinter e minibus de 21 lugares',
          'en': 'Mercedes-Benz S-Class, E-Class, V-Class, Vito, Sprinter and a 21-seat minibus',

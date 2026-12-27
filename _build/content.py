@@ -2,7 +2,7 @@
 # Onde falta um dado da empresa aparece <span class="todo">[…]</span> (a dourado) para ser fácil de encontrar.
 import journal
 from experiences import EXP
-from config import COVERAGE, DESTS, EMAIL, FLEET, LANGS_SPOKEN, LEGAL, PHONES
+from config import COVERAGE, DESTS, EMAIL, FLEET, FLEET_SHORT, LANGS_SPOKEN, LEGAL, PHONES
 
 TODO = lambda s: f'<span class="todo">[{s}]</span>'  # noqa: E731
 PH = ' · '.join(PHONES)
@@ -421,21 +421,21 @@ DL = {  # rótulos comuns às páginas de destino
             desc='Private transfer from Lisbon or Lisbon airport to {nt}, about {t}. One-way, return or a day trip with a chauffeur. Price confirmed before you book.',
             h1='Private transfer from Lisbon to {nt}', about='About {nt}', see='Worth seeing', opts='How to go',
             o=['<b>One-way or return transfer</b>, from the airport, your hotel, the cruise port or any address.', '<b>Day trip</b> with the chauffeur waiting and moving you between stops.', '{combo}'],
-            facts='The journey', rows=[('From Lisbon airport', '≈ {km} km'), ('Journey time', '≈ {t}'), ('Vehicle', FLEET['en']), ('Pick-up', 'Airport, hotel, cruise port or any address')],
+            facts='The journey', rows=[('From Lisbon airport', '≈ {km} km'), ('Journey time', '≈ {t}'), ('Vehicle', FLEET_SHORT['en']), ('Pick-up', 'Airport, hotel, cruise port or any address')],
             note='Indicative times, which may vary.', others='Other destinations', book='Book this transfer', call='Call us',
             cta='Going to {nt}?', ctap='Choose the date, the time and the number of passengers. The price appears at the end of the booking.'),
  'pt': dict(title='Transfer privado de Lisboa para {nt} · Dark Diamond Luxury',
             desc='Transfer privado de Lisboa ou do aeroporto para {nt}, cerca de {t}. Só ida, ida e volta ou passeio de um dia com motorista. Preço confirmado antes de reservar.',
             h1='Transfer privado de Lisboa para {nt}', about='Sobre {nt}', see='A não perder', opts='Como ir',
             o=['<b>Transfer só de ida ou ida e volta</b>, a partir do aeroporto, do hotel, do porto de cruzeiros ou de qualquer morada.', '<b>Passeio de um dia</b> com o motorista à espera e a levá-lo entre paragens.', '{combo}'],
-            facts='A viagem', rows=[('Desde o aeroporto de Lisboa', '≈ {km} km'), ('Duração', '≈ {t}'), ('Veículo', FLEET['pt']), ('Recolha', 'Aeroporto, hotel, porto de cruzeiros ou qualquer morada')],
+            facts='A viagem', rows=[('Desde o aeroporto de Lisboa', '≈ {km} km'), ('Duração', '≈ {t}'), ('Veículo', FLEET_SHORT['pt']), ('Recolha', 'Aeroporto, hotel, porto de cruzeiros ou qualquer morada')],
             note='Tempos indicativos, que podem variar.', others='Outros destinos', book='Reservar este transfer', call='Ligar',
             cta='Vai {ng}?', ctap='Escolha a data, a hora e o número de passageiros. O preço aparece no fim da reserva.'),
  'es': dict(title='Traslado privado de Lisboa {ng} · Dark Diamond Luxury',
             desc='Traslado privado desde Lisboa o el aeropuerto {ng}, unos {t}. Solo ida, ida y vuelta o excursión de un día con chófer. Precio confirmado antes de reservar.',
             h1='Traslado privado de Lisboa {ng}', about='Sobre {nt}', see='Imprescindibles', opts='Cómo ir',
             o=['<b>Traslado solo ida o ida y vuelta</b>, desde el aeropuerto, el hotel, el puerto de cruceros o cualquier dirección.', '<b>Excursión de un día</b> con el chófer esperando y llevándole entre paradas.', '{combo}'],
-            facts='El viaje', rows=[('Desde el aeropuerto de Lisboa', '≈ {km} km'), ('Duración', '≈ {t}'), ('Vehículo', FLEET['es']), ('Recogida', 'Aeropuerto, hotel, puerto de cruceros o cualquier dirección')],
+            facts='El viaje', rows=[('Desde el aeropuerto de Lisboa', '≈ {km} km'), ('Duración', '≈ {t}'), ('Vehículo', FLEET_SHORT['es']), ('Recogida', 'Aeropuerto, hotel, puerto de cruceros o cualquier dirección')],
             note='Tiempos orientativos, que pueden variar.', others='Otros destinos', book='Reservar este traslado', call='Llamar',
             cta='¿Va {ng}?', ctap='Elija la fecha, la hora y el número de pasajeros. El precio aparece al final de la reserva.'),
 }
@@ -668,7 +668,7 @@ DL['fr'] = dict(
     desc="Transfert privé depuis Lisbonne ou l'aéroport {ng}, environ {t}. Aller simple, aller-retour ou excursion d'une journée avec chauffeur. Prix confirmé avant de réserver.",
     h1='Transfert privé de Lisbonne {ng}', about='Découvrir {nt}', see='À ne pas manquer', opts='Comment y aller',
     o=["<b>Transfert aller simple ou aller-retour</b>, depuis l'aéroport, votre hôtel, le port de croisières ou toute adresse.", "<b>Excursion d'une journée</b> avec le chauffeur qui vous attend et vous conduit d'étape en étape.", '{combo}'],
-    facts='Le trajet', rows=[("Depuis l'aéroport de Lisbonne", '≈ {km} km'), ('Durée', '≈ {t}'), ('Véhicule', FLEET['fr']), ('Prise en charge', 'Aéroport, hôtel, port de croisières ou toute adresse')],
+    facts='Le trajet', rows=[("Depuis l'aéroport de Lisbonne", '≈ {km} km'), ('Durée', '≈ {t}'), ('Véhicule', FLEET_SHORT['fr']), ('Prise en charge', 'Aéroport, hôtel, port de croisières ou toute adresse')],
     note='Temps indicatifs, pouvant varier.', others='Autres destinations', book='Réserver ce transfert', call='Appeler',
     cta='Vous allez {ng} ?', ctap="Choisissez la date, l'heure et le nombre de passagers. Le prix s'affiche à la fin de la réservation.")
 
