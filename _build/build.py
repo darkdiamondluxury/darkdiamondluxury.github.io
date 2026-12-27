@@ -67,7 +67,6 @@ def build_home(lang):
         '{{PLACES_JSON}}': json.dumps([[n[lang] if isinstance(n, dict) else n, m] for n, m, _ in PLACES], ensure_ascii=False),
         '{{DLINKS}}': dlinks,
         '{{HERO_PIC}}': pic('https://images.unsplash.com/photo-1765461734605-34657fa04db2?auto=format&fit=crop&w=2200&q=70', 'id="heroImg" alt="" fetchpriority="high" onerror="this.style.display=\'none\'"', fp=.6),
-        '{{PIC_STMT}}': pic('https://images.unsplash.com/photo-1503944251010-cbf290919d9d?auto=format&fit=crop&w=1600&q=70', 'alt="" loading="lazy" onerror="this.style.display=\'none\'"'),
         '{{PIC_LEATHER}}': pic('https://images.unsplash.com/photo-1580929945040-a16adedf9f6a?auto=format&fit=crop&w=2000&q=70', 'alt="" loading="lazy" onerror="this.style.display=\'none\'"'),
         # B12 (14/12): a página não leva preços; só os nomes das tours. O preço vem do servidor no último passo.
         '{{PRICES_JSON}}': json.dumps({'tours': [n for n, _p in prices_lookup(lang)['tours']]}, ensure_ascii=False),
@@ -81,6 +80,7 @@ def build_home(lang):
         '{{EVENTS_URL}}': url('events', lang),
         '{{LONG_URL}}': url('longdistance', lang),
         '{{AG_URL}}': url('agencies', lang),
+        '{{JOURNAL_LINE}}': '\n  <p class="h5-jr"><a href="/journal/">Journal <span aria-hidden="true">→</span></a></p>' if lang == 'en' else '',  # os guias só existem em inglês
         '{{WHATSAPP}}': WHATSAPP,
         '{{BK_URL}}': BOOKINGS_URL,
         '{{BK_KEY}}': BOOKINGS_KEY,
@@ -100,6 +100,7 @@ def build_home(lang):
     tpl = re.sub(r'(data-i18n-ph="(\w+)"\s+placeholder=")[^"]*(")', lambda m: m.group(1) + E(t[m.group(2)]) + m.group(3), tpl)
     assert '{{' not in tpl, re.findall(r'\{\{\w+\}\}', tpl)
     write(url('home', lang), tpl)
+
 
 
 # ---------------------------------------------------------------- páginas interiores

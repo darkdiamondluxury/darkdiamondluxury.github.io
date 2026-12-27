@@ -520,6 +520,23 @@ footer{padding-bottom:96px}
 .nav .menu summary{width:44px;height:44px}}
 @media (max-width:420px){.lang a{min-width:37px}.nav{padding-inline:12px;gap:5px}}
 @media (max-width:374px){.brand .dk,.brand .dm{display:none}.lang a{min-width:42px}}
+/* 27/12: página inicial em 5 blocos */
+.strip{background:var(--green);padding:clamp(34px,6vh,64px) var(--pad)}
+.strip .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);max-width:1100px;margin:0 auto}
+.strip .nums div{min-width:0;max-width:none}
+.strip .nums b{font-size:clamp(1.5rem,1rem + 1.4vw,2.3rem);white-space:nowrap}
+.strip .nums span{margin-top:8px;font-size:1rem;color:var(--muted)}
+@media (max-width:700px){.strip{padding:30px var(--pad) 34px}.strip .nums{grid-template-columns:1fr;gap:14px}
+ .strip .nums div{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:14px;align-items:baseline}
+ .strip .nums b{font-size:1.2rem}.strip .nums span{margin:0;font-size:.95rem}}
+.anc{display:block;scroll-margin-top:90px}
+.h5-jr{background:var(--green-2);margin:0;padding:0 var(--pad) clamp(40px,7vh,80px);text-align:center}
+.h5-jr a{color:var(--gold);font-family:var(--display);font-size:1rem;letter-spacing:.04em;text-decoration:none;display:inline-block;padding:12px 8px}
+.h5-jr a:hover{text-decoration:underline;text-underline-offset:.3em}
+.vclass{min-height:min(100svh,820px)}
+.pline{background:var(--green);padding:clamp(28px,5vh,48px) var(--pad);border-top:1px solid rgba(238,234,223,.1);text-align:center}
+.pline p{margin:0;color:var(--muted)}
+.pline a{color:var(--gold);text-underline-offset:.25em;white-space:nowrap;display:inline-block;padding:10px 4px}
 /*LETRA-INI*/
 /* LETRA (27/12, decisão do Fábio): texto corrido em Jost, com maiúsculas e minúsculas; Cinzel só em títulos, botões e etiquetas curtas. Fonte única: _build/letra.css (copiada para page.css e home.html por _build/letra.py) */
 @font-face{font-family:"Jost";src:url(/assets/jost-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
@@ -573,48 +590,21 @@ p,li,dd{text-wrap:pretty}
     </div>
   </section>
 
-  <!-- SEM CERIMÓNIA -->
-  <section class="stmt" aria-labelledby="st-h">
-    <div class="pic"><picture><source media="(orientation:portrait)" srcset="https://images.unsplash.com/photo-1503944251010-cbf290919d9d?auto=format&fit=crop&w=600&q=70&h=1300 600w, https://images.unsplash.com/photo-1503944251010-cbf290919d9d?auto=format&fit=crop&w=900&q=70&h=1950 900w" sizes="100vw"><img src="https://images.unsplash.com/photo-1503944251010-cbf290919d9d?auto=format&fit=crop&w=1600&q=70" srcset="https://images.unsplash.com/photo-1503944251010-cbf290919d9d?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1503944251010-cbf290919d9d?auto=format&fit=crop&w=1200&q=70 1200w, https://images.unsplash.com/photo-1503944251010-cbf290919d9d?auto=format&fit=crop&w=1600&q=70 1600w, https://images.unsplash.com/photo-1503944251010-cbf290919d9d?auto=format&fit=crop&w=2200&q=70 2200w" sizes="100vw" alt="" loading="lazy" onerror="this.style.display='none'"></picture></div>
-    <div class="txt">
-      <h2 class="display" id="st-h" data-i18n="sth">Without the fuss.</h2>
-      <p class="lead" data-i18n="stp">We plan the route, track your flight and keep to the agreed time.</p>
-      <div class="nums">
+  <!-- FAIXA: 24/7, 4 línguas, 3 países (27/12: página inicial em 5 blocos, uma ideia por ecrã) -->
+  <section class="strip" aria-label="24/7">
+    <div class="nums">
         <div><b data-i18n="fa_b">24/7</b><span data-i18n="fa_s">whatever time the flight lands</span></div>
         <div><b data-i18n="fb_b">4 languages</b><span data-i18n="fb_s">Portuguese, English, Spanish and French</span></div>
         <div><b data-i18n="fc_b">3 countries</b><span data-i18n="fc_s">Portugal, Spain and France</span></div>
       </div>
-    </div>
   </section>
 
-  <!-- DESTINOS -->
-  <section class="dest" id="destinos" aria-labelledby="dest-h">
-    <div class="bgimg" id="destBg" aria-hidden="true"></div>
-    <div class="head">
-      <h2 class="display" id="dest-h" data-i18n="dh">Where to?</h2>
-      <p data-i18n="dp">Approximate travel time from Lisbon airport. Pick a destination to book.</p>
-    </div>
-    <div class="track" id="track" role="listbox" aria-label="Destinos"></div>
-    <div class="sel"><p class="tm" id="selTm" aria-live="polite"></p><button type="button" class="btn" id="selGo"></button></div>
-    <p class="swipe" data-i18n="swipe">Swipe to see more destinations</p>
-  </section>
 
-  <!-- EXPERIÊNCIAS (D14) -->
+  <!-- EXPERIÊNCIAS (D14). O menu "Destinos" traz aqui. -->
+  <span class="anc" id="destinos"></span>
   <section class="xpband" id="experiencias" aria-labelledby="xp-h"><div class="xpband-in"><h2 class="display" id="xp-h">Experiences</h2><p class="xpband-p">Private days from Lisbon, with your chauffeur at your side.</p><div class="xp-cards"><a class="xp-card" href="/lisbon-to-sintra/"><div class="xp-img"><img src="https://images.unsplash.com/photo-1697394494123-c6c1323a14f7?auto=format&fit=crop&w=900&q=70&h=1100" alt="" loading="lazy" decoding="async"></div><div class="xp-txt"><h3>Sintra & Cascais</h3><p>A private day along the Atlantic coast</p><span class="xp-more">Discover <span aria-hidden="true">→</span></span></div></a><a class="xp-card" href="/lisbon-to-porto/"><div class="xp-img"><img src="https://images.unsplash.com/photo-1768565540385-5195e32bb44b?auto=format&fit=crop&w=900&q=70&h=1100" alt="" loading="lazy" decoding="async"></div><div class="xp-txt"><h3>Porto</h3><p>In a day, from Lisbon</p><span class="xp-more">Discover <span aria-hidden="true">→</span></span></div></a><a class="xp-card" href="/lisbon-to-fatima/"><div class="xp-img"><img src="https://images.pexels.com/photos/30443719/pexels-photo-30443719.jpeg?auto=compress&cs=tinysrgb&w=900&h=1100&fit=crop" alt="" loading="lazy" decoding="async"></div><div class="xp-txt"><h3>Fátima</h3><p>A day of reflection</p><span class="xp-more">Discover <span aria-hidden="true">→</span></span></div></a></div></div></section>
+  <p class="h5-jr"><a href="/journal/">Journal <span aria-hidden="true">→</span></a></p>
 
-  <!-- SERVIÇOS -->
-  <section class="services" id="servicos" aria-labelledby="svc-h">
-    <div class="bgimg" id="svcBg" aria-hidden="true"></div>
-    <div class="head">
-      <h2 class="display" id="svc-h" data-i18n="svch">At your pace.</h2>
-      <p data-i18n="svcp">Choose the service you need.</p>
-    </div>
-    <div class="track" id="svcTrack" role="listbox" aria-label="Serviços"></div>
-    <div class="svcsel">
-      <p id="svcDesc" aria-live="polite"></p>
-      <div class="svcact"><button type="button" class="btn" id="svcGo"></button><a class="more" id="svcMore" href="#"></a></div>
-    </div>
-  </section>
 
   <!-- FROTA -->
   <section class="vclass" id="frota" aria-labelledby="v-h">
@@ -650,7 +640,7 @@ p,li,dd{text-wrap:pretty}
   </script>
 
   <!-- RESERVA -->
-  <section class="book" id="reservar" aria-labelledby="b-h">
+  <section class="book" id="reservar" aria-labelledby="b-h"><span class="anc" id="servicos"></span>
     <div class="wrap">
       <div>
         <h2 class="display" id="b-h" data-i18n="bh">Book in a few taps.</h2>
@@ -661,15 +651,7 @@ p,li,dd{text-wrap:pretty}
   </section>
 
   <!-- PARCEIROS -->
-  <section class="partners" id="parceiros" aria-labelledby="pb-h">
-    <div class="wrap">
-      <h2 class="display" id="pb-h" data-i18n="pbh">Want to work with us?</h2>
-      <div>
-        <p data-i18n="pbp">We work with agencies, tour operators and cruise lines across Portugal, Spain and France. See how we work and ask for our terms.</p>
-        <a class="btn dark" href="/agencies/" data-i18n="pbc">Become a partner</a>
-      </div>
-    </div>
-  </section>
+  <section class="pline" id="parceiros"><p><span data-i18n="pbh">Want to work with us?</span> <a href="/agencies/"><span data-i18n="pbc">Become a partner</span> <span aria-hidden="true">→</span></a></p></section>
 </main>
 
 <footer>
@@ -733,36 +715,7 @@ const MSGT = {"tpl": "Hello! I'd like to book.\nService: {svc}\nPick-up: {from}\
 T[lang].msg = d => MSGT.tpl.replace(/\{(\w+)\}/g, (_, k) => k==='flight' ? (d.flight ? MSGT.flight + d.flight : '') : k==='notes' ? (d.notes ? MSGT.notes + d.notes : '') : (d[k] ?? ''));
 const PLACES = [["Baixa · Chiado", "20 min"], ["Cascais", "35 min"], ["Sintra", "35 min"], ["Arrábida", "45 min"], ["Óbidos and Nazaré", "1h"], ["Comporta", "1h15"], ["Évora", "1h30"], ["Fátima", "1h30"], ["Algarve", "2h45"], ["Porto", "3h"], ["Douro Valley", "3h30"], ["Madrid", "6h"], ["Seville", "4h"], ["Marbella", "5h30"]];
 
-let svcPick = 0, dirPick = 0, pickI = 1, destI = 0, lockUntil = 0;
-/* fotografias de fundo no tamanho e na proporção do ecrã (telemóvel ao alto = foto vertical) */
-const IMGS = (()=>{ const d=Math.min(devicePixelRatio||1,1.5), r=x=>Math.min(2400,Math.ceil(x*d*1.1/100)*100); return {w:r(innerWidth),h:r(innerHeight)}; })();
-const U = id => { const u = id.startsWith('http') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=2000&q=68`;
-  return u.replace(/([?&])w=\d+/, `$1w=${IMGS.w}`) + `&h=${IMGS.h}` + (u.includes('pexels.com') ? '&fit=crop' : ''); };
-/* uma fotografia por destino (mesma ordem de PLACES);  */
-const DIMG = ['1585208798174-6cedd86e019a','1587973878097-ef3aabd5eeaa','1697394494123-c6c1323a14f7','1590562221499-25e4d77051f8','1742122208689-6f1f093a8e54','1672825952732-ecef34882416','1644183521042-377da9d4aea3','https://images.pexels.com/photos/30443719/pexels-photo-30443719.jpeg?auto=compress&cs=tinysrgb&w=2000','https://images.pexels.com/photos/33887497/pexels-photo-33887497.jpeg?auto=compress&cs=tinysrgb&w=2000','1768565540385-5195e32bb44b','1724185022490-cf80fbc82888','1539037116277-4db20889f2d4','1661442196003-f2f6eb54bd94','https://images.pexels.com/photos/28428861/pexels-photo-28428861.jpeg?auto=compress&cs=tinysrgb&w=2000'].map(U);
-const SVCI = ['1562584674-b0e112e53fd7','1765459856355-6e086cfe27f1','1697394494123-c6c1323a14f7','1768777277442-daa05eba8b89','1724185022490-cf80fbc82888','1599640842225-85d111c60e6b'].map(U);
-const SVCMORE = ['/lisbon-airport-transfer/','/chauffeur-at-disposal-lisbon/','/private-tours-portugal/','/events-weddings-transport-portugal/','/long-distance-transfers-portugal-spain/','/lisbon-cruise-port-transfer/'];
-let svcI = 0;
-/* pré-carregar todas as fotografias dos carrosséis em segundo plano, para o movimento sair fluido desde o primeiro slide */
-function preloadSel(){ const c=navigator.connection; if(c&&(c.saveData||/2g/.test(c.effectiveType||''))) return; [...DIMG,...SVCI].forEach(u=>{ const x=new Image(); x.decoding='async'; x.src=u; }); }
-(window.requestIdleCallback||(f=>setTimeout(f,400)))(preloadSel);
-function setSvc(i,center){
-  svcI=i; const t=T[lang], tr=document.getElementById('svcTrack');
-  tr.querySelectorAll('.place').forEach((b,k)=>b.setAttribute('aria-current',k===i));
-  document.querySelectorAll('#svcBg img').forEach(im=>im.classList.toggle('on',+im.dataset.i===i));
-  document.getElementById('svcDesc').textContent = t['v'+(i+1)+'p'];
-  document.getElementById('svcGo').textContent = t.cta_short;
-  const m=document.getElementById('svcMore'); m.textContent=t.more; if(SVCMORE[i]){ m.href=SVCMORE[i]; m.style.display=''; } else m.style.display='none';
-  if(center){ lockUntil=Date.now()+800; const b=tr.children[i]; tr.scrollTo({left:b.offsetLeft+b.offsetWidth/2-tr.clientWidth/2}); }
-}
-function setDest(i,center){
-  destI=i; const t=T[lang], tr=document.getElementById('track'), m=PLACES[i][1];
-  tr.querySelectorAll('.place').forEach((b,k)=>b.setAttribute('aria-current',k===i));
-  document.querySelectorAll('#destBg img').forEach(im=>im.classList.toggle('on',+im.dataset.i===i));
-  document.getElementById('selTm').innerHTML = m?`<b>≈ ${m}</b> ${t.from}`:`<b>${t.onreq}</b>`;
-document.getElementById('selGo').textContent = t.go;
-  if(center){ lockUntil=Date.now()+800; const b=tr.children[i]; tr.scrollTo({left:b.offsetLeft+b.offsetWidth/2-tr.clientWidth/2}); }
-}
+let svcPick = 0, dirPick = 0, pickI = 1;
 
 function render(){
   const t = T[lang];
@@ -770,12 +723,6 @@ function render(){
   /* o texto já vem traduzido no HTML: só se troca o que for diferente (trocar o topo atrasava o primeiro ecrã no telemóvel) */
   document.querySelectorAll('[data-i18n]').forEach(el=>{ const v=t[el.dataset.i18n]; if(typeof v==='string' && el.textContent!==v) el.textContent=v; });
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder=t[el.dataset.i18nPh]; });
-  document.getElementById('track').innerHTML = PLACES.map(([n],i)=>`<button class="place" type="button" role="option" data-i="${i}" aria-current="${i===destI}">${n}</button>`).join('');
-  document.getElementById('destBg').innerHTML = DIMG.map((u,i)=>`<img src="${u}" alt="" decoding="async" class="${i===destI?'on':''}" data-i="${i}" onerror="this.remove()">`).join('');
-  setDest(destI,false);
-  document.getElementById('svcTrack').innerHTML = [1,2,3,4,5,6].map((n,i)=>`<button class="place" type="button" role="option" data-i="${i}" aria-current="${i===svcI}">${t['v'+n+'h']}</button>`).join('');
-  document.getElementById('svcBg').innerHTML = SVCI.map((u,i)=>`<img src="${u}" alt="" decoding="async" class="${i===svcI?'on':''}" data-i="${i}" onerror="this.remove()">`).join('');
-  setSvc(svcI,false);
   renderPick();
 }
 let pickAll=false;
@@ -800,7 +747,6 @@ document.getElementById('quote').addEventListener('submit', e=>{ e.preventDefaul
 /* estado 'a enviar': bloqueia o botão enquanto o pedido segue, para não haver pedidos duplicados */
 function setBusy(btn,on,label){ btn.disabled=on; btn.setAttribute('aria-busy',on?'true':'false'); if(label) btn.textContent=label; }
 
-document.getElementById('selGo').addEventListener('click', ()=>bookPlace(destI));
 
 /* ===================== RESERVA EM PASSOS =====================
    Um só fluxo para todo o site: serviço → destino → quando → quantos → contacto → resumo.
@@ -1312,7 +1258,6 @@ function spStart(opts){
   const n = sp.svc<0 ? 1 : !sp.to.trim() ? 2 : (opts&&opts.step) || 3;
   spGo(n); jump(sp$('reservar'));
 }
-function bookPlace(i){ spStart({svc:0,dir:0,to:PLACES[i][0],step:3}); }
 try{ const u=new URLSearchParams(location.search), q=u.get('to'), sv=u.get('svc'), c=u.get('car');
   if(sv!==null&&/^[0-5]$/.test(sv)){ sp.svc=+sv; if(!q) sp.to=''; }
   if(c&&CAP[c]){ sp.car=c; sp.carAuto=false; }
@@ -1329,45 +1274,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
   const id=a.getAttribute('href').slice(1); const el = id==='top' ? null : document.getElementById(id);
   if(id && id!=='top' && !el) return; e.preventDefault(); jump(el);
 }));
-
-/* seletores (destinos e serviços): o que está ao centro fica selecionado; setas, clique e arrastar com o rato */
-function bindSel(tr,pv,nx,get,set,n){
-  let raf=0;
-  const near=()=>{ raf=0; if(Date.now()<lockUntil) return; const c=tr.scrollLeft+tr.clientWidth/2; let best=0,d=1e9;
-    [...tr.children].forEach((b,k)=>{ const x=Math.abs(b.offsetLeft+b.offsetWidth/2-c); if(x<d){d=x;best=k;} });
-    if(best!==get()) set(best,false); };
-  tr.addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(near); },{passive:true});
-  
-  tr.addEventListener('click',e=>{ const b=e.target.closest('.place'); if(b) set(+b.dataset.i,true); });
-  let down=false,sx=0,sl=0,moved=false;
-  tr.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; down=true;moved=false;sx=e.clientX;sl=tr.scrollLeft; });
-  addEventListener('pointermove',e=>{ if(!down) return; const dx=e.clientX-sx; if(Math.abs(dx)>4){moved=true;tr.classList.add('drag');} tr.scrollLeft=sl-dx; });
-  addEventListener('pointerup',()=>{ if(!down) return; down=false; tr.classList.remove('drag'); if(moved) set(get(),true); });
-  tr.addEventListener('click',e=>{ if(moved){ e.stopPropagation(); e.preventDefault(); moved=false; } },true);
-}
-bindSel(document.getElementById('track'),null,null,()=>destI,setDest,PLACES.length);
-bindSel(document.getElementById('svcTrack'),null,null,()=>svcI,setSvc,6);
-/* recentrar os carrosséis: depois da fonte carregar, ao voltar atrás e ao rodar o ecrã */
-function centerTrack(tr,i){
-  const b=tr.children[i]; if(!b) return;
-  const br=b.getBoundingClientRect(), tb=tr.getBoundingClientRect();
-  tr.style.scrollBehavior='auto';
-  tr.scrollLeft += (br.left+br.width/2) - (tb.left+tr.clientWidth/2);
-  tr.style.scrollBehavior='';
-}
-function recenterTracks(){
-  lockUntil=Date.now()+400;
-  centerTrack(document.getElementById('track'),destI);
-  centerTrack(document.getElementById('svcTrack'),svcI);
-}
-recenterTracks();
-if(document.fonts&&document.fonts.ready) document.fonts.ready.then(recenterTracks);
-addEventListener('load',recenterTracks);
-addEventListener('pageshow',recenterTracks);
-let rzT=0; addEventListener('resize',()=>{ clearTimeout(rzT); rzT=setTimeout(recenterTracks,150); });
-document.getElementById('svcGo').addEventListener('click',()=>{
-  spStart({svc:svcI, dir:0});
-});
 
 /* botão fixo de reserva: só aparece depois do topo e enquanto não tapa (nem fica a menos de 24 px de) outra ligação, botão ou campo */
 (()=>{
@@ -1386,7 +1292,7 @@ document.querySelectorAll('[data-svc]').forEach(a=>a.addEventListener('click',()
 
 /* até onde se desce na página inicial: cada secção conta uma vez por visita */
 if('IntersectionObserver' in window){ const seen={}; const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting&&!seen[en.target.id]){ seen[en.target.id]=1; if(window.gcEv) gcEv('home-viu-'+en.target.id,location.pathname); io.unobserve(en.target); } }),{threshold:.35});
-  ['destinos','servicos','frota','reservar'].forEach(id=>{ const el=document.getElementById(id); if(el) io.observe(el); }); }
+  ['experiencias','frota','avaliacoes','reservar'].forEach(id=>{ const el=document.getElementById(id); if(el) io.observe(el); }); }
 
 /* nav fica sólida depois do topo */
 const nav=document.getElementById('nav');
@@ -1407,10 +1313,6 @@ addEventListener('DOMContentLoaded',()=>{ if(!window.gsap || reduce) return;
     .from('.hero .bg',{opacity:0,duration:2.4,ease:'sine.inOut'},.1);
   gsap.to('.hero .bg img',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 
-  // O gesto principal: a frase acende-se palavra a palavra com o scroll
-  const lead=document.querySelector('.stmt .lead');
-  lead.innerHTML = lead.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
-  gsap.fromTo('.stmt .lead .w',{opacity:.22},{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:'.stmt .lead',start:'top 82%',end:'bottom 48%',scrub:.6}});
 
   gsap.fromTo('.vclass .img img',{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:'.vclass',start:'top bottom',end:'bottom bottom',scrub:true}});
   addEventListener('load',()=>ScrollTrigger.refresh());
