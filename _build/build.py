@@ -85,7 +85,7 @@ def build_home(lang):
         '{{BK_URL}}': BOOKINGS_URL,
         '{{BK_KEY}}': BOOKINGS_KEY,
         '{{GOAT}}': GOAT,
-        '{{EXPERIENCES}}': experiences.band_html(lang, url, lambda u: f'<img src="{_sized(u, 900, 1100)}" alt="" loading="lazy" decoding="async">', IMG),
+        '{{EXPERIENCES}}': experiences.band_html(lang, url, lambda u: f'<img src="{_sized(u, 900, 1100)}" srcset="{_sized(u, 420, 520)} 420w, {_sized(u, 900, 1100)} 900w" sizes="(max-width:700px) 38vw, (max-width:860px) 92vw, 30vw" alt="" loading="lazy" decoding="async">', IMG),
         '{{REVIEWS}}': reviews.home_html(lang, BOOKINGS_URL.rsplit('/', 1)[0] + '/', BOOKINGS_KEY),
     }
     for k, v in rep.items():
@@ -110,6 +110,11 @@ const solid=()=>nav.classList.toggle('solid', scrollY>40);
 addEventListener('scroll',solid,{passive:true}); solid();
 document.getElementById('toTop').addEventListener('click',()=>scrollTo({top:0,behavior:'instant'}));
 document.getElementById('yr').textContent=new Date().getFullYear();
+/* telemóvel: barra de reserva depois do topo; esconde-se quando há outros botões de ação ou o rodapé à vista */
+(()=>{const m=document.getElementById('mbar'),hero=document.querySelector('.phero');if(!m||!hero)return;let r=0;
+const upd=()=>{r=0;const busy=[...document.querySelectorAll('main .actions,footer')].some(e=>{const x=e.getBoundingClientRect();return x.top<innerHeight-8&&x.bottom>0});
+  m.classList.toggle('on',hero.getBoundingClientRect().bottom<innerHeight*.35&&!busy);};
+const ask=()=>{if(!r)r=requestAnimationFrame(upd)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);ask();})();
 </script>'''
 
 
@@ -209,6 +214,12 @@ def build_page(page, lang, d):
     blocks = ''.join(block_html(b, lang, ctx) for b in bl) + tail
     if page in experiences.EXP:  # D14: experiência logo a seguir ao topo; o resto da página fica igual
         blocks = experiences.section_html(page, lang, url('home', lang), url) + blocks
+    # D22: no telemóvel, a reserva fica sempre à mão nas páginas de destino e de serviço (não nos guias nem nas páginas legais)
+    mbar = ''
+    if d.get('ctas') and d['ctas'][0][0] == 'book' and (page.startswith('d-') or page in ('airport', 'cruise', 'chauffeur', 'tours', 'events', 'longdistance')):
+        bh = re.search(r'href="([^"]+)"', cta_buttons(lang, d['ctas'][:1], ctx)).group(1)
+        bl_ = d['ctas'][0][1] if page in ('chauffeur', 'events') else l['book']
+        mbar = f'<div class="mbar" id="mbar"><a class="btn" href="{bh}">{E(bl_)}</a><a class="btn wa" href="https://wa.me/{WHATSAPP}" rel="noopener">WhatsApp</a></div>'
     t = T[lang]
     h = url('home', lang)
     links = (f'<a href="{h}#destinos">{t["nav_dest"]}</a><a href="{h}#servicos">{t["nav_svc"]}</a>'
@@ -230,6 +241,7 @@ def build_page(page, lang, d):
 {hero}
 {blocks}
 </main>
+{mbar}
 {footer(lang)}
 {PAGE_JS}
 {GOAT}

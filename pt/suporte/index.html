@@ -23,7 +23,7 @@
 <meta name="google-site-verification" content="7xoDgQRwv990JpySxhvBizAM3TBYI5-SQdsn1q0e9Ig">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dark Diamond Luxury", "item": "https://darkdiamondluxury.pt/pt/"}, {"@type": "ListItem", "position": 2, "name": "Suporte da app Despacho", "item": "https://darkdiamondluxury.pt/pt/suporte/"}]}]}</script>
 <link rel="preload" href="/assets/cinzel-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/page.css?v=47baa12d">
+<link rel="stylesheet" href="/assets/page.css?v=285fd7ea">
 </head>
 <body class="pg-support">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -40,6 +40,7 @@
 <section class="phero plain"><div class="in"><p class="crumbs"><a href="/pt/">Início</a> / Suporte da app Despacho</p><h1 class="display">Suporte da app Despacho</h1><p class="lead">Despacho é a app interna da equipa e dos motoristas da Dark Diamond Luxury.</p></div></section>
 <section class="sec"><div class="wrap prose"><h2>Precisa de ajuda?</h2><p>Para problemas de acesso, palavra-passe ou funcionamento da app, contacte-nos:</p><p>Email: <a href="mailto:geral@darkdiamondluxury.pt">geral@darkdiamondluxury.pt</a><br>Telefone: +351 932 666 254 · +351 960 033 622</p><p>O acesso à app é criado pela gerência. Se é motorista e ainda não tem acesso, fale com o escritório.</p></div></section>
 </main>
+
 <footer>
   <div class="foot-top">
     <div class="word"><img src="/assets/logo-320.webp" alt="" width="200" height="200" loading="lazy"><span class="dk">Dark</span> <span class="dm">Diamond</span><br><em>Luxury</em></div>
@@ -85,6 +86,11 @@ const solid=()=>nav.classList.toggle('solid', scrollY>40);
 addEventListener('scroll',solid,{passive:true}); solid();
 document.getElementById('toTop').addEventListener('click',()=>scrollTo({top:0,behavior:'instant'}));
 document.getElementById('yr').textContent=new Date().getFullYear();
+/* telemóvel: barra de reserva depois do topo; esconde-se quando há outros botões de ação ou o rodapé à vista */
+(()=>{const m=document.getElementById('mbar'),hero=document.querySelector('.phero');if(!m||!hero)return;let r=0;
+const upd=()=>{r=0;const busy=[...document.querySelectorAll('main .actions,footer')].some(e=>{const x=e.getBoundingClientRect();return x.top<innerHeight-8&&x.bottom>0});
+  m.classList.toggle('on',hero.getBoundingClientRect().bottom<innerHeight*.35&&!busy);};
+const ask=()=>{if(!r)r=requestAnimationFrame(upd)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);ask();})();
 </script>
 <script data-goatcounter="https://darkdiamondluxury.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>

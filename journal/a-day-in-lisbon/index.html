@@ -23,7 +23,7 @@
 <meta name="google-site-verification" content="7xoDgQRwv990JpySxhvBizAM3TBYI5-SQdsn1q0e9Ig">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dark Diamond Luxury", "item": "https://darkdiamondluxury.pt/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://darkdiamondluxury.pt/journal/"}, {"@type": "ListItem", "position": 3, "name": "A day in Lisbon: from the river to Belém", "item": "https://darkdiamondluxury.pt/journal/a-day-in-lisbon/"}]}, {"@type": "Article", "headline": "A day in Lisbon: from the river to Belém", "description": "The classic Lisbon route for a day ashore, from Alfama and the castle to Praça do Comércio, Chiado and Belém by the Tagus.", "image": "https://images.unsplash.com/photo-1653580978823-2f087049fa04?auto=format&fit=crop&w=1200&q=45&h=630", "inLanguage": "en", "url": "https://darkdiamondluxury.pt/journal/a-day-in-lisbon/", "author": {"@id": "https://darkdiamondluxury.pt/#org", "@type": "Organization", "name": "Dark Diamond Luxury", "url": "https://darkdiamondluxury.pt/"}, "publisher": {"@id": "https://darkdiamondluxury.pt/#org", "@type": "Organization", "name": "Dark Diamond Luxury", "url": "https://darkdiamondluxury.pt/"}, "datePublished": "2026-12-26"}]}</script>
 <link rel="preload" href="/assets/cinzel-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/page.css?v=47baa12d">
+<link rel="stylesheet" href="/assets/page.css?v=285fd7ea">
 <style>
 .jr .phero::after{background:linear-gradient(180deg,rgba(5,5,5,.5) 0%,rgba(5,5,5,.1) 32%,rgba(5,5,5,.62) 66%,rgba(5,5,5,.94) 100%)}
 .jr .phero .crumbs,.jr .phero .crumbs a{color:var(--ink)!important}
@@ -117,6 +117,11 @@ const solid=()=>nav.classList.toggle('solid', scrollY>40);
 addEventListener('scroll',solid,{passive:true}); solid();
 document.getElementById('toTop').addEventListener('click',()=>scrollTo({top:0,behavior:'instant'}));
 document.getElementById('yr').textContent=new Date().getFullYear();
+/* telemóvel: barra de reserva depois do topo; esconde-se quando há outros botões de ação ou o rodapé à vista */
+(()=>{const m=document.getElementById('mbar'),hero=document.querySelector('.phero');if(!m||!hero)return;let r=0;
+const upd=()=>{r=0;const busy=[...document.querySelectorAll('main .actions,footer')].some(e=>{const x=e.getBoundingClientRect();return x.top<innerHeight-8&&x.bottom>0});
+  m.classList.toggle('on',hero.getBoundingClientRect().bottom<innerHeight*.35&&!busy);};
+const ask=()=>{if(!r)r=requestAnimationFrame(upd)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);ask();})();
 </script>
 <script data-goatcounter="https://darkdiamondluxury.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>

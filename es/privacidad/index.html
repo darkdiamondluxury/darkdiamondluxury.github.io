@@ -23,7 +23,7 @@
 <meta name="google-site-verification" content="7xoDgQRwv990JpySxhvBizAM3TBYI5-SQdsn1q0e9Ig">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dark Diamond Luxury", "item": "https://darkdiamondluxury.pt/es/"}, {"@type": "ListItem", "position": 2, "name": "Privacidad", "item": "https://darkdiamondluxury.pt/es/privacidad/"}]}]}</script>
 <link rel="preload" href="/assets/cinzel-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/page.css?v=47baa12d">
+<link rel="stylesheet" href="/assets/page.css?v=285fd7ea">
 </head>
 <body class="pg-privacy">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -64,6 +64,7 @@
 <h2>Sus derechos</h2>
 <p>Puede solicitar el acceso, rectificación, supresión, limitación o portabilidad de sus datos, u oponerse a su tratamiento, escribiendo a <a href="mailto:geral@darkdiamondluxury.pt">geral@darkdiamondluxury.pt</a>. También puede presentar una reclamación ante la autoridad portuguesa de protección de datos, CNPD (<a href="https://www.cnpd.pt" rel="noopener">www.cnpd.pt</a>).</p></div></section>
 </main>
+
 <footer>
   <div class="foot-top">
     <div class="word"><img src="/assets/logo-320.webp" alt="" width="200" height="200" loading="lazy"><span class="dk">Dark</span> <span class="dm">Diamond</span><br><em>Luxury</em></div>
@@ -109,6 +110,11 @@ const solid=()=>nav.classList.toggle('solid', scrollY>40);
 addEventListener('scroll',solid,{passive:true}); solid();
 document.getElementById('toTop').addEventListener('click',()=>scrollTo({top:0,behavior:'instant'}));
 document.getElementById('yr').textContent=new Date().getFullYear();
+/* telemóvel: barra de reserva depois do topo; esconde-se quando há outros botões de ação ou o rodapé à vista */
+(()=>{const m=document.getElementById('mbar'),hero=document.querySelector('.phero');if(!m||!hero)return;let r=0;
+const upd=()=>{r=0;const busy=[...document.querySelectorAll('main .actions,footer')].some(e=>{const x=e.getBoundingClientRect();return x.top<innerHeight-8&&x.bottom>0});
+  m.classList.toggle('on',hero.getBoundingClientRect().bottom<innerHeight*.35&&!busy);};
+const ask=()=>{if(!r)r=requestAnimationFrame(upd)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);ask();})();
 </script>
 <script data-goatcounter="https://darkdiamondluxury.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>

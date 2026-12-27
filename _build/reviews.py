@@ -115,11 +115,13 @@ def home_html(lang, rpc_base, key):
     """Secção da página inicial: as aprovadas mais recentes. Fica escondida enquanto não houver nenhuma."""
     from chrome import url
     t = T[lang]
+    more_btn = {'pt': 'Mais avaliações', 'en': 'More reviews', 'es': 'Más valoraciones', 'fr': "Plus d'avis"}[lang]  # só no telemóvel: 2 à vista, o resto a pedido
     more = {'pt': 'Ver todas e deixar a sua', 'en': 'See all and leave yours', 'es': 'Ver todas y dejar la suya', 'fr': 'Tout voir et laisser le vôtre'}[lang]
     return f'''<section class="revs" id="avaliacoes" aria-labelledby="rv-h" hidden>
     <div class="revs-in">
       <h2 class="display" id="rv-h">{t['list_h']}</h2>
       <div class="revs-list" id="revsList"></div>
+      <button type="button" class="btn revs-more" id="revsMore" hidden>{more_btn}</button>
       <p class="revs-note">{t['note']} <a href="{url('reviews', lang)}">{more}</a></p>
     </div>
   </section>
@@ -130,6 +132,7 @@ def home_html(lang, rpc_base, key):
   fetch(U+'get_reviews',{{method:'POST',headers:{{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'}},body:'{{}}'}})
    .then(r=>r.ok?r.json():[]).then(rows=>{{rows=rows.filter(r=>r.comment).slice(0,6);if(!rows.length)return;
     document.getElementById('revsList').innerHTML=rows.map(r=>'<figure class="rev"><p class="rev-s" aria-label="'+r.rating+'/5">'+'★'.repeat(r.rating)+'<span>'+'★'.repeat(5-r.rating)+'</span></p><blockquote>'+esc(r.comment)+'</blockquote><figcaption>'+esc(r.name)+' · '+fmt.format(new Date(r.month))+'</figcaption></figure>').join('');
+    const mb=document.getElementById('revsMore');if(rows.length>2){{mb.hidden=false;mb.addEventListener('click',()=>{{document.getElementById('revsList').classList.add('all');}});}}
     document.getElementById('avaliacoes').hidden=false;}}).catch(()=>{{}});
   }})();
   </script>'''

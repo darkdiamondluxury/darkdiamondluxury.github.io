@@ -1,0 +1,18 @@
+/* TELEMÓVEL (27/12, D22): zonas de toque de 44 px (regra da Apple) e barra de reserva sempre à mão. Fonte única: _build/movel.css (copiada por _build/letra.py) */
+.mbar{display:none}
+@media (max-width:700px){
+.brand{min-height:44px}
+footer .cols a{display:flex;align-items:center;min-height:44px;margin-bottom:0}
+footer .cols .ph{display:flex;align-items:center;gap:8px;margin-bottom:0}
+footer .cols .ph a{display:inline-flex}
+footer .cols .inline a{display:inline-flex;min-width:44px;margin-right:10px;padding:0}
+footer .cols b{margin-bottom:2px}
+footer details.credits summary{display:inline-flex;align-items:center;min-height:44px}
+.mbar,.float-cta{left:10px;right:10px;padding:7px;gap:7px;border-radius:999px;background:rgba(5,5,5,.94);box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 0 0 1px rgba(238,234,223,.12)}
+.mbar{position:fixed;z-index:40;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.mbar.on{opacity:1;transform:none;pointer-events:auto}
+.mbar .btn,.float-cta .btn{min-height:50px;padding:0 20px;white-space:nowrap}
+.mbar .btn:first-child,.float-cta .btn:first-child{flex:1}
+.mbar .wa,.float-cta .wa{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(201,162,94,.7)}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.mbar{transition:none;transform:none}}

@@ -2,7 +2,7 @@
 <title>Page not found · Dark Diamond Luxury</title><meta name="robots" content="noindex"><meta name="theme-color" content="#050505">
 <script>if(location.pathname.indexOf('/Despacho/app')===0){location.replace('/Despacho/app/');}</script>
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="stylesheet" href="/assets/page.css?v=47baa12d"></head><body>
+<link rel="stylesheet" href="/assets/page.css?v=285fd7ea"></head><body>
 <div class="nf" data-l="en" lang="en"><header class="nav" id="nav">
   <a class="brand" href="/" aria-label="Dark Diamond Luxury"><img src="/assets/logo-96.webp" alt="" width="40" height="40"><span class="dk">Dark</span> <span class="dm">Diamond</span> <span class="lux">Luxury</span></a>
   <nav class="links" aria-label="Main"><a href="/#destinos">Destinations</a><a href="/#servicos">Services</a><a href="/#frota">Fleet</a><a href="/destinations-and-conditions/">Conditions</a><a href="/agencies/">Partners</a></nav>
@@ -188,5 +188,10 @@ const solid=()=>nav.classList.toggle('solid', scrollY>40);
 addEventListener('scroll',solid,{passive:true}); solid();
 document.getElementById('toTop').addEventListener('click',()=>scrollTo({top:0,behavior:'instant'}));
 document.getElementById('yr').textContent=new Date().getFullYear();
+/* telemóvel: barra de reserva depois do topo; esconde-se quando há outros botões de ação ou o rodapé à vista */
+(()=>{const m=document.getElementById('mbar'),hero=document.querySelector('.phero');if(!m||!hero)return;let r=0;
+const upd=()=>{r=0;const busy=[...document.querySelectorAll('main .actions,footer')].some(e=>{const x=e.getBoundingClientRect();return x.top<innerHeight-8&&x.bottom>0});
+  m.classList.toggle('on',hero.getBoundingClientRect().bottom<innerHeight*.35&&!busy);};
+const ask=()=>{if(!r)r=requestAnimationFrame(upd)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);ask();})();
 </script>
 </body></html>

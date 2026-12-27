@@ -517,6 +517,31 @@ footer{padding-bottom:96px}
 .pline{background:var(--green);padding:clamp(28px,5vh,48px) var(--pad);border-top:1px solid rgba(238,234,223,.1);text-align:center}
 .pline p{margin:0;color:var(--muted)}
 .pline a{color:var(--gold);text-underline-offset:.25em;white-space:nowrap;display:inline-block;padding:10px 4px}
+/* 27/12 (D22): telemóvel */
+.float-cta{gap:8px}
+.float-cta .btn{min-height:54px;white-space:nowrap}
+.float-cta .wa{display:none}
+.revs-more{display:none}
+@media (max-width:700px){
+.float-cta .wa{display:inline-flex}
+/* experiências: os três cartões cabem num ecrã (fotografia à esquerda, texto à direita) */
+.xp-cards{gap:12px}
+.xp-card{display:grid;grid-template-columns:38% minmax(0,1fr);align-items:stretch}
+.xp-img{aspect-ratio:auto;min-height:136px}
+.xp-txt{padding:16px 16px 14px;align-self:center}
+.xp-txt h3{font-size:1.15rem}
+.xp-txt p{margin-top:4px}
+.xp-more{margin-top:6px;min-height:32px;display:inline-flex;align-items:center}
+/* avaliações: duas à vista, o resto a pedido */
+.revs-list:not(.all) .rev:nth-child(n+3){display:none}
+.revs-more{display:inline-flex;margin-top:28px;background:none;color:var(--gold);box-shadow:inset 0 0 0 1px rgba(201,162,94,.65)}
+.revs-list.all + .revs-more{display:none}
+.revs-list{gap:28px}
+/* reserva: o botão de continuar fica sempre à vista, ao alcance do polegar */
+.sp-act{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;margin:22px -10px 0;padding:10px;border-radius:20px;background:rgba(228,200,138,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sp-act .btn{flex:1;min-height:52px}
+.sp-act:not(:has(#spNext:not([hidden]))){position:static;margin:22px 0 0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
 /*LETRA-INI*/
 /* LETRA (27/12, decisão do Fábio): texto corrido em Jost, com maiúsculas e minúsculas; Cinzel só em títulos, botões e etiquetas curtas. Fonte única: _build/letra.css (copiada para page.css e home.html por _build/letra.py) */
 @font-face{font-family:"Jost";src:url(/assets/jost-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
@@ -534,6 +559,26 @@ p,li,dd{text-wrap:pretty}
 .gp main{font-size:clamp(1.0625rem,1rem + .25vw,1.16rem)}
 .sp-l,.xp-txt p,footer .cols{font-size:1rem}
 /*LETRA-FIM*/
+/*MOVEL-INI*/
+/* TELEMÓVEL (27/12, D22): zonas de toque de 44 px (regra da Apple) e barra de reserva sempre à mão. Fonte única: _build/movel.css (copiada por _build/letra.py) */
+.mbar{display:none}
+@media (max-width:700px){
+.brand{min-height:44px}
+footer .cols a{display:flex;align-items:center;min-height:44px;margin-bottom:0}
+footer .cols .ph{display:flex;align-items:center;gap:8px;margin-bottom:0}
+footer .cols .ph a{display:inline-flex}
+footer .cols .inline a{display:inline-flex;min-width:44px;margin-right:10px;padding:0}
+footer .cols b{margin-bottom:2px}
+footer details.credits summary{display:inline-flex;align-items:center;min-height:44px}
+.mbar,.float-cta{left:10px;right:10px;padding:7px;gap:7px;border-radius:999px;background:rgba(5,5,5,.94);box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 0 0 1px rgba(238,234,223,.12)}
+.mbar{position:fixed;z-index:40;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.mbar.on{opacity:1;transform:none;pointer-events:auto}
+.mbar .btn,.float-cta .btn{min-height:50px;padding:0 20px;white-space:nowrap}
+.mbar .btn:first-child,.float-cta .btn:first-child{flex:1}
+.mbar .wa,.float-cta .wa{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(201,162,94,.7)}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.mbar{transition:none;transform:none}}
+/*MOVEL-FIM*/
 </style>
 </head>
 <body>
@@ -542,7 +587,7 @@ p,li,dd{text-wrap:pretty}
   <symbol id="dd" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 9h20M9 3l3 18 3-18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" opacity=".7"/></symbol>
 </svg>
 
-<a class="btn float-cta" id="floatCta" href="#reservar"><span data-i18n="cta">Reservar</span></a>
+<div class="float-cta" id="floatCta"><a class="btn" href="#reservar"><span data-i18n="cta">Reservar</span></a><a class="btn wa" href="https://wa.me/{{WHATSAPP}}" rel="noopener">WhatsApp</a></div>
 {{NAV}}
 
 <main id="top">
