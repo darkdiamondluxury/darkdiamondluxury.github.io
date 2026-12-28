@@ -1084,7 +1084,7 @@ function spRenderDays(){
   h+=`<button type="button" class="sp-pill sp-morep" data-other="1" aria-pressed="${!!other}"><b>${other||ST.otherDay}</b><small>${other?ST.change:ST.otherDaySub}</small></button>`;
   sp$('spDays').innerHTML=h; sp$('spOtherDate').min=isoOf(t0);
 }
-const spWhen=()=>{ if(!sp.date||sp.hour<0||sp.min<0) return ''; const d=new Date(sp.date+'T12:00'), diff=Math.round((d-today0())/864e5);
+const spWhen=()=>{ if(!sp.date||sp.hour<0||sp.min<0) return ''; const d=new Date(sp.date+'T12:00'), diff=Math.round((new Date(sp.date+'T00:00')-today0())/864e5); /* 28/12/2026: contava a partir do meio-dia e 'hoje' aparecia como 'amanhã' */
   let day=diff===0?ST.today:diff===1?ST.tomorrow:d.toLocaleDateString(ST.loc,{weekday:'long',day:'numeric',month:'long'});
   day=day.charAt(0).toUpperCase()+day.slice(1); return `${day}, ${ST.at} ${pad2(sp.hour)}:${pad2(sp.min)}`; };
 function spRenderHours(){
