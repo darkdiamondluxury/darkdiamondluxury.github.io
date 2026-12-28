@@ -1,11 +1,12 @@
 // site-sinal: recebe do site os sinais de cada visita e do formulário de reserva (D11, pedido do Bruno, 08/12/2026).
 // Sinais (POST, JSON):
 //   { ev: "visita", sid, lang, path, title, ref, utm, utm_source, utm_medium, utm_campaign, tz, mobile }
-//                                                                     -> nova linha em site_sessions (+ aviso "Visita ao site"); UTM: migração 0054
+//                                                                     -> nova linha em site_sessions (sem aviso: o aviso sai com o sinal "pessoa"); UTM: migração 0054
 //   { ev: "pagina", sid }                                             -> conta mais uma página na mesma visita (sem aviso)
 //   { ev: "form", sid, step, trip, name, phone, email }               -> começou/continua a reserva (1.º sinal: aviso "a preencher")
 //   { ev: "pessoa", sid, por }                                        -> D21 (migração 0061): a visita teve um gesto verdadeiro (por: "gesto") ou
 //                                                                        10 s com a página à vista (por: "tempo"); marca human_at uma só vez
+//                                                                        e é aqui que sai o aviso "Visita ao site" (28/12/2026: só pessoas)
 //   { ev: "feito", sid }                                              -> reserva enviada ou paga (deixa de poder ser "abandonada")
 //   { ev: "evs", sid, e: [{ k, p, d }, ...] }                          -> eventos da visita em site_events (D17, migração 0053): k = tipo,
 //                                                                        p = página, d = números ou códigos curtos (nunca o que se escreve)
@@ -129,19 +130,17 @@ Deno.serve(async (req) => {
       utm_campaign: s(b.utm_campaign, 100).toLowerCase() || null
     };
     const ins = await db("site_sessions?on_conflict=sid", { method: "POST", headers: { prefer: "resolution=ignore-duplicates,return=representation" }, body: JSON.stringify(row) });
-    const got = ins.ok ? await ins.json() : [];
-    if (Array.isArray(got) && got[0]?.id) {
-      const mode = await rpc("site_push_mode", { co });
-      if (mode === "cada") {
-        await db("site_alerts", { method: "POST", body: JSON.stringify({ company_id: co, kind: "visita", session_id: got[0].id, data: { city: row.city, country: row.country_name, source, page: row.landing_title || row.landing, device: row.device } }) });
-      }
-    }
+    // 28/12/2026 (pedido do Fábio): o aviso "Visita ao site" já não sai aqui. Sai quando a visita mostra ser de uma pessoa (sinal "pessoa").
+    await ins.text().catch(() => "");
     return json({ ok: true });
   }
 
   // os outros sinais só mexem numa visita que já existe
-  const cur = await (await db(`site_sessions?sid=eq.${sid}&select=id,company_id,pages,form_started_at,done_at,contact_name,contact_phone,contact_email,city,country_name`)).json().catch(() => []);
-  const v = Array.isArray(cur) ? cur[0] : null;
+  const look = `site_sessions?sid=eq.${sid}&select=id,company_id,pages,form_started_at,done_at,contact_name,contact_phone,contact_email,city,country_name,source,landing,landing_title,device`;
+  const find = async () => { const c = await (await db(look)).json().catch(() => []); return Array.isArray(c) ? c[0] : null; };
+  let v = await find();
+  // o sinal "pessoa" pode chegar antes de a visita estar gravada (a cidade demora até 2 s): espera um pouco em vez de o perder
+  for (let i = 0; !v && ev === "pessoa" && i < 3; i++) { await new Promise((r) => setTimeout(r, 1200)); v = await find(); }
   if (!v) return json({ ok: true, note: "visita desconhecida" });
 
   if (ev === "pagina") {
@@ -189,7 +188,15 @@ Deno.serve(async (req) => {
 
   if (ev === "pessoa") {
     // só a primeira marca conta; não diz que gesto foi
-    await db(`site_sessions?id=eq.${v.id}&human_at=is.null`, { method: "PATCH", headers: { prefer: "return=minimal" }, body: JSON.stringify({ human_at: now, human_by: b.por === "tempo" ? "tempo" : "gesto" }) });
+    const up = await db(`site_sessions?id=eq.${v.id}&human_at=is.null`, { method: "PATCH", body: JSON.stringify({ human_at: now, human_by: b.por === "tempo" ? "tempo" : "gesto" }) });
+    const marked = up.ok ? await up.json() : [];
+    // aviso "Visita ao site": uma vez por visita, só agora que se sabe que é uma pessoa
+    if (Array.isArray(marked) && marked.length) {
+      const mode = await rpc("site_push_mode", { co: v.company_id });
+      if (mode === "cada") {
+        await db("site_alerts", { method: "POST", body: JSON.stringify({ company_id: v.company_id, kind: "visita", session_id: v.id, data: { city: v.city, country: v.country_name, source: v.source, page: v.landing_title || v.landing, device: v.device } }) });
+      }
+    }
     return json({ ok: true });
   }
 
