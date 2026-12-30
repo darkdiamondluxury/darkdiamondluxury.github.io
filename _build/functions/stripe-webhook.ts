@@ -90,14 +90,16 @@ const h2 = (t: string) => `<h2 style="margin:28px 0 10px;font-family:${SERIF};fo
 const pl = (k: string, v: string) => `<p style="margin:4px 0 0;font-family:${SANS};font-size:15px;line-height:1.6;color:#1a1a1a"><b>${esc(k)}:</b> ${esc(v)}</p>`;
 const note = (html: string) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:20px 0 0"><tr><td style="border-left:3px solid #d9d6d0;padding:6px 0 6px 18px;font-family:${SANS};font-size:15px;line-height:1.6;color:#1a1a1a">${html}</td></tr></table>`;
 const waBtn = (t: string) => `<a href="https://wa.me/351932666254" style="display:inline-block;background:#1a1a1a;color:#ffffff;text-decoration:none;font-family:${SANS};font-size:14px;font-weight:bold;padding:11px 20px;border-radius:6px">${esc(t)}</a>`;
-const SIGN = `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:${SANS};color:#1a1a1a"><tr>
-<td style="padding:0 16px 0 0;vertical-align:middle"><a href="https://darkdiamondluxury.pt" style="text-decoration:none"><img src="${LOGO}" width="72" height="72" alt="Dark Diamond Luxury" style="display:block;width:72px;height:72px;border:0"></a></td>
+// Assinatura dos emails ao cliente. Os dois links para o site (logótipo e texto) levam UTM, para se ver nas visitas quem veio do email (30/12/2026);
+// à vista continua só "darkdiamondluxury.pt". campaign: "confirmacao" ou "cancelamento".
+const sign = (campaign: string) => { const site = `https://darkdiamondluxury.pt/?utm_source=email&amp;utm_medium=reserva&amp;utm_campaign=${campaign}`; return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:${SANS};color:#1a1a1a"><tr>
+<td style="padding:0 16px 0 0;vertical-align:middle"><a href="${site}" style="text-decoration:none"><img src="${LOGO}" width="72" height="72" alt="Dark Diamond Luxury" style="display:block;width:72px;height:72px;border:0"></a></td>
 <td style="padding:0 0 0 16px;vertical-align:middle;border-left:2px solid #b08a3a">
 <div style="font-size:16px;font-weight:bold;letter-spacing:0.5px">Dark Diamond Luxury</div>
 <div style="font-size:13px;color:#8a6a24;padding:2px 0 8px">Luxury Transport &amp; Transfers · Lisboa</div>
 <div style="font-size:13px;color:#333;line-height:1.6"><a href="tel:+351932666254" style="color:#333;text-decoration:none">+351 932 666 254</a> · <a href="mailto:geral@darkdiamondluxury.pt" style="color:#333;text-decoration:none">geral@darkdiamondluxury.pt</a><br>
-<a href="https://wa.me/351932666254" style="color:#333;text-decoration:none">WhatsApp 24/7</a> · <a href="https://darkdiamondluxury.pt" style="color:#8a6a24;text-decoration:none;font-weight:bold">darkdiamondluxury.pt</a></div>
-</td></tr></table>`;
+<a href="https://wa.me/351932666254" style="color:#333;text-decoration:none">WhatsApp 24/7</a> · <a href="${site}" style="color:#8a6a24;text-decoration:none;font-weight:bold">darkdiamondluxury.pt</a></div>
+</td></tr></table>`; };
 const shell = (inner: string, testLine = "") => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
 <body style="margin:0;padding:0;background:#ffffff">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff"><tr><td align="center" style="padding:0">
@@ -131,7 +133,7 @@ ${h2(m.hService)}${ul(m.rows.map((r, i) => vals[i] ? li(r, vals[i]) : "").join("
 ${h2(m.hDay)}${ul(arrival ? li(m.meet[0], m.meet[1]) + li(m.meet[2], m.meet[3]) : li(m.wait, m.other))}
 <p style="margin:18px 0 0;font-family:${SANS}">${waBtn(m.wa)}&nbsp;&nbsp;<a href="${esc(cal)}" style="display:inline-block;color:#1a1a1a;text-decoration:underline;font-size:14px;padding:11px 4px">${m.cal}</a></p>
 ${h2(m.hCond)}${ul(m.cond.reduce((a, _x, i) => i % 2 ? a : a + li(m.cond[i], m.cond[i + 1]), ""))}
-${h2(m.hContact)}${SIGN}`;
+${h2(m.hContact)}${sign("confirmacao")}`;
   const html = shell(inner, test ? m.test : "");
   return { subject: `${test ? "[TESTE] " : ""}${m.subj} ${ref} · Dark Diamond Luxury`, html };
 }
@@ -161,7 +163,7 @@ ${h2(m.hService)}${ul(li(c.rows[0], when) + li(c.rows[1], eurTxt(paidC)) + li(c.
 ${kept ? `<p style="margin:12px 0 0;font-family:${SANS};font-size:14px;line-height:1.6;color:#555">${c.kept}</p>` : ""}
 <p style="margin:20px 0 0;font-family:${SANS};font-size:15px;line-height:1.6;color:#1a1a1a">${c.bye}</p>
 <p style="margin:16px 0 0">${waBtn(m.wa)}</p>
-${h2(m.hContact)}${SIGN}`;
+${h2(m.hContact)}${sign("cancelamento")}`;
   return { subject: `${test ? "[TESTE] " : ""}${c.subj} ${ref} · Dark Diamond Luxury`, html: shell(inner, test ? m.test : "") };
 }
 
