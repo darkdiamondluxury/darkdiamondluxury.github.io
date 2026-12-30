@@ -154,3 +154,33 @@ def lookup_json(lang):
     night = [x.lower() for n, _ in TOURS for x in n.values() if any(w in x for w in ('noite', 'night', 'noche', 'nuit'))]
     tours = [[n[lang], p] for n, p in TOURS]  # lista das tours tabeladas, para o passo 2 do formulário
     return {'tr': tr, 'tour': to, 'aliasTour': alias_tour, 'split': split, 'night': night, 'nightEur': NIGHT_EUR, 'tours': tours}
+
+
+# D25: recolha fora de Lisboa = sem preço nem pagamento (os preços são a partir de Lisboa). Sítios da tabela + vizinhos e cidades que se escrevem muitas vezes ao lado de "Lisboa".
+_OUT_EXTRA = """almada amadora queluz loures odivelas alges barreiro montijo seixal moita|vila franca de xira|alenquer azambuja lourinha bombarral cadaval
+santarem aveiro braga guimaraes|viana do castelo|vila real|braganca guarda|castelo branco|portalegre elvas estremoz grandola|santiago do cacem|melides|portimao tavira loule|vila nova de milfontes|caldas da rainha|batalha
+valencia barcelona granada malaga cordoba cadiz huelva vigo salamanca merida caceres|santiago de compostela|bilbao toledo zaragoza paris
+espanha spain espana espagne franca france francia"""
+
+
+def out_names():
+    """Nomes sem acentos nem pontuação, em minúsculas."""
+    import re
+    import unicodedata
+    fold = lambda v: re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFD', v).encode('ascii', 'ignore').decode().lower()).strip()
+    out = set()
+    for _, rows in TRANSFERS:
+        for n, _km, _p in rows:
+            for x in n.values():
+                out.add(fold(x))
+    out |= {fold(a) for a in ALIASES}
+    for x in list(out):
+        if ' by ' in x or ' por ' in x or ' via ' in x or ' en ' in x:
+            out.add(re.split(r' (?:by|por|via|en) ', x)[0])
+    for part in re.split(r'[|\n]', _OUT_EXTRA):
+        part = part.strip()
+        multi = part.startswith(('vila ', 'viana ', 'castelo ', 'santiago ', 'caldas '))
+        out |= {part} if multi else set(part.split())
+    # 'serra de sintra', 'régua / douro' → também cada nome sozinho
+    out |= {'regua', 'douro', 'obidos', 'nazare', 'arrabida'}
+    return sorted(x for x in out if x and not re.search(r'lisbo|lisbon|baixa|chiado', x))

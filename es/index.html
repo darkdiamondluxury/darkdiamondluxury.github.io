@@ -402,6 +402,11 @@ footer{padding-bottom:96px}
 .sp-row[aria-pressed="true"]{background:var(--black);color:var(--gold-hi)}
 .sp-row[aria-pressed="true"] em{color:rgba(241,219,160,.8)}
 .sp-row.sp-more{background:none;box-shadow:inset 0 0 0 1.5px rgba(10,9,8,.45);justify-content:center}
+.sp-from{margin-bottom:26px}
+.sp-from label.sp-h{display:block;margin-bottom:0;font-size:clamp(1.45rem,1.1rem + 1.4vw,2rem)}
+.sp-from input{margin-top:14px;width:100%}
+.sp-from .sp-err{margin-top:8px}
+.sp-from .sp-err:empty{display:none}
 .sp-or{margin-top:10px;display:flex;gap:8px}
 .sp-or input{flex:1;min-width:0}
 .sp-go{flex:0 0 auto;width:54px;border:0;border-radius:12px;background:var(--black);color:var(--gold-hi);font-size:1.2rem;cursor:pointer}
@@ -934,14 +939,14 @@ const eur=v=>new Intl.NumberFormat(lang==='en'?'en-GB':lang==='es'?'es-ES':'pt-P
 const PQ_T=({pt:['A calcular o preço…','Espera extra','por 15 min'],en:['Calculating the price…','Extra waiting','per 15 min'],es:['Calculando el precio…','Espera adicional','por 15 min'],fr:['Calcul du prix…','Attente supplémentaire','par 15 min']})[lang];
 const spQKey=()=>JSON.stringify([sp.svc,sp.to.trim().toLowerCase(),sp.car,sp.date,sp.hour,sp.min,sp.pax]);
 let spQ=null, spQK='', spQBusy=false;
-function spPrice(){ if(!spQ||spQK!==spQKey()) return '';
+function spPrice(){ if(!spFromLx()||!spQ||spQK!==spQKey()) return '';
   if(spQ.split) return spQ.split.map(([n,v])=>n+' '+eur(v)).join(' · ');
   if(!spQ.eur) return '';
   const pre=spQ.label&&spQ.label.toLowerCase()!==sp.to.trim().toLowerCase()?spQ.label+': ':'';
   return pre+eur(spQ.eur); }
 /* valor a pagar online: só quando há um preço único (transfers, tours, longa distância, cruzeiros) */
-function spPayEur(){ return spQ&&spQK===spQKey()&&!spQ.split&&[0,2,4,5].includes(sp.svc)?(spQ.eur||0):0; }
-function spQuote(done){ const k=spQKey(); if(spQ&&spQK===k){ done(); return; }
+function spPayEur(){ return spFromLx()&&spQ&&spQK===spQKey()&&!spQ.split&&[0,2,4,5].includes(sp.svc)?(spQ.eur||0):0; }
+function spQuote(done){ if(!spFromLx()){ spQBusy=false; done(); return; } const k=spQKey(); if(spQ&&spQK===k){ done(); return; }
   spQ=null; spQK=''; spQBusy=true; done();
   fetch(PAY_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({quote:true,lang,svc:sp.svc,to:sp.to.trim(),car:sp.car,date:sp.date,hour:sp.hour,min:sp.min,pax:sp.pax,
     name:sp.name.trim(),phone:spPhoneFmt(),website:sp$('fWeb').value})})
@@ -972,12 +977,24 @@ function guessCC(){
   return base || (lang==='es'?'+34':lang==='pt'?'+351':'+44');
 }
 const SPKEY='ddl-reserva-v1';
-const sp={step:1,svc:-1,dir:0,to:'',all:false,date:'',hour:-1,min:-1,pax:1,bags:0,cabin:0,car:'',carAuto:true,extras:[],name:'',cc:guessCC(),phone:'',flight:'',email:'',notes:'',heard:'',bill:false,billNif:'',billName:'',billAddr:'',billCountry:''};
+const sp={step:1,svc:-1,dir:0,from:'',to:'',all:false,date:'',hour:-1,min:-1,pax:1,bags:0,cabin:0,car:'',carAuto:true,extras:[],name:'',cc:guessCC(),phone:'',flight:'',email:'',notes:'',heard:'',bill:false,billNif:'',billName:'',billAddr:'',billCountry:''};
 try{ const s=JSON.parse(localStorage.getItem(SPKEY)||'null'); if(s && s.lang===lang) Object.assign(sp,s); }catch(e){}
 if(sp.step>6) sp.step=1;
 if(sp.date && sp.date<isoOf(today0())){ sp.date=''; sp.hour=-1; sp.min=-1; }
 const spSave=()=>{ try{ localStorage.setItem(SPKEY, JSON.stringify({...sp,lang})); }catch(e){} };
 const isAir=()=>sp.svc===0;
+/* D25 (30/12/2026): recolha. Tour, evento e longa distância pedem-na (needFrom); no cruzeiro uma das pontas é sempre o terminal, como no aeroporto (hasDir). */
+const FROM_T=({pt:['Hotel ou morada, cidade','Falta o local de recolha.','Terminal de Cruzeiros de Lisboa'],en:['Hotel or address, city','Please add the pick-up place.','Lisbon Cruise Terminal'],es:['Hotel o dirección, ciudad','Falta el lugar de recogida.','Terminal de Cruceros de Lisboa'],fr:['Hôtel ou adresse, ville','Indiquez le lieu de prise en charge.','Terminal de croisières de Lisbonne']})[lang];
+const hasDir=()=>sp.svc===0||sp.svc===5, needFrom=()=>[2,3,4].includes(sp.svc), noFrom=()=>needFrom()&&!sp.from.trim();
+/* as duas pontas do serviço, num só sítio: WhatsApp, pedido, pagamento e resumo */
+function spEnds(){ const to=sp.to.trim(), hub=isAir()?T[lang].airport:FROM_T[2];
+  return hasDir() ? (sp.dir===0?[hub,to]:[to,hub]) : sp.svc===1 ? [to,''] : [sp.from.trim(),to]; }
+/* os preços são a partir de Lisboa: só há preço (e pagamento) quando a recolha diz claramente Lisboa e nenhum outro sítio da tabela. Na dúvida segue como pedido. */
+const LX_OUT=["albufeira", "alcobaca", "alcochete", "alenquer", "alges", "almada", "amadora", "aroeira", "arrabida", "aveiro", "azambuja", "badajoz", "barcelona", "barreiro", "batalha", "beja", "bilbao", "bombarral", "braga", "braganca", "bucaco", "bussaco", "caceres", "cadaval", "cadiz", "caldas da rainha", "carcavelos", "cascais", "castelo branco", "coimbra", "comporta", "cordoba", "costa da caparica", "covilha", "douro", "douro valley", "elvas", "ericeira", "espagne", "espana", "espanha", "estoril", "estremoz", "evora", "faro", "fatima", "figueira da foz", "franca", "france", "francia", "granada", "grandola", "guarda", "guimaraes", "guincho", "huelva", "lagos", "leiria", "loule", "loures", "lourinha", "madrid", "mafra", "malaga", "marbella", "melides", "merida", "moita", "montijo", "nazare", "obidos", "odivelas", "oeiras", "oporto", "palmela", "paris", "peniche", "portalegre", "portimao", "porto", "praia d el rey", "queluz", "regua", "regua douro", "regua douro valley", "regua valle del duero", "regua vallee du douro", "salamanca", "santa cruz", "santarem", "santiago de compostela", "santiago do cacem", "seixal", "sesimbra", "setubal", "sevilha", "sevilla", "seville", "sines", "sintra", "spain", "taguspark", "tavira", "toledo", "tomar", "torres vedras", "troia", "troia by ferry", "troia en ferry", "troia por alcacer", "troia por barco", "troia via alcacer", "vale do douro", "valencia", "valle del duero", "vallee du douro", "viana do castelo", "vigo", "vila franca de xira", "vila nova de milfontes", "vila real", "vilamoura", "viseu", "zaragoza"];
+const spFold=v=>' '+v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ';
+function spFromLx(){ if(!needFrom()) return true;
+  const v=spFold(sp.from).replace(/ (praca|plaza|place) (de|d) (espanha|espana|espagne) /g,' ').replace(/ (porto|puerto|port) (de|of) (?=lis)/g,' ').replace(/ (rua|avenida|av|estrada|praca|calle|plaza|carretera|rue|street|road) (de |da |do )?(lisboa|lisbon|lisbonne) /g,' ');
+  return / (1\d{3} \d{3}|lisboa|lisbon|lisbonne|chiado|alfama|bairro alto|principe real|cais do sodre|parque das nacoes|santa apolonia) /.test(v) && !LX_OUT.some(n=>v.includes(' '+n+' ')); }
 const placeTime=()=>{ const p=PLACES.find(([n])=>n.toLowerCase()===sp.to.trim().toLowerCase()); return p?p[1]:''; };
 
 /* estrutura (uma vez) */
@@ -986,7 +1003,9 @@ sp$('form').innerHTML = `
   <p class="sp-of" id="spOf" aria-live="polite"></p>
   <p class="sp-note" id="spNote" role="status" aria-live="polite"></p>
   <section class="sp-step" data-s="1"><h3 class="sp-h" id="spH1" tabindex="-1"></h3><p class="sp-l" id="spL1"></p><div class="sp-cards" id="spSvc" role="group" aria-labelledby="spH1"></div></section>
-  <section class="sp-step" data-s="2"><h3 class="sp-h" id="spH2" tabindex="-1"></h3><p class="sp-l" id="spL2"></p>
+  <section class="sp-step" data-s="2">
+    <div class="sp-from" id="spFromBox" hidden><label class="sp-h" for="spFrom" id="spFromL"></label><input id="spFrom" class="ph-no-capture" autocomplete="off" maxlength="200" enterkeyhint="next" aria-describedby="spFromE"><p class="sp-err" id="spFromE" role="alert"></p></div>
+    <h3 class="sp-h" id="spH2" tabindex="-1"></h3><p class="sp-l" id="spL2"></p>
     <div class="sp-seg" id="spDir" role="group"></div>
     <div class="sp-list" id="spPlaces" role="group" aria-labelledby="spH2"></div>
     <div class="sp-or"><label class="sr" for="spTo"></label><input id="spTo" autocomplete="off" enterkeyhint="next"><button type="button" class="sp-go" id="spToGo">→</button></div>
@@ -1048,16 +1067,17 @@ sp$('spCounts').innerHTML=[['pax',1,40,ST.pax,''],['bags',0,30,ST.bags,ST.bagsSu
 /* 1. serviço */
 const svcNames=()=>[1,2,3,4,5,6].map(n=>T[lang]['v'+n+'h']);
 function spRenderSvc(){ sp$('spSvc').innerHTML=svcNames().map((t,i)=>`<button type="button" class="sp-card" data-i="${i}" aria-pressed="${i===sp.svc}"><b>${escH(t)}</b><small>${escH(ST.sub[i])}</small></button>`).join(''); }
-sp$('spSvc').addEventListener('click',e=>{ const b=e.target.closest('.sp-card'); if(!b) return; sp.svc=+b.dataset.i; spSave(); spRenderSvc(); setTimeout(spAdvance,180); });
+sp$('spSvc').addEventListener('click',e=>{ const b=e.target.closest('.sp-card'); if(!b) return; sp.svc=+b.dataset.i; spSave(); spRenderSvc(); spAuto(180); });
 
 /* 2. destino */
 function spRenderDest(){
-  sp$('spDir').hidden=!isAir();
+  sp$('spDir').hidden=!hasDir();
+  sp$('spFromBox').hidden=!needFrom(); sp$('spFromL').textContent=ST.h2dep; if(sp$('spFrom').value!==sp.from) sp$('spFrom').value=sp.from;
   sp$('spDir').setAttribute('aria-label',ST.arr+' / '+ST.dep);
   sp$('spDir').innerHTML=[ST.arr,ST.dep].map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===sp.dir}">${t}</button>`).join('');
   const isTour=sp.svc===2; /* tours: a lista mostra as tours da tabela, sem preços (B12) */
-  sp$('spH2').textContent= isAir() ? (sp.dir===0?ST.h2arr:ST.h2dep) : isTour ? TOUR_T[0] : (sp.svc===1?ST.h2disp:ST.h2);
-  sp$('spL2').textContent= isAir() ? (sp.dir===0?ST.l2arr:ST.l2dep) : isTour ? TOUR_T[1] : ST.l2;
+  sp$('spH2').textContent= hasDir() ? (sp.dir===0?ST.h2arr:ST.h2dep) : isTour ? TOUR_T[0] : (sp.svc===1?ST.h2disp:ST.h2);
+  sp$('spL2').textContent= isAir() ? (sp.dir===0?ST.l2arr:ST.l2dep) : isTour ? TOUR_T[1] : sp.svc===5&&sp.dir===1 ? '' : ST.l2;
   const sub=isAir()?ST.fromAir:ST.fromLx;
   const all=isTour ? (PRICES.tours||[]).map(n=>[n,'']) : PLACES.map(([n,t])=>[n, t?t+' '+sub:'']);
   const list=sp.all?all:all.slice(0,6), cur=sp.to.trim().toLowerCase();
@@ -1069,9 +1089,13 @@ function spRenderDest(){
 sp$('spDir').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; sp.dir=+b.dataset.i; spSave(); spRenderDest(); });
 sp$('spPlaces').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
   if(b.dataset.more){ sp.all=true; spSave(); spRenderDest(); return; }
-  sp.to=b.dataset.p; spSave(); spRenderDest(); spErr(''); setTimeout(spAdvance,200); });
+  sp.to=b.dataset.p; spSave(); spRenderDest(); spErr(''); sp$('spNext').hidden=false; spAuto(200); });
 sp$('spTo').addEventListener('input',()=>{ sp.to=sp$('spTo').value; sp$('spTo').removeAttribute('aria-invalid'); spErr(''); spSave();
   document.querySelectorAll('#spPlaces .sp-row').forEach(b=>b.setAttribute('aria-pressed','false')); });
+const spFromErr=t=>{ sp$('spFromE').textContent=t; t?sp$('spFrom').setAttribute('aria-invalid','true'):sp$('spFrom').removeAttribute('aria-invalid'); };
+sp$('spFrom').placeholder=FROM_T[0];
+sp$('spFrom').addEventListener('input',()=>{ sp.from=sp$('spFrom').value; spFromErr(''); spSave(); });
+sp$('spFrom').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); sp.to.trim()?spAdvance():sp$('spFrom').blur(); } });
 sp$('spTo').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); spAdvance(); } });
 sp$('spToGo').addEventListener('click',()=>spAdvance());
 
@@ -1106,7 +1130,7 @@ sp$('spDays').addEventListener('click',e=>{ const b=e.target.closest('button'); 
   spErr(''); spSave(); spRenderDays(); spRenderHours(); });
 sp$('spOtherDate').addEventListener('change',e=>{ if(!e.target.value) return; sp.date=e.target.value; e.target.classList.add('sp-vh'); spErr(''); spSave(); spRenderDays(); spRenderHours(); });
 sp$('spHours').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||b.disabled) return; sp.hour=+b.dataset.h; sp.min=-1; spErr(''); spSave(); spRenderHours(); sp$('spMinBox').scrollIntoView({block:'nearest',behavior:'smooth'}); });
-sp$('spMins').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||b.disabled) return; sp.min=+b.dataset.m; spSave(); spRenderHours(); if(sp.date) setTimeout(spAdvance,450); });
+sp$('spMins').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||b.disabled) return; sp.min=+b.dataset.m; spSave(); spRenderHours(); if(sp.date) spAuto(450); });
 
 /* 4. quantos, viatura e extras */
 const CAP={E:{p:3,b:3},V:{p:6,b:6},T:{p:8,b:8},S:{p:3,b:3},P:{p:15,b:15},M:{p:21,b:30}};
@@ -1190,8 +1214,8 @@ const spPhoneFmt=()=>{ const d=sp.phone.replace(/\D/g,''); return sp.cc==='+351'
 function spPlaceLabel(){ return isAir()&&sp.dir===1 ? ST.r.pick : sp.svc===1 ? ST.r.start : ST.r.dest; }
 function spRenderSum(){
   const rows=[
-    [ST.r.svc, svcNames()[sp.svc]+(isAir()?' · '+(sp.dir===0?ST.arrS:ST.depS):''),1],
-    [spPlaceLabel(), sp.to,2],
+    [ST.r.svc, svcNames()[sp.svc]+(hasDir()?' · '+(sp.dir===0?ST.arrS:ST.depS):''),1],
+    ...(needFrom()||sp.svc===5?[[ST.r.pick,spEnds()[0],2],[ST.r.dest,spEnds()[1],2]]:[[spPlaceLabel(), sp.to,2]]),
     [isAir()&&sp.dir===0?ST.r.land:ST.r.when, spWhen(),3],
     [ST.r.pax, `${ST.paxN(sp.pax)} · ${ST.bagsN(sp.bags,sp.cabin)}`,4],
     [ST.r.car, carName(),4],
@@ -1227,6 +1251,7 @@ function spErr(t){ sp$('spErr').textContent=t; if(t&&window.gcEv) gcEv('reserva-
   if(t&&window.ddlEv) ddlEv('erro',{s:sp.step,e:(Object.keys(ST).find(k=>ST[k]===t)||'outro')}); }
 function spValid(s){
   if(s===1 && sp.svc<0){ spErr(ST.eSvc); return false; }
+  if(s===2 && noFrom()){ spFromErr(FROM_T[1]); if(window.ddlEv) ddlEv('erro',{s:2,e:'eFrom'}); sp$('spFrom').focus({preventScroll:true}); sp$('spFromBox').scrollIntoView({block:'center',behavior:'smooth'}); return false; }
   if(s===2 && !sp.to.trim()){ spErr(ST.eTo); sp$('spTo').setAttribute('aria-invalid','true'); sp$('spTo').focus(); return false; }
   if(s===3){ if(!sp.date){ spErr(ST.eDay); return false; } if(sp.hour<0){ spErr(ST.eHour); return false; } if(sp.min<0){ spErr(ST.eMin); return false; } }
   if(s===5 && sp.phone.replace(/\D/g,'').length<6){ spErr(ST.ePhone); sp$('spPhone').setAttribute('aria-invalid','true'); sp$('spPhone').focus(); return false; }
@@ -1235,6 +1260,8 @@ function spValid(s){
 }
 const spNotes={1:()=>ST.n1.replace('{svc}',svcNames()[sp.svc]),2:()=>{ const t=placeTime(); return t&&isAir()?ST.n2a.replace('{to}',sp.to).replace('{t}',t):ST.n2b; },3:()=>ST.n3,4:()=>ST.n4,5:()=>ST.n5};
 function spGo(n,back){
+  if(n>2&&n<7&&noFrom()) n=2; /* sem recolha (pedido guardado antes de 30/12/2026, atalho com destino): volta ao passo onde se escreve */
+  spFromErr('');
   sp.step=n; spSave(); spErr(''); if(window.ddlEv) ddlEv('passo',{s:n,v:back?'tras':'frente'});
   document.querySelectorAll('.sp-step').forEach(s=>{ const on=+s.dataset.s===n; s.classList.toggle('on',on); s.classList.toggle('back',on&&!!back); });
   document.querySelectorAll('.sp-prog i').forEach((i,k)=>{ i.classList.toggle('done',k<n-1||n===7); i.classList.toggle('on',k===n-1&&n<7); });
@@ -1260,6 +1287,8 @@ function spStep6(){
 }
 sp$('spTo').addEventListener('input',()=>{ if(sp.step===2) sp$('spNext').hidden=!sp.to.trim(); });
 function spFocusH(n){ const h=sp$('spH'+n); if(h) h.focus({preventScroll:true}); }
+/* avanço automático depois de um toque: só vale se a pessoa ainda estiver no mesmo passo (30/12/2026: quem tocava logo em Continuar saltava um passo) */
+function spAuto(ms){ const n=sp.step; setTimeout(()=>{ if(sp.step===n) spAdvance(); },ms); }
 function spAdvance(){
   const n=sp.step; if(!spValid(n)) return;
   if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'reserva-passo-'+n,title:'Reserva: passo '+n+' concluído',event:true});
@@ -1275,14 +1304,12 @@ function spSend(){
   const t=T[lang], b=sp$('spNext'); if(b.disabled) return;
   if(PAY_ON && spPayEur()){ if(!spTooSoon()) return spPay();
     /* menos de 2 h (48 h em Sprinter e minibus): não se paga online; segue para o WhatsApp com o pedido escrito */
-    const arr=isAir()&&sp.dir===0, dep=isAir()&&sp.dir===1, [y,m,d]=sp.date.split('-');
-    const msg=t.msg({svc:t.svcs[sp.svc],from:(arr?t.airport:dep?sp.to.trim():'')||'—',to:(arr?sp.to.trim():dep?t.airport:sp.to.trim())||'—',date:`${d}/${m}/${y}`,time:`${pad2(sp.hour)}:${pad2(sp.min)}`,
+    const arr=isAir()&&sp.dir===0, [y,m,d]=sp.date.split('-');
+    const msg=t.msg({svc:t.svcs[sp.svc],from:spEnds()[0]||'—',to:spEnds()[1]||'—',date:`${d}/${m}/${y}`,time:`${pad2(sp.hour)}:${pad2(sp.min)}`,
       pax:String(sp.pax),bags:String(sp.bags),cabin:String(sp.cabin),flight:arr?sp.flight.trim().toUpperCase():'',name:sp.name.trim()||'—',notes:[carName()?ST.r.car+': '+carName():'',spPrice()?PR_T[2]+': '+spPrice():'',sp.extras.join(', '),sp.notes.trim(),heardNote(lang),billNote()].filter(Boolean).join(' · ')});
     if(window.gcEv) gcEv('reserva-menos-24h',location.pathname); spDone();
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank','noopener'); return; }
-  const arr=isAir()&&sp.dir===0, dep=isAir()&&sp.dir===1;
-  const pickup = arr ? t.airport : (dep || sp.svc===1) ? sp.to.trim() : '';
-  const dropoff= arr ? sp.to.trim() : dep ? t.airport : (sp.svc===1 ? '' : sp.to.trim());
+  const arr=isAir()&&sp.dir===0, [pickup,dropoff]=spEnds();
   const [y,m,d]=sp.date.split('-'), dmy=`${d}/${m}/${y}`, time=`${pad2(sp.hour)}:${pad2(sp.min)}`;
   const phone=spPhoneFmt(), notes=[carName()?ST.r.car+': '+carName():'', spPrice()?PR_T[2]+': '+spPrice():'', sp.extras.join(', '), sp.notes.trim(), heardNote('pt'), billNote()].filter(Boolean).join(' · ');
   const flight=arr?sp.flight.trim().toUpperCase():'';
@@ -1310,9 +1337,7 @@ function spSend(){
 /* pagar: o servidor recalcula o preço e devolve a página de pagamento da Stripe; nada entra na app sem pagamento confirmado */
 function spPay(){
   const t=T[lang], b=sp$('spNext');
-  const arr=isAir()&&sp.dir===0, dep=isAir()&&sp.dir===1;
-  const pickup = arr ? t.airport : dep ? sp.to.trim() : '';
-  const dropoff= arr ? sp.to.trim() : dep ? t.airport : sp.to.trim();
+  const arr=isAir()&&sp.dir===0, [pickup,dropoff]=spEnds();
   setBusy(b,true,ST.payBusy); sp$('spSendErr').textContent='';
   if(window.gcEv) gcEv('reserva-pagar/'+t.svcs[sp.svc],location.pathname);
   fetch(PAY_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lang,svc:sp.svc,dir:sp.dir,to:sp.to.trim(),car:sp.car,date:sp.date,hour:sp.hour,min:sp.min,
@@ -1341,7 +1366,7 @@ sp$('spBack').addEventListener('click',()=>{ spGo(Math.max(1,sp.step-1),true); s
 const FB=({pt:['Foi fácil fazer o pedido?','Sim, fácil','Podia ser mais fácil','Obrigado pela opinião.'],en:['Was it easy to book?','Yes, easy','Could be easier','Thanks for the feedback.'],es:['¿Fue fácil hacer la solicitud?','Sí, fácil','Podría ser más fácil','Gracias por su opinión.'],fr:['Était-ce facile de réserver ?','Oui, facile','Ça pourrait être plus simple','Merci pour votre avis.']})[lang];
 sp$('spFbQ').textContent=FB[0]; sp$('spFbA').textContent=FB[1]; sp$('spFbB').textContent=FB[2];
 sp$('spFb').addEventListener('click',e=>{ const b=e.target.closest('[data-fb]'); if(!b) return; if(window.gcEv) gcEv('reserva-feedback-'+b.dataset.fb,location.pathname); sp$('spFb').innerHTML='<p class="sp-l">'+FB[3]+'</p>'; });
-sp$('spAgain').addEventListener('click',()=>{ Object.assign(sp,{svc:-1,dir:0,to:'',all:false,date:'',hour:-1,min:-1,pax:1,bags:0,cabin:0,car:'',carAuto:true,extras:[],flight:'',notes:'',bill:false,billNif:'',billName:'',billAddr:'',billCountry:''}); ['spBillNif','spBillName','spBillAddr','spBillCountry'].forEach(i=>{ sp$(i).value=''; });
+sp$('spAgain').addEventListener('click',()=>{ Object.assign(sp,{svc:-1,dir:0,from:'',to:'',all:false,date:'',hour:-1,min:-1,pax:1,bags:0,cabin:0,car:'',carAuto:true,extras:[],flight:'',notes:'',bill:false,billNif:'',billName:'',billAddr:'',billCountry:''}); ['spBillNif','spBillName','spBillAddr','spBillCountry'].forEach(i=>{ sp$(i).value=''; });
   ['spFlight','spNotes'].forEach(id=>sp$(id).value=''); spGo(1,true); });
 
 /* entradas a partir do resto da página */

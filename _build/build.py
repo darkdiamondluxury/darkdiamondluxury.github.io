@@ -28,7 +28,7 @@ from prices_page import prices_html  # noqa: E402
 import reviews  # noqa: E402
 import experiences  # noqa: E402
 import journal  # noqa: E402
-from prices import lookup_json as prices_lookup  # noqa: E402
+from prices import lookup_json as prices_lookup, out_names  # noqa: E402
 from terms import TERMS, missing as terms_missing  # noqa: E402
 from home_i18n import MSG, MSG_FLIGHT, MSG_NOTES, PLACES, T  # noqa: E402
 
@@ -70,6 +70,7 @@ def build_home(lang):
         '{{PIC_LEATHER}}': pic('https://images.unsplash.com/photo-1580929945040-a16adedf9f6a?auto=format&fit=crop&w=2000&q=70', 'alt="" loading="lazy" onerror="this.style.display=\'none\'"'),
         # B12 (14/12): a página não leva preços; só os nomes das tours. O preço vem do servidor no último passo.
         '{{PRICES_JSON}}': json.dumps({'tours': [n for n, _p in prices_lookup(lang)['tours']]}, ensure_ascii=False),
+        '{{LX_OUT_JSON}}': json.dumps(out_names()),
         '{{PRICE_MODE}}': PRICE_MODE,
         '{{PRICES_URL}}': url('prices', lang),
         '{{PAY_MODE}}': PAY_MODE, '{{PAY_URL}}': PAY_URL,
