@@ -20,7 +20,7 @@ TERMS = {
     'cancel_free_h': 24,        # cancelamento grátis até 24 h antes (Bruno, 22/11)
     'cancel_half_h': 3,         # 50 % entre 24 h e 3 h antes (Bruno, 22/11)
     'cancel_long_h': 48,        # longa distância, eventos e à disposição (reunião de 22/11)
-    'grace_min': 15,            # minutos depois de pagar no site para corrigir ou cancelar sem custos, com reembolso total (Fábio, 30/12/2026)
+    'grace_min': 15,            # minutos depois de pagar no site para corrigir ou cancelar sem penalização; os 3 % ficam retidos (Fábio, 30/12/2026). Não aparece na página dos Termos, por decisão dele; usa-se no aviso do último passo
     'refund_days': 5,           # dias úteis (25/11)
     'fee_pct': 3,               # custos bancários e de processamento, não reembolsáveis (25/11)
     'child_seat_eur': 0,        # grátis, pedidas na reserva (25/11)
@@ -84,7 +84,6 @@ def terms_html(lang):
 <p>Se o passageiro não aparecer nem responder depois do tempo de espera, o serviço conta como não comparência.</p>
 <h2>Cancelamento</h2>
 <p>Cancelamento sem penalização até {_v("cancel_free_h")} h antes ({_v("cancel_long_h")} h em longa distância, eventos e serviços à disposição). Os custos bancários e de processamento do pagamento ({_v("fee_pct")} %) não são reembolsáveis. O reembolso é feito pelo mesmo meio de pagamento, em até {_v("refund_days")} dias úteis. Se o cancelamento for da nossa parte, o reembolso é total.</p>
-<p>Nas reservas pagas no site, tem {_v("grace_min")} minutos depois do pagamento para corrigir ou cancelar sem custos, com reembolso total. Avise-nos por WhatsApp ou respondendo ao email de confirmação; conta a hora da sua mensagem. Se reservar já fora do prazo de cancelamento sem penalização, aplicam-se depois desses {_v("grace_min")} minutos as percentagens abaixo.</p>
 <ul><li>Entre {_v("cancel_free_h")} h e {_v("cancel_half_h")} h antes: 50 % do preço.</li>
 <li>Com menos de {_v("cancel_half_h")} h ou não comparência: 100 % do preço.</li></ul>
 <h2>Passageiros, bagagem e crianças</h2>
@@ -122,7 +121,6 @@ def terms_html(lang):
 <p>Si el pasajero no aparece ni responde tras el tiempo de espera, el servicio cuenta como no presentado.</p>
 <h2>Cancelación</h2>
 <p>Cancelación sin penalización hasta {_v("cancel_free_h")} h antes ({_v("cancel_long_h")} h en larga distancia, eventos y servicios a disposición). Los gastos bancarios y de procesamiento del pago ({_v("fee_pct")} %) no son reembolsables. El reembolso se hace por el mismo medio de pago, en un máximo de {_v("refund_days")} días hábiles. Si la cancelación es nuestra, el reembolso es total.</p>
-<p>En las reservas pagadas en la web, tiene {_v("grace_min")} minutos después del pago para corregirlas o cancelarlas sin coste, con reembolso total. Avísenos por WhatsApp o respondiendo al email de confirmación; cuenta la hora de su mensaje. Si reserva cuando ya ha pasado el plazo sin penalización, después de esos {_v("grace_min")} minutos se aplican los porcentajes siguientes.</p>
 <ul><li>Entre {_v("cancel_free_h")} h y {_v("cancel_half_h")} h antes: 50 % del precio.</li>
 <li>Con menos de {_v("cancel_half_h")} h o no presentado: 100 % del precio.</li></ul>
 <h2>Pasajeros, equipaje y niños</h2>
@@ -160,7 +158,6 @@ def terms_html(lang):
 <p>Si le passager ne se présente pas et ne répond pas après le temps d'attente, le service compte comme une non-présentation.</p>
 <h2>Annulation</h2>
 <p>Annulation sans pénalité jusqu'à {_v("cancel_free_h")} h avant ({_v("cancel_long_h")} h pour la longue distance, les événements et les services à disposition). Les frais bancaires et de traitement du paiement ({_v("fee_pct")} %) ne sont pas remboursables. Le remboursement se fait par le moyen de paiement d'origine, sous {_v("refund_days")} jours ouvrés. Si l'annulation vient de nous, le remboursement est intégral.</p>
-<p>Pour les réservations payées sur le site, vous avez {_v("grace_min")} minutes après le paiement pour corriger ou annuler sans frais, avec remboursement intégral. Prévenez-nous par WhatsApp ou en répondant à l'email de confirmation ; l'heure de votre message fait foi. Si vous réservez alors que le délai sans pénalité est déjà passé, les pourcentages ci-dessous s'appliquent après ces {_v("grace_min")} minutes.</p>
 <ul><li>Entre {_v("cancel_free_h")} h et {_v("cancel_half_h")} h avant : 50 % du prix.</li>
 <li>Moins de {_v("cancel_half_h")} h avant, ou non-présentation : 100 % du prix.</li></ul>
 <h2>Passagers, bagages et enfants</h2>
@@ -197,7 +194,6 @@ def terms_html(lang):
 <p>If the passenger does not appear or respond after the waiting time, the service counts as a no-show.</p>
 <h2>Cancellation</h2>
 <p>Cancellation without penalty up to {_v("cancel_free_h")} h before ({_v("cancel_long_h")} h for long distance, events and chauffeur-at-disposal services). Bank and payment processing costs ({_v("fee_pct")}%) are not refundable. Refunds are made to the original payment method within {_v("refund_days")} working days. If we cancel, the refund is in full.</p>
-<p>For bookings paid on the website, you have {_v("grace_min")} minutes after payment to correct or cancel free of charge, with a full refund. Let us know on WhatsApp or by replying to the confirmation email; the time of your message counts. If you book when the penalty-free period has already passed, the percentages below apply after those {_v("grace_min")} minutes.</p>
 <ul><li>Between {_v("cancel_free_h")} h and {_v("cancel_half_h")} h before: 50% of the price.</li>
 <li>Less than {_v("cancel_half_h")} h before, or no-show: 100% of the price.</li></ul>
 <h2>Passengers, luggage and children</h2>
