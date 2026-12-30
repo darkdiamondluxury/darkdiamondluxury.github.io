@@ -73,6 +73,8 @@ def build_home(lang):
         '{{PRICE_MODE}}': PRICE_MODE,
         '{{PRICES_URL}}': url('prices', lang),
         '{{PAY_MODE}}': PAY_MODE, '{{PAY_URL}}': PAY_URL,
+        # prazos de cancelamento: um só sítio, TERMS em terms.py
+        '{{GRACE_MIN}}': str(TERMS['grace_min']), '{{CANCEL_FREE_H}}': str(TERMS['cancel_free_h']), '{{CANCEL_LONG_H}}': str(TERMS['cancel_long_h']),
         '{{AIRPORT_URL}}': url('airport', lang),
         '{{CRUISE_URL}}': url('cruise', lang),
         '{{CHAUFFEUR_URL}}': url('chauffeur', lang),

@@ -39,6 +39,9 @@ type Txt = { subj: string; title: string; booking: string; of: string; to: strin
   svc: (p: Record<string, any>) => string; meet: string[]; wait: string; other: string; cond: string[]; wa: string; cal: string; locale: string; test: string };
 const PAX = { pt: (n: number) => n === 1 ? "1 passageiro" : `${n} passageiros`, en: (n: number) => n === 1 ? "1 passenger" : `${n} passengers`, es: (n: number) => n === 1 ? "1 pasajero" : `${n} pasajeros`, fr: (n: number) => n === 1 ? "1 passager" : `${n} passagers` };
 const svcName = (names: string[], dirs: string[]) => (p: Record<string, any>) => p.svc === 0 ? `${names[0]} · ${dirs[p.dir === 1 ? 1 : 0]}` : names[p.svc] || names[0];
+// Minutos depois de pagar em que o cliente pode corrigir ou cancelar sem custos, com reembolso total (Fábio, 30/12/2026).
+// Igual a TERMS['grace_min'] em _build/terms.py do repositório do site: se mudar lá, mudar aqui.
+const GRACE_MIN = 15;
 const MAIL: Record<string, Txt> = {
   pt: { subj: "Reserva confirmada", title: "Reserva confirmada", booking: "Reserva", of: "de", to: "Para", service: "Serviço", paid: "Pagamento recebido", vat: "IVA incluído", confirmed: "A sua reserva está confirmada.",
     hService: "O seu serviço", hDay: "No dia", hCond: "Condições", hContact: "Contacto",
@@ -47,7 +50,7 @@ const MAIL: Record<string, Txt> = {
     svc: svcName(["Transfer aeroporto", "À disposição", "Tour privado", "Evento", "Longa distância", "Cruzeiro"], ["chegada", "partida"]),
     meet: ["Onde nos encontra", "o motorista espera nas chegadas com uma placa com o seu nome.", "Se o voo atrasar", "acompanhamos o voo e esperamos por si. A espera está incluída até 120 minutos depois da aterragem."],
     wait: "Espera incluída", other: "o motorista chega à hora marcada ao local de recolha. Estão incluídos 30 minutos de espera.",
-    cond: ["Cancelamento", "sem penalização até 24 h antes (48 h em longa distância, eventos e serviços à disposição).", "Custos de processamento", "3 % do pagamento, não reembolsáveis em caso de cancelamento.", "Alterar ou cancelar", "responda a este email ou fale connosco por WhatsApp."],
+    cond: ["Cancelamento", "sem penalização até 24 h antes (48 h em longa distância, eventos e serviços à disposição).", `Primeiros ${GRACE_MIN} minutos`, "depois de pagar, pode corrigir ou cancelar sem custos, com reembolso total. Conta a hora da sua mensagem.", "Custos de processamento", "3 % do pagamento, não reembolsáveis em caso de cancelamento.", "Alterar ou cancelar", "responda a este email ou fale connosco por WhatsApp."],
     wa: "Falar connosco no WhatsApp", cal: "Adicionar ao calendário", locale: "pt-PT", test: "TESTE — modo de teste da Stripe, nenhum pagamento real" },
   en: { subj: "Booking confirmed", title: "Booking confirmed", booking: "Booking", of: "of", to: "For", service: "Service", paid: "Payment received", vat: "VAT included", confirmed: "Your booking is confirmed.",
     hService: "Your service", hDay: "On the day", hCond: "Terms", hContact: "Contact",
@@ -56,7 +59,7 @@ const MAIL: Record<string, Txt> = {
     svc: svcName(["Airport transfer", "Chauffeur at disposal", "Private tour", "Event", "Long distance", "Cruise"], ["arrival", "departure"]),
     meet: ["Where to find us", "your driver waits in the arrivals hall with a sign bearing your name.", "If your flight is delayed", "we track your flight and wait for you. Waiting is included up to 120 minutes after landing."],
     wait: "Waiting included", other: "your driver arrives at the pick-up point at the agreed time. 30 minutes of waiting are included.",
-    cond: ["Cancellation", "free of charge up to 24 h before (48 h for long distance, events and chauffeur at disposal).", "Processing costs", "3% of the payment, not refundable if you cancel.", "To change or cancel", "reply to this email or message us on WhatsApp."],
+    cond: ["Cancellation", "free of charge up to 24 h before (48 h for long distance, events and chauffeur at disposal).", `First ${GRACE_MIN} minutes`, "after paying, you can correct or cancel free of charge, with a full refund. The time of your message counts.", "Processing costs", "3% of the payment, not refundable if you cancel.", "To change or cancel", "reply to this email or message us on WhatsApp."],
     wa: "Message us on WhatsApp", cal: "Add to calendar", locale: "en-GB", test: "TEST — Stripe test mode, no real payment" },
   es: { subj: "Reserva confirmada", title: "Reserva confirmada", booking: "Reserva", of: "del", to: "Para", service: "Servicio", paid: "Pago recibido", vat: "IVA incluido", confirmed: "Su reserva está confirmada.",
     hService: "Su servicio", hDay: "El día del servicio", hCond: "Condiciones", hContact: "Contacto",
@@ -65,7 +68,7 @@ const MAIL: Record<string, Txt> = {
     svc: svcName(["Traslado aeropuerto", "A disposición", "Tour privado", "Evento", "Larga distancia", "Crucero"], ["llegada", "salida"]),
     meet: ["Dónde encontrarnos", "el conductor le espera en llegadas con un cartel con su nombre.", "Si el vuelo se retrasa", "seguimos el vuelo y le esperamos. La espera está incluida hasta 120 minutos después del aterrizaje."],
     wait: "Espera incluida", other: "el conductor llega a la hora acordada al punto de recogida. Se incluyen 30 minutos de espera.",
-    cond: ["Cancelación", "sin penalización hasta 24 h antes (48 h en larga distancia, eventos y servicios a disposición).", "Gastos de procesamiento", "3 % del pago, no reembolsables en caso de cancelación.", "Cambiar o cancelar", "responda a este email o escríbanos por WhatsApp."],
+    cond: ["Cancelación", "sin penalización hasta 24 h antes (48 h en larga distancia, eventos y servicios a disposición).", `Primeros ${GRACE_MIN} minutos`, "después de pagar, puede corregir o cancelar sin coste, con reembolso total. Cuenta la hora de su mensaje.", "Gastos de procesamiento", "3 % del pago, no reembolsables en caso de cancelación.", "Cambiar o cancelar", "responda a este email o escríbanos por WhatsApp."],
     wa: "Escríbanos por WhatsApp", cal: "Añadir al calendario", locale: "es-ES", test: "PRUEBA — modo de prueba de Stripe, ningún pago real" },
   fr: { subj: "Réservation confirmée", title: "Réservation confirmée", booking: "Réservation", of: "du", to: "Pour", service: "Service", paid: "Paiement reçu", vat: "TVA incluse", confirmed: "Votre réservation est confirmée.",
     hService: "Votre service", hDay: "Le jour J", hCond: "Conditions", hContact: "Contact",
@@ -74,7 +77,7 @@ const MAIL: Record<string, Txt> = {
     svc: svcName(["Transfert aéroport", "Chauffeur à disposition", "Tour privé", "Événement", "Longue distance", "Croisière"], ["arrivée", "départ"]),
     meet: ["Où nous trouver", "votre chauffeur vous attend aux arrivées avec une pancarte à votre nom.", "Si votre vol est retardé", "nous suivons votre vol et vous attendons. L'attente est incluse jusqu'à 120 minutes après l'atterrissage."],
     wait: "Attente incluse", other: "votre chauffeur arrive au point de prise en charge à l'heure convenue. 30 minutes d'attente sont incluses.",
-    cond: ["Annulation", "sans pénalité jusqu'à 24 h avant (48 h pour la longue distance, les événements et les services à disposition).", "Frais de traitement", "3 % du paiement, non remboursables en cas d'annulation.", "Modifier ou annuler", "répondez à cet email ou écrivez-nous sur WhatsApp."],
+    cond: ["Annulation", "sans pénalité jusqu'à 24 h avant (48 h pour la longue distance, les événements et les services à disposition).", `${GRACE_MIN} premières minutes`, "après le paiement, vous pouvez corriger ou annuler sans frais, avec remboursement intégral. L'heure de votre message fait foi.", "Frais de traitement", "3 % du paiement, non remboursables en cas d'annulation.", "Modifier ou annuler", "répondez à cet email ou écrivez-nous sur WhatsApp."],
     wa: "Écrivez-nous sur WhatsApp", cal: "Ajouter au calendrier", locale: "fr-FR", test: "TEST — mode test de Stripe, aucun paiement réel" },
 };
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
@@ -127,7 +130,7 @@ ${note(`<b>${m.paid}:</b> ${eurTxt(cents)} (${m.vat}). ${m.confirmed}`)}
 ${h2(m.hService)}${ul(m.rows.map((r, i) => vals[i] ? li(r, vals[i]) : "").join(""))}
 ${h2(m.hDay)}${ul(arrival ? li(m.meet[0], m.meet[1]) + li(m.meet[2], m.meet[3]) : li(m.wait, m.other))}
 <p style="margin:18px 0 0;font-family:${SANS}">${waBtn(m.wa)}&nbsp;&nbsp;<a href="${esc(cal)}" style="display:inline-block;color:#1a1a1a;text-decoration:underline;font-size:14px;padding:11px 4px">${m.cal}</a></p>
-${h2(m.hCond)}${ul(li(m.cond[0], m.cond[1]) + li(m.cond[2], m.cond[3]) + li(m.cond[4], m.cond[5]))}
+${h2(m.hCond)}${ul(m.cond.reduce((a, _x, i) => i % 2 ? a : a + li(m.cond[i], m.cond[i + 1]), ""))}
 ${h2(m.hContact)}${SIGN}`;
   const html = shell(inner, test ? m.test : "");
   return { subject: `${test ? "[TESTE] " : ""}${m.subj} ${ref} · Dark Diamond Luxury`, html };
@@ -187,10 +190,18 @@ export function teamHtml(kind: "nova" | "cancelada", p: Record<string, any>, ref
   const [hh, mm] = String(p.time).split(":").map(Number);
   const at = (h: number) => { const x = new Date(Date.UTC(Number(y), Number(mo) - 1, Number(d), hh, mm) - h * 3600e3);
     return `${String(x.getUTCDate()).padStart(2, "0")}/${String(x.getUTCMonth() + 1).padStart(2, "0")} ${String(x.getUTCHours()).padStart(2, "0")}:${String(x.getUTCMinutes()).padStart(2, "0")}`; };
+  // 30/12/2026: nos primeiros GRACE_MIN minutos depois do pagamento devolve-se tudo (conta a hora da mensagem do cliente).
+  // Este email sai no momento do pagamento, por isso "agora" é a hora do pagamento. Horas de parede de Lisboa, como em at().
+  const q = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Lisbon", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  const nowWall = Date.UTC(+q.year, +q.month - 1, +q.day, +q.hour, +q.minute), graceEnd = new Date(nowWall + GRACE_MIN * 60e3);
+  const graceAt = `${String(graceEnd.getUTCHours()).padStart(2, "0")}:${String(graceEnd.getUTCMinutes()).padStart(2, "0")}`;
+  const svcWall = Date.UTC(Number(y), Number(mo) - 1, Number(d), hh, mm);
+  const pastFree = svcWall - lead * 3600e3 <= nowWall, pastHalf = svcWall - 3 * 3600e3 <= nowWall; // reserva feita já fora do prazo grátis / já a menos de 3 h
   const refundRows = kind === "nova" ? h2("Se o cliente cancelar: quanto devolver na Stripe") + ul(
-    li(`Até ${at(lead)}`, `devolver ${eurTxt(Math.round(paidC * 0.97))} (fica com a empresa ${eurTxt(paidC - Math.round(paidC * 0.97))}, os 3 % de processamento)`) +
-    li(`De ${at(lead)} até ${at(3)}`, `devolver ${eurTxt(Math.round(paidC * 0.5))} (50 %)`) +
-    li(`Depois de ${at(3)}`, "não se devolve nada") +
+    li(`Nos primeiros ${GRACE_MIN} minutos (mensagem do cliente até às ${graceAt} de hoje)`, `devolver tudo, ${eurTxt(paidC)}`) +
+    (pastFree ? "" : li(`Depois disso, até ${at(lead)}`, `devolver ${eurTxt(Math.round(paidC * 0.97))} (fica com a empresa ${eurTxt(paidC - Math.round(paidC * 0.97))}, os 3 % de processamento)`)) +
+    (pastHalf ? "" : li(pastFree ? `Depois disso, até ${at(3)}` : `De ${at(lead)} até ${at(3)}`, `devolver ${eurTxt(Math.round(paidC * 0.5))} (50 %)`)) +
+    li(pastHalf ? "Depois disso" : `Depois de ${at(3)}`, "não se devolve nada") +
     li("Se for a DDL a cancelar", `devolver tudo, ${eurTxt(paidC)}`)) +
     `<p style="margin:10px 0 0;font-family:${SANS};font-size:14px;line-height:1.6;color:#555">Na Stripe: Pagamentos › este pagamento › Reembolsar › escrever o valor em Amount. Sem mudar o valor, a Stripe devolve tudo.</p>` : "";
   // tudo o que é preciso para emitir a fatura no programa certificado
